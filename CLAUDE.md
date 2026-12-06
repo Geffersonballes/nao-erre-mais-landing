@@ -9,7 +9,17 @@ Responda ao usuário em português do Brasil.
 ## Quem edita e como
 
 - **Editor principal:** o colaborador convidado no GitHub é quem constrói a página e define a identidade visual. As instruções dele valem como as do dono: atualizam a skill e o registro de decisões, mesmo quando mudam regras antigas.
-- **O colaborador mexe só na landing:** visual, textos (copy), seções e interações do `index.html`, com a skill e os subagentes. **Operação fica com o dono (Gefferson):** domínio, DNS, Hostinger, configurações do GitHub Pages, conectores e acessos. Se a sessão do colaborador precisar de algo de operação, não faça: diga ao colaborador o que pedir ao dono.
+- **O colaborador mexe só na landing:** visual, textos (copy), seções e interações do `index.html`, com a skill e os subagentes. **Operação fica com o dono (Gefferson):** domínio, DNS, Hostinger, configurações do GitHub Pages, conectores e acessos. Se a sessão do colaborador precisar de algo de operação, não faça e não tente outro caminho. Escreva um **pedido de autorização** pronto para o colaborador encaminhar ao dono (por WhatsApp, por exemplo), neste formato:
+
+  ```
+  PEDIDO DE OPERAÇÃO — landing Não Erre Mais
+  O que preciso: <ação exata, ex.: criar o registro DNS X → Y no engajadamente.cloud>
+  Por quê: <o que isso destrava na página>
+  Onde: <domínio, serviço ou configuração afetada>
+  Urgência: <pode esperar / bloqueia o trabalho>
+  ```
+
+  O dono cola o pedido na sessão dele, que executa só depois que ele autorizar. Enquanto isso, siga com o que não depende do pedido.
 - **Direto na `main`, uma pessoa por vez.** O dono (Gefferson) e o colaborador não trabalham ao mesmo tempo.
 - **Antes de começar qualquer alteração:** `git pull origin main`, para partir da versão mais nova. Se o pull trouxer mudanças, releia a skill antes de editar.
 - Cada push na `main` publica no ar em 1–2 minutos. Termine a sessão com tudo commitado e enviado, para a próxima pessoa não partir de uma versão velha.

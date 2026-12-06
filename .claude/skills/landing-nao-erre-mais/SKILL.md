@@ -178,3 +178,4 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-06 | A página vai para um subdomínio de `engajadamente.cloud` (nome a definir), configurado pelo colaborador |
 | 2026-12-06 | Endereço definido: `naoerremais.engajadamente.cloud` (DNS criado na Hostinger, arquivo `CNAME` trocado). O antigo `naoerremais.ballestech.com.br` foi desativado, por escolha do dono |
 | 2026-12-06 | Divisão de papéis: o colaborador edita só a landing (visual, copy, seções); domínio, DNS, Hostinger e publicação/infra são pedidos ao dono |
+| 2026-12-06 | Colaborador sem conector da Hostinger (opção A): edita só a landing; operação vira um "pedido de operação" escrito pelo Claude dele, que o dono autoriza e executa na sessão dele (formato no CLAUDE.md) |
