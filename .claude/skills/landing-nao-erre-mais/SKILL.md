@@ -8,7 +8,7 @@ description: Guia de identidade visual, estrutura, copy e publicação da landin
 Página de vendas do curso **Método Não Erre Mais: Pedagogia • Conhecimentos Específicos**, do **Prof. Romário Costa** (@prof.romariocosta). Curso para professores que vão prestar concurso: pílulas de microaprendizagem em vídeo + simulado com Inteligência Artificial que descobre onde o aluno erra e treina até acertar.
 
 - **Arquivo:** `index.html` (arquivo único: HTML + CSS + JS, sem build)
-- **No ar:** https://naoerremais.ballestech.com.br (GitHub Pages, branch `main`)
+- **No ar:** https://naoerremais.engajadamente.cloud (GitHub Pages, branch `main`)
 - **Repositório:** https://github.com/Geffersonballes/nao-erre-mais-landing
 
 ## REGRA DE OURO: esta skill aprende
@@ -139,17 +139,14 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
 2. Testar com Playwright em **375 px** e **1280 px**: sem erros no console e `scrollWidth` igual à largura da janela (nada vazando na lateral). Tirar print das seções alteradas e olhar.
 3. Atualizar esta skill (regra de ouro acima).
 4. Commit em português, explicando o que mudou, e `git push origin main`.
-5. Conferir no ar: `curl -s https://naoerremais.ballestech.com.br | grep -q '<trecho novo>'`. Publica em 1 a 2 minutos. **Se não publicar**, o GitHub às vezes não dispara o build: envie um commit vazio (`git commit --allow-empty -m "Republica o site no GitHub Pages"`) e confira de novo.
+5. Conferir no ar: `curl -s https://naoerremais.engajadamente.cloud | grep -q '<trecho novo>'`. Publica em 1 a 2 minutos. **Se não publicar**, o GitHub às vezes não dispara o build: envie um commit vazio (`git commit --allow-empty -m "Republica o site no GitHub Pages"`) e confira de novo.
 
 ### Domínio
 
-- `CNAME` no repositório: `naoerremais.ballestech.com.br`
-- DNS na Hostinger (`ballestech.com.br`): `CNAME naoerremais → geffersonballes.github.io`. **Nunca alterar** os registros de e-mail (MX, SPF, DKIM, autodiscover/autoconfig) nem os de verificação do Google.
-- **Mudança decidida (2026-12-06):** a página vai para um **subdomínio de `engajadamente.cloud`** (nome do subdomínio ainda não definido), montado pelo colaborador. Passo a passo:
-  1. No DNS de `engajadamente.cloud` (Hostinger), criar `CNAME <subdominio> → geffersonballes.github.io`. Quem tiver acesso à conta da Hostinger faz isso; não mexer em registros de e-mail.
-  2. Trocar o conteúdo do arquivo `CNAME` do repositório para `<subdominio>.engajadamente.cloud`, commit e push.
-  3. Em *Settings → Pages*, conferir o domínio e marcar *Enforce HTTPS* quando o certificado sair (só quem é administrador do repositório, o dono, vê essa tela).
-  4. Atualizar esta seção, o topo da skill ("No ar") e o fluxo de publicação (`curl`) com o endereço novo. O endereço antigo (`naoerremais.ballestech.com.br`) deixa de abrir a página; se quiserem, criar um redirecionamento dele na Hostinger.
+- `CNAME` no repositório: `naoerremais.engajadamente.cloud`
+- DNS na Hostinger (`engajadamente.cloud`): `CNAME naoerremais → geffersonballes.github.io`. **Nunca alterar** registros de e-mail nem de verificação.
+- O endereço antigo `naoerremais.ballestech.com.br` foi **desativado** (registro removido do DNS de `ballestech.com.br`). Em `ballestech.com.br`, nunca mexer nos registros de e-mail (MX, SPF, DKIM, autodiscover/autoconfig), de verificação do Google nem nos outros subdomínios.
+- Domínio, DNS, Hostinger e configuração do GitHub Pages são **operação**: ficam com o dono (Gefferson), não com o colaborador. Veja "Quem edita e como" no CLAUDE.md.
 
 ## Equipe de subagentes
 
@@ -179,3 +176,5 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-11-23 | Foto real do Romário, recortada da capa do treinamento, na seção do professor (`.t-photo`) |
 | 2026-12-06 | Colaborador convidado no GitHub passa a ser o editor principal: constrói a página e define a identidade visual. Trabalho direto na `main`, uma pessoa por vez, sempre com `git pull` antes (regras no CLAUDE.md) |
 | 2026-12-06 | A página vai para um subdomínio de `engajadamente.cloud` (nome a definir), configurado pelo colaborador |
+| 2026-12-06 | Endereço definido: `naoerremais.engajadamente.cloud` (DNS criado na Hostinger, arquivo `CNAME` trocado). O antigo `naoerremais.ballestech.com.br` foi desativado, por escolha do dono |
+| 2026-12-06 | Divisão de papéis: o colaborador edita só a landing (visual, copy, seções); domínio, DNS, Hostinger e publicação/infra são pedidos ao dono |

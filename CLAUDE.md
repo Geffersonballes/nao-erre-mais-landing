@@ -9,6 +9,7 @@ Responda ao usuário em português do Brasil.
 ## Quem edita e como
 
 - **Editor principal:** o colaborador convidado no GitHub é quem constrói a página e define a identidade visual. As instruções dele valem como as do dono: atualizam a skill e o registro de decisões, mesmo quando mudam regras antigas.
+- **O colaborador mexe só na landing:** visual, textos (copy), seções e interações do `index.html`, com a skill e os subagentes. **Operação fica com o dono (Gefferson):** domínio, DNS, Hostinger, configurações do GitHub Pages, conectores e acessos. Se a sessão do colaborador precisar de algo de operação, não faça: diga ao colaborador o que pedir ao dono.
 - **Direto na `main`, uma pessoa por vez.** O dono (Gefferson) e o colaborador não trabalham ao mesmo tempo.
 - **Antes de começar qualquer alteração:** `git pull origin main`, para partir da versão mais nova. Se o pull trouxer mudanças, releia a skill antes de editar.
 - Cada push na `main` publica no ar em 1–2 minutos. Termine a sessão com tudo commitado e enviado, para a próxima pessoa não partir de uma versão velha.

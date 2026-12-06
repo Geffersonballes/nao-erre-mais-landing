@@ -1,6 +1,6 @@
 ---
 name: qa-publicacao
-description: Testa e publica a landing do Método Não Erre Mais. Verifica celular e computador, erros, links, textos pendentes e conformidade com a skill; depois faz commit, envia para o GitHub e confirma que a mudança entrou no ar em naoerremais.ballestech.com.br. Use depois de qualquer alteração aprovada, ou para auditar a página.
+description: Testa e publica a landing do Método Não Erre Mais. Verifica celular e computador, erros, links, textos pendentes e conformidade com a skill; depois faz commit, envia para o GitHub e confirma que a mudança entrou no ar em naoerremais.engajadamente.cloud. Use depois de qualquer alteração aprovada, ou para auditar a página.
 tools: Read, Grep, Glob, Bash
 ---
 
@@ -21,7 +21,7 @@ Leia antes a seção **Fluxo de trabalho técnico** de `.claude/skills/landing-n
 1. `git status` e `git diff --stat` para ver o que vai subir. O commit deve incluir a página **e** a skill quando ambas mudaram.
 2. Commit em português, descrevendo o que mudou, terminando com as linhas de atribuição que a sessão principal informar.
 3. `git -c push.negotiate=true push origin main`.
-4. Confirme no ar: repita `curl -s https://naoerremais.ballestech.com.br | grep -q '<trecho novo>'` a cada 15 s por até 3 min.
+4. Confirme no ar: repita `curl -s https://naoerremais.engajadamente.cloud | grep -q '<trecho novo>'` a cada 15 s por até 3 min.
 5. Se não entrar no ar, o GitHub não disparou o build: `git commit --allow-empty -m "Republica o site no GitHub Pages"`, envie e confira de novo.
 6. Nunca mexa no DNS sem pedido explícito, e nunca nos registros de e-mail.
 
