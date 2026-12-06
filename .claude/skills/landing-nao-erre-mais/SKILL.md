@@ -145,7 +145,11 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
 
 - `CNAME` no repositório: `naoerremais.ballestech.com.br`
 - DNS na Hostinger (`ballestech.com.br`): `CNAME naoerremais → geffersonballes.github.io`. **Nunca alterar** os registros de e-mail (MX, SPF, DKIM, autodiscover/autoconfig) nem os de verificação do Google.
-- Quando comprarem o domínio do curso: trocar o `CNAME`, criar o registro no DNS novo e atualizar em *Settings → Pages*.
+- **Mudança decidida (2026-12-06):** a página vai para um **subdomínio de `engajadamente.cloud`** (nome do subdomínio ainda não definido), montado pelo colaborador. Passo a passo:
+  1. No DNS de `engajadamente.cloud` (Hostinger), criar `CNAME <subdominio> → geffersonballes.github.io`. Quem tiver acesso à conta da Hostinger faz isso; não mexer em registros de e-mail.
+  2. Trocar o conteúdo do arquivo `CNAME` do repositório para `<subdominio>.engajadamente.cloud`, commit e push.
+  3. Em *Settings → Pages*, conferir o domínio e marcar *Enforce HTTPS* quando o certificado sair (só quem é administrador do repositório, o dono, vê essa tela).
+  4. Atualizar esta seção, o topo da skill ("No ar") e o fluxo de publicação (`curl`) com o endereço novo. O endereço antigo (`naoerremais.ballestech.com.br`) deixa de abrir a página; se quiserem, criar um redirecionamento dele na Hostinger.
 
 ## Equipe de subagentes
 
@@ -173,3 +177,5 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-11-23 | Banco do simulado: +500 questões (sem quantidade por tema); stat dos números com "+" fora do embaralhador |
 | 2026-11-23 | Acesso de 1 ano (FAQ); próximos módulos sem custo extra confirmado (tirado o `[CONFIRMAR]` dos módulos; o da apostila fica) |
 | 2026-11-23 | Foto real do Romário, recortada da capa do treinamento, na seção do professor (`.t-photo`) |
+| 2026-12-06 | Colaborador convidado no GitHub passa a ser o editor principal: constrói a página e define a identidade visual. Trabalho direto na `main`, uma pessoa por vez, sempre com `git pull` antes (regras no CLAUDE.md) |
+| 2026-12-06 | A página vai para um subdomínio de `engajadamente.cloud` (nome a definir), configurado pelo colaborador |
