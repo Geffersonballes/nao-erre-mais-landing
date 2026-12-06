@@ -22,104 +22,79 @@ Página de vendas do curso **Método Não Erre Mais: Pedagogia • Conhecimentos
 
 Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regra e registre a troca no log. Nunca deixe a skill descrever algo que a página já não faz.
 
-## Identidade visual
+## Identidade visual (v7, 06/12/2026)
 
-**Direção:** fundo claro creme + estilo tecnológico/IA com interação (inspirado em landings de SaaS escuras com feixes de luz neon, fluxograma animado, rótulos em fonte de código e títulos que saem do desfoque), mas com fundo claro. Três "ilhas" escuras em azul-marinho dão contraste: o card do fluxo da IA no topo, a seção das 26 pegadinhas e o card da oferta.
+**Direção:** escura, imersiva e contemporânea, com a cara dos **banners do treinamento** (fundo escuro com grade, selo vermelho, pílula "PARA CONCURSOS", tarja azul com letra amarela, faixa com as cores dos temas, foto do professor com luz azul) e o clima da identidade **UbiQ Edu** (azul-marinho profundo, cartões de vidro, amarelo de destaque, títulos grandes). Efeitos 3D e movimento, mas sem poluir: poucas seções, cada uma com uma ideia. A versão clara anterior está em `versoes-anteriores/v6-clara-7-temas.html`.
 
-### Tokens (`:root` = claro; `.dark` = ilhas azul-marinho)
+### Tokens (`:root`)
 
-| Token | Claro | `.dark` | Uso |
-|---|---|---|---|
-| `--bg` / `--bg2` | `#FBF6EE` / `#F3EADB` | `#14213D` / `#1A2A4C` | fundos |
-| `--text` / `--muted` | `#14213D` / `#5B6478` | `#EEF1F6` / `#A3ACC0` | texto |
-| `--accent` | `#0B7C47` (verde escuro) | `#E4FF52` (neon) | texto de destaque, eyebrows, itálicos |
-| `--cta` / `--cta-text` | `#12A15E` / `#fff` | `#E4FF52` / `#0A0D05` | botões |
-| `--yellow` | `#FFE14D` | igual | marca-texto, selos de bônus |
-| `--red` | `#FF5A47` | igual | erros, "Reforçar" |
-| `--orange` | `#FE772B` | igual | detalhes laranja |
-| `--green` | `#22C878` | igual | "Dominado", detalhes verdes |
-
-**Cor de cada tema** (cards da seção de temas, classes `.t-*` com `--tc`/`--tc2`/`--tn`; as mesmas cores aprovadas no Estúdio):
-
-| Tema | Classe | Cor |
+| Token | Valor | Uso |
 |---|---|---|
-| Tendências Pedagógicas | `.t-tend` | laranja #F26A1B → #FF8A2A |
-| Teorias da Aprendizagem | `.t-teor` | verde #00875A → #1DBF73 |
-| Avaliação da Aprendizagem | `.t-aval` | roxo #4B12C9 → #8A3BFF |
-| Currículo e Didática | `.t-curr` | magenta #C8006E → #FF3D8B |
-| BNCC · Anos Iniciais | `.t-bncc` | mostarda #E39B00 → #FFC629 (texto #8A5D00) |
-| Alfabetização e Letramento | `.t-alfa` | turquesa #0E8F9B → #1FBFB2 |
-| Direito à Educação e Inclusão | `.t-dire` | grafite #2B3442 + limão #A3E635 (texto #4D7C0F) |
+| `--bg` / `--bg2` / `--bg3` | `#070D24` / `#0B1433` / `#101C45` | fundos azul-marinho |
+| `--blue` / `--blue2` / `--sky` | `#24398F` / `#3B5BDB` / `#7FA4FF` | luzes, halos, auroras |
+| `--yellow` | `#FFD400` | destaque, botões, marca-texto (cor da capa da vitrine) |
+| `--red` / `--cream` | `#C2452A` / `#FBF6EC` | selo "MÉTODO NÃO ERRE MAIS!" |
+| `--text` / `--muted` / `--dim` | `#EEF1F8` / `#A6B0CF` / `#6C789E` | texto |
+| `--glass` / `--line` | branco 4,5% / branco 8% | cartões de vidro e bordas |
+| `--c-tend` … `--c-dire` | cores dos temas | faixa de cores, prefácios, pontos |
 
-Para criar uma ilha escura, adicione a classe `dark` ao elemento: os tokens trocam sozinhos.
+**Cor de cada tema** (vitrine, prefácio e faixa; as mesmas do Estúdio): Tendências #F26A1B · Teorias #1DBF73 · Avaliação #8A3BFF · Currículo #FF3D8B · BNCC #FFC629 · Alfabetização #1FBFB2 · Direito #A3E635 (grafite #2B3442 + limão).
 
 ### Tipografia (Google Fonts)
 
-- **Títulos:** Poppins 900, **CAIXA ALTA** (`h1`, `h2`)
-- **Palavra-chave em itálico:** Instrument Serif itálico (`<span class="it">`), em `--accent`, com marca-texto amarelo por baixo no claro. Uma por título.
-- **Texto:** Inter
-- **Rótulos técnicos** (eyebrows, status, logs, chips, metadados): JetBrains Mono, minúsculas
+- **Títulos:** Poppins 800/900. O H1 do topo e o título final em **CAIXA ALTA**; os outros `h2` em caixa normal, com a parte forte em amarelo (`.hl`) ou degradê prata (`.grad`).
+- **Texto:** Inter. **Rótulos** (`.kick`): Poppins 700, caixa alta, espaçado, amarelo, com tracinho.
 
 ### Marca
 
-- Selo **"NÃO ERRE MAIS!"**: fundo branco, borda e texto vermelhos, inclinado −3° (`.stamp`)
-- Tarja verde **"PEDAGOGIA • CONHECIMENTOS ESPECÍFICOS"**
-- Logo da barra: quadrado verde com ✓ + "NÃO ERRE MAIS"
+- Selo `.stamp` **"MÉTODO NÃO ERRE MAIS!"**: fundo creme, borda e texto vermelhos, inclinado −3°, sombra preta. Na barra, versão mini "NÃO ERRE MAIS!".
+- Pílula `.pill` **"✓ PARA CONCURSOS"**: azul #14215C, borda e texto amarelos.
+- `.colorbar`: faixa com as 7 cores dos temas (como no banner).
+- Foto oficial de **camisa azul** (`Downloads\...\INTRODUÇÃO\FOTOS\Camisa azul.png`, sem fundo, webp 620 px), com halo azul e fundo esfumado embaixo.
 
-### Componentes
+### Efeitos e interações (manter)
 
-- `.glass` card branco translúcido com sombra; `.spot` luz que segue o cursor
-- `.btn` CTA verde com brilho passando; `.btn-ghost` secundário
-- `.eyebrow` rótulo mono com ponto pulsante
-- `.tag` `.t-grn` / `.t-yel` / `.t-red` = Dominado / Em evolução / Reforçar
-- `.bonus-tag` selo amarelo com borda e sombra azul-marinho
-- `.ph` marcador amarelo tracejado para dados pendentes (`[PREENCHER]`, `[CONFIRMAR]`)
-- `.t-photo` foto real do Romário (base64 webp, recortada da capa do treinamento), `object-fit: cover`, nos cantos do card, com o selo "NÃO ERRE MAIS!" por cima
-- `.price .from`, `.price .save` e `.sticky .was` ainda existem no CSS, mas estão sem uso (não há preço riscado nem selo de economia)
+1. Fundo fixo: grade com máscara, três auroras azuis/amarela se movendo devagar e luz que segue o cursor (só com mouse).
+2. H1 entra palavra por palavra, saindo do desfoque.
+3. Topo: foto com halo e órbitas girando; livro 3D flutuando que troca entre os 7 temas e inclina com o mouse; chips de vidro (Dominado, Reforçar, mais de 400) com profundidade (`data-depth`).
+4. Faixa amarela inclinada com os nomes dos temas correndo (`.marquee`).
+5. Números contam ao aparecer (`data-count`).
+6. **Vitrine 3D dos livros** (`#livros`): leque com os 7 livros (o da frente em destaque, os outros recuados e girados), gira sozinho enquanto está na tela, aceita arrastar, setas, teclado e pontos coloridos; o brilho do chão e a borda do prefácio pegam a cor do tema.
+7. Cartões do "Como funciona" inclinam com o mouse (`data-tilt`); barras do painel do simulado enchem ao aparecer.
+8. Cartas das pegadinhas viram em 3D ao tocar (`.card3d`).
+9. Borda de luz girando no card da oferta (`@property --a`); selo de garantia flutuando; botão amarelo com brilho passando.
+10. Barra de progresso com as cores dos temas; barra de navegação de vidro; CTA fixo no celular (some na oferta).
 
-### Interações (manter todas)
+Sempre respeitar `prefers-reduced-motion`, pausar o giro fora da tela e manter `scrollWidth` igual à largura da janela (`html,body{overflow-x:clip}`).
 
-1. Linhas de luz em canvas no topo e na oferta (pausam fora da tela; mais suaves no celular)
-2. Fluxo da IA em SVG com pontos percorrendo caminhos + log em tempo real
-3. Títulos `.blur` aparecem palavra por palavra saindo do desfoque
-4. Números `data-scr` embaralham antes de fixar
-5. Mini simulado em formato de chat (digitando… → questão → feedback → diagnóstico)
-6. Painel de evolução: barra do Wallon sobe de Reforçar → Em evolução → Dominado
-7. Linha do tempo do "Como funciona" acende com a rolagem
-8. Pegadinhas: tocar para revelar o macete
-9. Calculadora de ritmo (slider de minutos por dia)
-10. Apostila: livros 3D dos 7 temas empilhados para folhear, arrastar e ampliar (lightbox)
-11. Borda de luz girando no card da oferta; barra de progresso no topo; CTA fixo no celular
+### Como a página é montada
 
-Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
+O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 3D dos temas e foto). Os livros aparecem uma vez no objeto `TEMAS` do `<script>` (nome, cor, questões, gancho, prefácio, assuntos, imagem) e são reaproveitados no topo e na vitrine. Para mudar um texto de tema, edite o `TEMAS`.
 
 ## Ordem das seções
 
-1. Barra (logo, status "IA online • simulados ativos", botão Começar)
-2. **Hero:** selo + tarja, pill mono, H1 *"Você não precisa estudar mais. Precisa parar de **errar** o que mais cai."*, subtítulo do simulado com IA, 4 checks, CTA + "Testar 5 pegadinhas grátis", preço; à direita o card escuro do fluxo da IA
-3. Números: 7 temas prontos • +400 questões nos simulados • 1 ano de acesso • 7 dias de garantia (o "+" fica fora do número embaralhado: `<b>+<span data-scr="400">`)
-4. Dor (4 cards) + frase de virada
-5. Comparação: banco de questões comum × Método Não Erre Mais
-6. Mini simulado grátis (5 questões)
-7. Como funciona (5 passos) + painel de evolução
-8. Pegadinhas das bancas (ilha escura, sem número)
-9. Calculadora de ritmo (base: duração real das pílulas dos 7 temas, `TOTAL = 78` min)
-10. Temas (`#temas`): 7 cards, um por tema, na cor do tema, com descrição, assuntos em chips (sem número de episódio nem duração) e "simulado com mais de N questões"; 8º card "Tudo o que você recebe"
-11. Apostila — **BÔNUS EM CADA TEMA** (livros 3D dos 7 temas para folhear)
-12. Vídeo tutorial
-13. Para quem é (3 perfis)
-14. Professor (bio justificada, selos, citação, redes sociais)
-15. Oferta (card escuro, caixa de bônus, preço R$ 97 à vista + "ou parcelado no cartão pela Hotmart", sem preço riscado e sem selo de economia) + garantia
-16. FAQ
-17. Chamada final + rodapé (redes, aviso de que não garante aprovação)
+1. Barra de vidro (selo mini + "Pedagogia", links Os livros · Como funciona · Professor · Dúvidas, botão "Quero entrar")
+2. **Topo:** selo + pílula; H1 **"ESTUDE CERTO. PARE DE ERRAR."** ("Pare de errar." com marca-texto amarelo); frase "Não é sobre estudar por horas. É sobre **acertar o que mais cai.**"; texto "Sem horas de vídeo nem material denso: pílulas de 2 minutos direto ao ponto-chave de cada tema…"; faixa de cores; CTA "Quero parar de errar" + "Abrir os livros"; preço. À direita: foto, livro 3D e chips.
+3. Faixa amarela com os temas
+4. Números: 7 temas prontos · +400 questões comentadas · 1 ano de acesso · 7 dias de garantia
+5. O que derruba na prova: "Você estudou. Leu, grifou, resumiu. E na hora da questão, dois nomes pareciam certos." + Piaget ou Vygotsky? · Libertadora ou Libertária? · Alfabetização ou Letramento? + virada
+6. **A biblioteca do método** (vitrine 3D + **prefácio** de cada tema)
+7. Como funciona: Assista · Aprofunde · Treine + painel do simulado (exemplo ilustrativo)
+8. "Você cairia nessa?" (3 cartas que viram)
+9. Vídeo tutorial (só aparece quando `VIDEO_ID` tiver valor)
+10. Professor (foto com arco azul, selos, bio justificada, citação, redes)
+11. Oferta (card com borda de luz, lista, bônus da apostila, R$ 97 à vista + "ou parcelado no cartão pela Hotmart") + garantia
+12. FAQ (8 perguntas)
+13. Chamada final ("ESTUDE CERTO. PARE DE ERRAR.") + rodapé (redes, aviso de que não garante aprovação)
 
 ## Conteúdo e regras de copy
 
-- **Promessa central:** "Você não precisa estudar mais. Precisa parar de errar o que mais cai." e "O simulado com IA que descobre onde você erra e treina você até acertar." Tom forte, em caixa alta nos títulos.
+- **Promessa central (06/12/2026):** **"Estude certo. Pare de errar."** + **"Não é sobre estudar por horas. É sobre acertar o que mais cai."** A ideia: o aluno deve estudar, mas sem perder horas em vídeos longos e materiais densos; estudar de forma correta, objetiva e produtiva, no ponto-chave. **Não usar** "Você não precisa estudar mais" (desvaloriza o estudo) nem "ponto nevrálgico" (trocado por "ponto-chave").
+- Copy **magnética, sem exagero**: frases curtas que prendem a atenção, nada "cartesiano" nem de apostila, e nada sensacionalista.
 - **Nunca prometer aprovação ou resultado garantido** ("nunca mais vai errar", "passe garantido"). O tom é forte, mas sobre o método.
-- **Não citar bancas pelo nome.** Dizer "questões de bancas reais". Foco do curso: Mato Grosso, mas a página não restringe o público por estado.
+- **Não citar bancas pelo nome.** Não dizer que as questões são "de bancas reais" nem que "a IA monta o simulado" enquanto não houver confirmação: o simulado mostra o desempenho por assunto e monta um treino de reforço com os pontos fracos (botão do simulado). Foco do curso: Mato Grosso, mas a página não restringe o público por estado.
 - **Nunca inventar** depoimentos, números de alunos ou resultados. Faltou dado real → marcador `.ph`.
-- Preço riscado só se for um valor real; questões do mini simulado são demonstrativas e a página avisa isso.
+- Preço riscado só se for um valor real. O painel do simulado na página é um exemplo e a página avisa isso.
 - Frases literais do Romário (da transcrição das aulas) são preferidas a frases inventadas.
 - **Nome sempre "Método Não Erre Mais!"**, com exclamação. **Nunca escrever "módulo"**: o curso é dividido em **temas**.
 - **Nenhum número que limite o conteúdo:** nada de quantidade de episódios/pílulas, capítulos, páginas ou pegadinhas; nada de duração por episódio ou por tema. Questões só como "mais de N" (arredondado para baixo). Exceção aprovada: Tendências pode dizer "70 questões". "7 temas" pode aparecer.
@@ -137,8 +112,9 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
   - **BNCC · Anos Iniciais:** estrutura e etapas; competências gerais; Linguagens; Matemática; Ciências da Natureza; Ciências Humanas. Mais de 50 (58).
   - **Alfabetização e Letramento:** Magda Soares; psicogênese (Emilia Ferreiro); políticas públicas; métodos; sondagem da escrita; atualização das políticas. Mais de 60 (63).
   - **Direito à Educação e Inclusão:** educação, direito da criança; marcos da educação inclusiva; AEE nos anos iniciais; nova política (PAEE e PEI); quem faz o quê na inclusão. Mais de 50 (60).
-- **Duração real das pílulas** (vídeos horizontais, medida em 06/12/2026): cerca de 2 min cada, 78 min somando os 7 temas. Usada só na calculadora; a página não mostra duração.
+- **Duração real das pílulas** (vídeos horizontais, medida em 06/12/2026): cerca de 2 min cada, 78 min somando os 7 temas. A página só diz "cerca de 2 minutos" por pílula.
 - **Simulado:** **421 questões** nos 7 temas → página diz "+400" / "mais de 400"; 10 questões sorteadas do banco do tema, com explicação em cada uma; o sorteio prioriza as que o aluno não viu; botão de reforço dos pontos fracos; cada questão indica a parte da apostila; evolução salva na conta (e-mail + PIN). Simulados no ar em https://sites.google.com/view/simulados-nao-erre-mais.
+- **Prefácios da vitrine:** gancho + prefácio de cada tema tirados da abertura da apostila do tema ("Antes de começar", "Para quem?", introdução), em `NaoErreMais/temas/<tema>/fonte/` no Estúdio do professor. Mudou a apostila → revise o prefácio.
 - **Bônus:** uma apostila de aprofundamento em PDF **para cada tema**: um capítulo para cada pílula, ⚠️ pegadinha, 💡 curiosidade, 🎯 como cai na prova, 📌 resumo em 1 minuto, questões comentadas, quadro comparativo, linha do tempo e glossário. Na página, a apostila aparece com os livros 3D dos 7 temas (das pastas de entrega em Downloads, convertidos para webp 620×664).
 - **Professor:** Romário Costa — professor pedagogo; pós-graduado em Ensino Híbrido; graduado em Tecnologia Educacional (UFMT); formador de professores (rede municipal de Sapezal, MT); especialista em IA na personalização do ensino e da aprendizagem; criador do treinamento *Aulas Engajadoras*; músico, compositor, guitarrista, produtor audiovisual e musical. Citação: "O conhecimento é um lugar, e nós, professores, somos os guias que mostram o caminho para se chegar até ele."
 - **Redes:** Instagram e TikTok @prof.romariocosta; YouTube @engajadamente. Só na seção do professor e no rodapé (nunca perto dos CTAs).
@@ -200,3 +176,5 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-06 | Divisão de papéis: o colaborador edita só a landing (visual, copy, seções); domínio, DNS, Hostinger e publicação/infra são pedidos ao dono |
 | 2026-12-06 | Colaborador sem conector da Hostinger (opção A): edita só a landing; operação vira um "pedido de operação" escrito pelo Claude dele, que o dono autoriza e executa na sessão dele (formato no CLAUDE.md) |
 | 2026-12-06 | Remodelação pedida pelo Romário com o estado atual do Estúdio: os 7 temas prontos, cada um na sua cor, no lugar de "2 módulos + em produção"; "módulo" trocado por "tema" em toda a página; saem os números que limitam (pílulas, episódios, pegadinhas, páginas, capítulos, durações); questões "mais de N" contadas nos simulados (+400 no total); apostila de bônus em cada tema, com os livros 3D; nome sempre "Método Não Erre Mais!"; bônus de matemática e informática fora (cursos separados) |
+| 2026-12-06 | **Nova identidade (v7)**, pedida pelo Romário: página escura, moderna e imersiva, com a cara dos banners do treinamento e o clima do UbiQ Edu, sem poluir; efeitos 3D; vitrine 3D com os livros dos 7 temas e um prefácio de cada (tirado da apostila); copy magnética sem exagero. Saem o mini simulado em chat, a calculadora, a comparação e o "para quem é". A versão clara foi guardada em `versoes-anteriores/v6-clara-7-temas.html` |
+| 2026-12-06 | Promessa nova: "Estude certo. Pare de errar." + "Não é sobre estudar por horas. É sobre acertar o que mais cai." (o Romário: "você não precisa estudar mais" desvaloriza o estudo). "Ponto nevrálgico" vira "ponto-chave". Saem "questões de bancas reais" e "a IA monta o simulado" até haver confirmação |

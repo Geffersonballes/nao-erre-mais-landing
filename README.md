@@ -44,9 +44,8 @@ Busque também por `[PREENCHER]`, `[CONFIRMAR]` e `[FOTO DO PROF. ROMÁRIO AQUI]
 
 ## Recursos da página
 
-- Fluxo animado da IA (SVG) e linhas de luz (canvas)
-- Mini simulado interativo em formato de chat, com diagnóstico
-- Pegadinhas para tocar e revelar
-- Calculadora de ritmo de estudo
-- Apostila (bônus) com páginas para folhear e ampliar
-- Respeita `prefers-reduced-motion`; animações pausam fora da tela
+- Visual escuro na linha dos banners do treinamento (azul-marinho, amarelo, selo vermelho, cores dos temas)
+- Topo com foto, livro 3D que troca entre os temas e camadas com profundidade
+- Vitrine 3D com os livros dos 7 temas e o prefácio de cada um
+- Cartas de pegadinha que viram em 3D, painel do simulado animado
+- Respeita `prefers-reduced-motion`; o giro dos livros pausa fora da tela
