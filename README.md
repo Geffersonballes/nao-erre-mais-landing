@@ -29,12 +29,11 @@ Busque também por `[PREENCHER]`, `[CONFIRMAR]` e `[FOTO DO PROF. ROMÁRIO AQUI]
 
 ## Pendências
 
-- [ ] Foto do Prof. Romário
+- [x] Foto do Prof. Romário
 - [ ] Link do checkout da Hotmart
 - [ ] Vídeo tutorial no YouTube
-- [ ] Tempo de acesso ao curso
-- [ ] Confirmar: novos módulos (e suas apostilas) sem custo extra para quem já comprou
-- [ ] Confirmar: banco com 120 questões (70 Tendências + 50 Teorias)
+- [x] Tempo de acesso ao curso (1 ano)
+- [x] Os 7 temas prontos, cada um com apostila e simulado (+400 questões no total)
 
 ## Publicação
 

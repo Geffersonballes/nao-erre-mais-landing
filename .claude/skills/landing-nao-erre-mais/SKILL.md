@@ -36,8 +36,20 @@ Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regr
 | `--cta` / `--cta-text` | `#12A15E` / `#fff` | `#E4FF52` / `#0A0D05` | botões |
 | `--yellow` | `#FFE14D` | igual | marca-texto, selos de bônus |
 | `--red` | `#FF5A47` | igual | erros, "Reforçar" |
-| `--orange` | `#FE772B` | igual | Módulo 1 (cor das capas de Tendências) |
-| `--green` | `#22C878` | igual | Módulo 2, "Dominado" |
+| `--orange` | `#FE772B` | igual | detalhes laranja |
+| `--green` | `#22C878` | igual | "Dominado", detalhes verdes |
+
+**Cor de cada tema** (cards da seção de temas, classes `.t-*` com `--tc`/`--tc2`/`--tn`; as mesmas cores aprovadas no Estúdio):
+
+| Tema | Classe | Cor |
+|---|---|---|
+| Tendências Pedagógicas | `.t-tend` | laranja #F26A1B → #FF8A2A |
+| Teorias da Aprendizagem | `.t-teor` | verde #00875A → #1DBF73 |
+| Avaliação da Aprendizagem | `.t-aval` | roxo #4B12C9 → #8A3BFF |
+| Currículo e Didática | `.t-curr` | magenta #C8006E → #FF3D8B |
+| BNCC · Anos Iniciais | `.t-bncc` | mostarda #E39B00 → #FFC629 (texto #8A5D00) |
+| Alfabetização e Letramento | `.t-alfa` | turquesa #0E8F9B → #1FBFB2 |
+| Direito à Educação e Inclusão | `.t-dire` | grafite #2B3442 + limão #A3E635 (texto #4D7C0F) |
 
 Para criar uma ilha escura, adicione a classe `dark` ao elemento: os tokens trocam sozinhos.
 
@@ -76,7 +88,7 @@ Para criar uma ilha escura, adicione a classe `dark` ao elemento: os tokens troc
 7. Linha do tempo do "Como funciona" acende com a rolagem
 8. Pegadinhas: tocar para revelar o macete
 9. Calculadora de ritmo (slider de minutos por dia)
-10. Apostila: páginas empilhadas para folhear, arrastar e ampliar (lightbox)
+10. Apostila: livros 3D dos 7 temas empilhados para folhear, arrastar e ampliar (lightbox)
 11. Borda de luz girando no card da oferta; barra de progresso no topo; CTA fixo no celular
 
 Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
@@ -85,15 +97,15 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
 
 1. Barra (logo, status "IA online • simulados ativos", botão Começar)
 2. **Hero:** selo + tarja, pill mono, H1 *"Você não precisa estudar mais. Precisa parar de **errar** o que mais cai."*, subtítulo do simulado com IA, 4 checks, CTA + "Testar 5 pegadinhas grátis", preço; à direita o card escuro do fluxo da IA
-3. Números: 13 pílulas • 26 pegadinhas • +500 questões no banco • 7 dias de garantia (o "+" fica fora do número embaralhado: `<b>+<span data-scr="500">`)
+3. Números: 7 temas prontos • +400 questões nos simulados • 1 ano de acesso • 7 dias de garantia (o "+" fica fora do número embaralhado: `<b>+<span data-scr="400">`)
 4. Dor (4 cards) + frase de virada
 5. Comparação: banco de questões comum × Método Não Erre Mais
 6. Mini simulado grátis (5 questões)
 7. Como funciona (5 passos) + painel de evolução
-8. 26 pegadinhas (ilha escura)
-9. Calculadora de ritmo
-10. Módulos (01 laranja, 02 verde, "em produção")
-11. Apostila — **BÔNUS** (páginas para folhear)
+8. Pegadinhas das bancas (ilha escura, sem número)
+9. Calculadora de ritmo (base: duração real das pílulas dos 7 temas, `TOTAL = 78` min)
+10. Temas (`#temas`): 7 cards, um por tema, na cor do tema, com descrição, assuntos em chips (sem número de episódio nem duração) e "simulado com mais de N questões"; 8º card "Tudo o que você recebe"
+11. Apostila — **BÔNUS EM CADA TEMA** (livros 3D dos 7 temas para folhear)
 12. Vídeo tutorial
 13. Para quem é (3 perfis)
 14. Professor (bio justificada, selos, citação, redes sociais)
@@ -109,17 +121,25 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
 - **Nunca inventar** depoimentos, números de alunos ou resultados. Faltou dado real → marcador `.ph`.
 - Preço riscado só se for um valor real; questões do mini simulado são demonstrativas e a página avisa isso.
 - Frases literais do Romário (da transcrição das aulas) são preferidas a frases inventadas.
+- **Nome sempre "Método Não Erre Mais!"**, com exclamação. **Nunca escrever "módulo"**: o curso é dividido em **temas**.
+- **Nenhum número que limite o conteúdo:** nada de quantidade de episódios/pílulas, capítulos, páginas ou pegadinhas; nada de duração por episódio ou por tema. Questões só como "mais de N" (arredondado para baixo). Exceção aprovada: Tendências pode dizer "70 questões". "7 temas" pode aparecer.
+- Os bônus de Raciocínio Lógico, Contagem e Probabilidade e Informática **não entram** na página: vão virar cursos separados na Hotmart.
 
 ### Dados do curso
 
 - **Preço:** **R$ 97 à vista** ou parcelado no cartão pela Hotmart. **Sem preço riscado** (R$ 147 nunca foi cobrado). Número de parcelas e juros seguem a Hotmart: a página não mostra valor de parcela, número de parcelas nem "sem juros". Garantia de 7 dias. Venda pela Hotmart.
 - **Acesso:** 1 ano, a partir da compra, pelo app ou site da Hotmart.
-- **Próximos módulos:** quem entra agora recebe sem custo extra (confirmado). Apostilas dos próximos módulos sem custo extra ainda **não** confirmado.
-- **Módulo 01 — Tendências Pedagógicas** (8 eps, ~12 min): Mapa Geral Liberais × Progressistas; Liberal Tradicional; Renovada Progressivista (Escola Nova); Renovada Não-Diretiva (Carl Rogers); Liberal Tecnicista (Skinner); Progressista Libertadora (Paulo Freire); Progressista Libertária; Crítico-Social e Histórico-Crítica (Saviani).
-- **Módulo 02 — Teorias da Aprendizagem** (5 eps, ~10 min): Piaget; Vygotsky; Wallon; Ausubel; Ciclos de Vida Humana.
-- **Em produção:** Avaliação da Aprendizagem; Currículo e Didática.
-- **Simulado:** banco com **+500 questões** (sem quantitativo por tema por enquanto); 10 questões sorteadas do banco do módulo, com explicação em cada uma; o sorteio prioriza as que o aluno não viu; painel com meta de 70%.
-- **Bônus:** apostila de aprofundamento em PDF do Módulo 1 (20 páginas, 8 capítulos, 16 questões comentadas, pegadinhas, curiosidades, quadro comparativo, linha do tempo). Base: Libâneo, Saviani, Paulo Freire, Carl Rogers.
+- **Os 7 temas estão prontos** (vídeos, apostila e simulado em cada um; nada "em produção"). Assuntos de cada tema (chips dos cards):
+  - **Tendências Pedagógicas:** Liberais × Progressistas; Tradicional; Escola Nova; Não-Diretiva (Rogers); Tecnicista (Skinner); Libertadora (Paulo Freire); Libertária; Histórico-Crítica (Saviani). Simulado: 70 questões.
+  - **Teorias da Aprendizagem:** Piaget; Vygotsky; Wallon; Ausubel; Ciclos de Vida Humana; Revisão: de quem é? Simulado: mais de 40 (são 50).
+  - **Avaliação da Aprendizagem:** diagnóstica, formativa e somativa; Cipriano Luckesi; Jussara Hoffmann; análise de erros. Mais de 50 (60).
+  - **Currículo e Didática:** currículo por competências; projetos didáticos; sequências didáticas; saberes docentes. Mais de 50 (60).
+  - **BNCC · Anos Iniciais:** estrutura e etapas; competências gerais; Linguagens; Matemática; Ciências da Natureza; Ciências Humanas. Mais de 50 (58).
+  - **Alfabetização e Letramento:** Magda Soares; psicogênese (Emilia Ferreiro); políticas públicas; métodos; sondagem da escrita; atualização das políticas. Mais de 60 (63).
+  - **Direito à Educação e Inclusão:** educação, direito da criança; marcos da educação inclusiva; AEE nos anos iniciais; nova política (PAEE e PEI); quem faz o quê na inclusão. Mais de 50 (60).
+- **Duração real das pílulas** (vídeos horizontais, medida em 06/12/2026): cerca de 2 min cada, 78 min somando os 7 temas. Usada só na calculadora; a página não mostra duração.
+- **Simulado:** **421 questões** nos 7 temas → página diz "+400" / "mais de 400"; 10 questões sorteadas do banco do tema, com explicação em cada uma; o sorteio prioriza as que o aluno não viu; botão de reforço dos pontos fracos; cada questão indica a parte da apostila; evolução salva na conta (e-mail + PIN). Simulados no ar em https://sites.google.com/view/simulados-nao-erre-mais.
+- **Bônus:** uma apostila de aprofundamento em PDF **para cada tema**: um capítulo para cada pílula, ⚠️ pegadinha, 💡 curiosidade, 🎯 como cai na prova, 📌 resumo em 1 minuto, questões comentadas, quadro comparativo, linha do tempo e glossário. Na página, a apostila aparece com os livros 3D dos 7 temas (das pastas de entrega em Downloads, convertidos para webp 620×664).
 - **Professor:** Romário Costa — professor pedagogo; pós-graduado em Ensino Híbrido; graduado em Tecnologia Educacional (UFMT); formador de professores (rede municipal de Sapezal, MT); especialista em IA na personalização do ensino e da aprendizagem; criador do treinamento *Aulas Engajadoras*; músico, compositor, guitarrista, produtor audiovisual e musical. Citação: "O conhecimento é um lugar, e nós, professores, somos os guias que mostram o caminho para se chegar até ele."
 - **Redes:** Instagram e TikTok @prof.romariocosta; YouTube @engajadamente. Só na seção do professor e no rodapé (nunca perto dos CTAs).
 
@@ -129,9 +149,9 @@ Sempre respeitar `prefers-reduced-motion` e pausar animações fora da tela.
 - [ ] `CHECKOUT_URL` da Hotmart (fim do `<script>`)
 - [ ] `VIDEO_ID` do vídeo tutorial no YouTube
 - [x] Tempo de acesso (FAQ): 1 ano
-- [ ] Confirmar: apostilas dos próximos módulos sem custo extra (`[CONFIRMAR]` na seção da apostila)
-- [ ] Lista dos 7 temas + 2 bônus (capa do treinamento) para reorganizar a seção de módulos
-- [ ] Quantitativo de questões por tema
+- [x] Apostilas: os 7 temas já têm apostila pronta (sem "próximos módulos")
+- [x] Lista dos 7 temas para a seção de temas (os bônus ficam fora)
+- [x] Quantitativo de questões por tema (contado nos simulados publicados)
 
 ## Fluxo de trabalho técnico
 
@@ -179,3 +199,4 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-06 | Endereço definido: `naoerremais.engajadamente.cloud` (DNS criado na Hostinger, arquivo `CNAME` trocado). O antigo `naoerremais.ballestech.com.br` foi desativado, por escolha do dono |
 | 2026-12-06 | Divisão de papéis: o colaborador edita só a landing (visual, copy, seções); domínio, DNS, Hostinger e publicação/infra são pedidos ao dono |
 | 2026-12-06 | Colaborador sem conector da Hostinger (opção A): edita só a landing; operação vira um "pedido de operação" escrito pelo Claude dele, que o dono autoriza e executa na sessão dele (formato no CLAUDE.md) |
+| 2026-12-06 | Remodelação pedida pelo Romário com o estado atual do Estúdio: os 7 temas prontos, cada um na sua cor, no lugar de "2 módulos + em produção"; "módulo" trocado por "tema" em toda a página; saem os números que limitam (pílulas, episódios, pegadinhas, páginas, capítulos, durações); questões "mais de N" contadas nos simulados (+400 no total); apostila de bônus em cada tema, com os livros 3D; nome sempre "Método Não Erre Mais!"; bônus de matemática e informática fora (cursos separados) |
