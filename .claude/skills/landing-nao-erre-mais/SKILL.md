@@ -61,7 +61,7 @@ Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regr
 5. Números contam ao aparecer (`data-count`).
 6. **Vitrine 3D dos livros** (`#livros`): leque com os 7 livros (o da frente em destaque, os outros recuados e girados), gira sozinho enquanto está na tela, aceita arrastar, setas, teclado e pontos coloridos; o brilho do chão e a borda do prefácio pegam a cor do tema.
 7. Cartões do "Como funciona" inclinam com o mouse (`data-tilt`); barras do painel do simulado enchem ao aparecer.
-8. Cartas das pegadinhas viram em 3D ao tocar (`.card3d`).
+8. Cartas das pegadinhas viram em 3D ao tocar (`.card3d`). No verso, "assista à pílula" com botões para **o vídeo daquela pegadinha** no YouTube, TikTok e Instagram (`.watch`, nova aba; tocar no botão não desvira a carta). Só entram cartas com vídeo postado; rede sem o vídeo fica sem botão.
 9. Borda de luz girando no card da oferta (`@property --a`); selo de garantia flutuando; botão amarelo com brilho passando.
 10. Barra de progresso com as cores dos temas; barra de navegação de vidro; CTA fixo no celular (some na oferta).
 
@@ -82,7 +82,7 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
 7. Como funciona: Assista · Aprofunde · Treine + painel do simulado (exemplo ilustrativo)
 8. "Você cairia nessa?" (3 cartas que viram)
 9. Vídeo tutorial (só aparece quando `VIDEO_ID` tiver valor)
-10. Professor (foto com arco azul, selos, bio justificada, citação, redes)
+10. Professor **com a mesma estrutura e identidade das páginas "Quem sou" das apostilas** (`NaoErreMais/marca/quem_sou/` no Estúdio): duas páginas creme quadriculadas lado a lado (no celular, uma embaixo da outra). Esquerda: "quem criou o método", foto oficial de camisa branca na moldura amarela com selo "NÃO ERRE MAIS!", "Prof. Romário Costa" com marca-texto, selos, bio oficial justificada ("ponto nevrálgico" → "ponto-chave") e citação no quadro azul com trecho amarelo. Direita: "Continue estudando comigo" + cartões de Instagram, TikTok, YouTube, WhatsApp, Facebook e e-mail + "Bons estudos e NÃO ERRE MAIS!". Textos oficiais: não alterar
 11. Oferta (card com borda de luz, lista, bônus da apostila, R$ 97 à vista + "ou parcelado no cartão pela Hotmart") + garantia
 12. FAQ (8 perguntas)
 13. Chamada final ("ESTUDE CERTO. PARE DE ERRAR.") + rodapé (redes, aviso de que não garante aprovação)
@@ -117,7 +117,7 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
 - **Prefácios da vitrine:** gancho + prefácio de cada tema tirados da abertura da apostila do tema ("Antes de começar", "Para quem?", introdução), em `NaoErreMais/temas/<tema>/fonte/` no Estúdio do professor. Mudou a apostila → revise o prefácio.
 - **Bônus:** uma apostila de aprofundamento em PDF **para cada tema**: um capítulo para cada pílula, ⚠️ pegadinha, 💡 curiosidade, 🎯 como cai na prova, 📌 resumo em 1 minuto, questões comentadas, quadro comparativo, linha do tempo e glossário. Na página, a apostila aparece com os livros 3D dos 7 temas (das pastas de entrega em Downloads, convertidos para webp 620×664).
 - **Professor:** Romário Costa — professor pedagogo; pós-graduado em Ensino Híbrido; graduado em Tecnologia Educacional (UFMT); formador de professores (rede municipal de Sapezal, MT); especialista em IA na personalização do ensino e da aprendizagem; criador do treinamento *Aulas Engajadoras*; músico, compositor, guitarrista, produtor audiovisual e musical. Citação: "O conhecimento é um lugar, e nós, professores, somos os guias que mostram o caminho para se chegar até ele."
-- **Redes:** Instagram e TikTok @prof.romariocosta; YouTube @engajadamente. Só na seção do professor e no rodapé (nunca perto dos CTAs).
+- **Redes:** Instagram **@metodonaoerremais** (instagram.com/metodonaoerremais, desde 06/12/2026; antigo @romarioaulasengajadoras); TikTok @prof.romariocosta; YouTube @engajadamente. A assinatura da citação do livro ("Romário Costa · @prof.romariocosta") fica como está no livro. Só na seção do professor e no rodapé (nunca perto dos CTAs).
 
 ### Pendências (atualizar quando o usuário enviar)
 
@@ -178,3 +178,7 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-06 | Remodelação pedida pelo Romário com o estado atual do Estúdio: os 7 temas prontos, cada um na sua cor, no lugar de "2 módulos + em produção"; "módulo" trocado por "tema" em toda a página; saem os números que limitam (pílulas, episódios, pegadinhas, páginas, capítulos, durações); questões "mais de N" contadas nos simulados (+400 no total); apostila de bônus em cada tema, com os livros 3D; nome sempre "Método Não Erre Mais!"; bônus de matemática e informática fora (cursos separados) |
 | 2026-12-06 | **Nova identidade (v7)**, pedida pelo Romário: página escura, moderna e imersiva, com a cara dos banners do treinamento e o clima do UbiQ Edu, sem poluir; efeitos 3D; vitrine 3D com os livros dos 7 temas e um prefácio de cada (tirado da apostila); copy magnética sem exagero. Saem o mini simulado em chat, a calculadora, a comparação e o "para quem é". A versão clara foi guardada em `versoes-anteriores/v6-clara-7-temas.html` |
 | 2026-12-06 | Promessa nova: "Estude certo. Pare de errar." + "Não é sobre estudar por horas. É sobre acertar o que mais cai." (o Romário: "você não precisa estudar mais" desvaloriza o estudo). "Ponto nevrálgico" vira "ponto-chave". Saem "questões de bancas reais" e "a IA monta o simulado" até haver confirmação |
+| 2026-12-06 | Instagram da página trocado para @metodonaoerremais (pedido do Romário, repassado pela sessão Meta Ads). Os botões das cartas continuam apontando para cada Reels |
+| 2026-12-06 | Pedido do Romário: o verso de cada carta de pegadinha leva ao vídeo certo no Instagram, TikTok e YouTube. A carta Piaget × Vygotsky (sem vídeo postado) deu lugar a "'Liberal' quer dizer liberdade?" |
+| 2026-12-06 | Pedido do Romário: a seção do professor segue a estrutura e a identidade do livro (páginas "Quem sou" + "Continue estudando comigo") |
+| 2026-12-06 | Meta Pixel "Método Não Erre Mais!" (1169486838799896), pedido da sessão Meta Ads: PageView; ViewContent quando a oferta aparece (uma vez); InitiateCheckout no clique dos botões quando `CHECKOUT_URL` for o link da Hotmart; as UTMs da visita são repassadas ao link do checkout. Purchase vem da Hotmart |
