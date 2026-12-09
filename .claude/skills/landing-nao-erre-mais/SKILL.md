@@ -56,7 +56,7 @@ Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regr
 
 1. Fundo fixo: grade com máscara, três auroras azuis/amarela se movendo devagar e luz que segue o cursor (só com mouse).
 2. H1 entra palavra por palavra, saindo do desfoque.
-3. Topo: foto com halo e órbitas girando; livro 3D flutuando que troca entre os 7 temas e inclina com o mouse; chips de vidro (Dominado, Reforçar, mais de 400) com profundidade (`data-depth`).
+3. Topo (08/12/2026): **uma imagem só**, feita pela sessão de banners e aprovada pelo Romário — professor de camisa azul + os livros no padrão dos banners em duas fileiras (`NaoErreMais/marca/landing_topo/Landing_Topo_Professor_Livros_sem_fundo_1400x1520.png`), com halo azul atrás; chips de vidro (Dominado, Reforçar, mais de 400) com profundidade (`data-depth`), posicionados sem cobrir o rosto nem os livros. Sem órbitas e sem o livro que trocava de tema.
 4. Faixa amarela inclinada com os nomes dos temas correndo (`.marquee`).
 5. Números contam ao aparecer (`data-count`).
 6. **Vitrine 3D dos livros** (`#livros`): leque com os 7 livros (o da frente em destaque, os outros recuados e girados), gira sozinho enquanto está na tela, aceita arrastar, setas, teclado e pontos coloridos; o brilho do chão e a borda do prefácio pegam a cor do tema.
@@ -181,6 +181,7 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-07 | Tema "BNCC · Anos Iniciais" passa a se chamar "BNCC · Educação Infantil e Anos Iniciais" (aprovado pelo Romário, repassado pela sessão BNCC) |
 | 2026-12-07 | Vitrine: livro 3D novo da BNCC ("Educação Infantil e Anos Iniciais", de `temas/bncc-anos-iniciais/fonte/ebook/book_3d.png`) e prefácio com a Educação Infantil (direitos de aprendizagem e campos de experiência) + assunto "Educação Infantil", seguindo o CAP. 3 novo da apostila |
 | 2026-12-08 | Botões de compra apontam para o checkout com banner (`&checkoutMode=10`), pedido da sessão Hotmart com autorização do Romário |
+| 2026-12-08 | Topo: o livro de Tendências ao lado da foto deu lugar à imagem do professor com todos os livros no padrão dos banners (pedido do Romário; imagem da sessão de banners, aprovada por ele) |
 | 2026-12-07 | Segundo Meta Pixel "Método Não Erre Mais! (Jefferson)" (1954955822535842, portfólio Balles Tech), pedido da sessão Meta Ads: `fbq('init')` logo após o do professor (1169486838799896, que continua); PageView, ViewContent e InitiateCheckout vão para os dois (sem trackSingle); noscript com os dois IDs |
 | 2026-12-07 | Preço "de R$ 197 por R$ 97" (texto do Romário) e link do checkout promocional da Hotmart, repassados pela sessão Hotmart com o OK dele. Substitui a regra "sem preço riscado" |
 | 2026-12-06 | Instagram da página trocado para @metodonaoerremais (pedido do Romário, repassado pela sessão Meta Ads). Os botões das cartas continuam apontando para cada Reels |
