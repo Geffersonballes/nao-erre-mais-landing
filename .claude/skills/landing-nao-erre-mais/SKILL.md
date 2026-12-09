@@ -171,6 +171,7 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-11-23 | Banco do simulado: +500 questões (sem quantidade por tema); stat dos números com "+" fora do embaralhador |
 | 2026-11-23 | Acesso de 1 ano (FAQ); próximos módulos sem custo extra confirmado (tirado o `[CONFIRMAR]` dos módulos; o da apostila fica) |
 | 2026-11-23 | Foto real do Romário, recortada da capa do treinamento, na seção do professor (`.t-photo`) |
+| 2026-12-09 | Microsoft Clarity no `<head>` (projeto `zo117d0cjj`, o mesmo do painel Balles Sales; o painel separa as visitas pelo domínio), pedido do Gefferson para ver visitas, rolagem e origem por anúncio no painel |
 | 2026-12-09 | Botões de compra repassam também o `sck` ao checkout (o `sck` da visita ou, sem ele, o `utm_content` do anúncio), pedido do Gefferson para o painel saber de qual anúncio veio cada venda na Hotmart |
 | 2026-12-06 | Colaborador convidado no GitHub passa a ser o editor principal: constrói a página e define a identidade visual. Trabalho direto na `main`, uma pessoa por vez, sempre com `git pull` antes (regras no CLAUDE.md) |
 | 2026-12-06 | A página vai para um subdomínio de `engajadamente.cloud` (nome a definir), configurado pelo colaborador |
