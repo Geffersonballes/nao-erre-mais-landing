@@ -672,7 +672,9 @@ const TEM_CHECKOUT = CHECKOUT_URL && CHECKOUT_URL !== '#oferta';
 function checkoutComUtm() {
   /* repassa as UTMs da visita para o link da Hotmart */
   const u = new URL(CHECKOUT_URL, location.href), q = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(k => { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck'].forEach(k => { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
+  /* sck = código do anúncio na Hotmart (mostra na venda de qual anúncio ela veio) */
+  if (!u.searchParams.has('sck') && q.get('utm_content')) u.searchParams.set('sck', q.get('utm_content'));
   return u.toString();
 }
 document.querySelectorAll('a.cta').forEach(a => {
