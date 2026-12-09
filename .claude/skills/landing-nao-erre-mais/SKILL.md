@@ -36,9 +36,9 @@ Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regr
 | `--red` / `--cream` | `#C2452A` / `#FBF6EC` | selo "MÉTODO NÃO ERRE MAIS!" |
 | `--text` / `--muted` / `--dim` | `#EEF1F8` / `#A6B0CF` / `#6C789E` | texto |
 | `--glass` / `--line` | branco 4,5% / branco 8% | cartões de vidro e bordas |
-| `--c-tend` … `--c-dire` | cores dos temas | faixa de cores, prefácios, pontos |
+| `--c-tend` … `--c-legi` | cores dos temas | faixa de cores, prefácios, pontos |
 
-**Cor de cada tema** (vitrine, prefácio e faixa; as mesmas do Estúdio): Tendências #F26A1B · Teorias #1DBF73 · Avaliação #8A3BFF · Currículo #FF3D8B · BNCC #FFC629 · Alfabetização #1FBFB2 · Direito #A3E635 (grafite #2B3442 + limão).
+**Cor de cada tema** (vitrine, prefácio e faixa; as mesmas do Estúdio): Tendências #F26A1B · Teorias #1DBF73 · Avaliação #8A3BFF · Currículo #FF3D8B · BNCC #FFC629 · Alfabetização #1FBFB2 · Direito #A3E635 (grafite #2B3442 + limão) · Legislação #2E7BFF (azul royal #0A3AA8 → #2E7BFF).
 
 ### Tipografia (Google Fonts)
 
@@ -59,7 +59,7 @@ Se uma instrução nova contradiz uma regra antiga, a nova vale: atualize a regr
 3. Topo (08/12/2026): **uma imagem só**, feita pela sessão de banners e aprovada pelo Romário — professor de camisa azul + os livros no padrão dos banners em duas fileiras (`NaoErreMais/marca/landing_topo/Landing_Topo_Professor_Livros_sem_fundo_1400x1520.png`), com halo azul atrás; chips de vidro (Dominado, Reforçar, mais de 400) com profundidade (`data-depth`), posicionados sem cobrir o rosto nem os livros. Sem órbitas e sem o livro que trocava de tema.
 4. Faixa amarela inclinada com os nomes dos temas correndo (`.marquee`).
 5. Números contam ao aparecer (`data-count`).
-6. **Vitrine 3D dos livros** (`#livros`): leque com os 7 livros (o da frente em destaque, os outros recuados e girados), gira sozinho enquanto está na tela, aceita arrastar, setas, teclado e pontos coloridos; o brilho do chão e a borda do prefácio pegam a cor do tema.
+6. **Vitrine 3D dos livros** (`#livros`): leque com os 8 livros (o da frente em destaque, os outros recuados e girados), gira sozinho enquanto está na tela, aceita arrastar, setas, teclado e pontos coloridos; o brilho do chão e a borda do prefácio pegam a cor do tema.
 7. Cartões do "Como funciona" inclinam com o mouse (`data-tilt`); barras do painel do simulado enchem ao aparecer.
 8. Cartas das pegadinhas viram em 3D ao tocar (`.card3d`). No verso, "assista à pílula" com botões para **o vídeo daquela pegadinha** no YouTube, TikTok e Instagram (`.watch`, nova aba; tocar no botão não desvira a carta). Só entram cartas com vídeo postado; rede sem o vídeo fica sem botão.
 9. Borda de luz girando no card da oferta (`@property --a`); selo de garantia flutuando; botão amarelo com brilho passando.
@@ -76,7 +76,7 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
 1. Barra de vidro (selo mini + "Pedagogia", links Os livros · Como funciona · Professor · Dúvidas, botão "Quero entrar")
 2. **Topo:** selo + pílula; H1 **"ESTUDE CERTO. PARE DE ERRAR."** ("Pare de errar." com marca-texto amarelo); frase "Não é sobre estudar por horas. É sobre **acertar o que mais cai.**"; texto "Sem horas de vídeo nem material denso: pílulas de 2 minutos direto ao ponto-chave de cada tema…"; faixa de cores; CTA "Quero parar de errar" + "Abrir os livros"; preço. À direita: foto, livro 3D e chips.
 3. Faixa amarela com os temas
-4. Números: 7 temas prontos · +400 questões comentadas · 1 ano de acesso · 7 dias de garantia
+4. Números: 8 temas prontos · +400 questões comentadas · 1 ano de acesso · 7 dias de garantia
 5. O que derruba na prova: "Você estudou. Leu, grifou, resumiu. E na hora da questão, dois nomes pareciam certos." + Piaget ou Vygotsky? · Libertadora ou Libertária? · Alfabetização ou Letramento? + virada
 6. **A biblioteca do método** (vitrine 3D + **prefácio** de cada tema)
 7. Como funciona: Assista · Aprofunde · Treine + painel do simulado (exemplo ilustrativo)
@@ -97,14 +97,14 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
 - Preço riscado só se for um valor real. O painel do simulado na página é um exemplo e a página avisa isso.
 - Frases literais do Romário (da transcrição das aulas) são preferidas a frases inventadas.
 - **Nome sempre "Método Não Erre Mais!"**, com exclamação. **Nunca escrever "módulo"**: o curso é dividido em **temas**.
-- **Nenhum número que limite o conteúdo:** nada de quantidade de episódios/pílulas, capítulos, páginas ou pegadinhas; nada de duração por episódio ou por tema. Questões só como "mais de N" (arredondado para baixo). Exceção aprovada: Tendências pode dizer "70 questões". "7 temas" pode aparecer.
+- **Nenhum número que limite o conteúdo:** nada de quantidade de episódios/pílulas, capítulos, páginas ou pegadinhas; nada de duração por episódio ou por tema. Questões só como "mais de N" (arredondado para baixo). Exceção aprovada: Tendências pode dizer "70 questões". "8 temas" pode aparecer.
 - Os bônus de Raciocínio Lógico, Contagem e Probabilidade e Informática **não entram** na página: vão virar cursos separados na Hotmart.
 
 ### Dados do curso
 
 - **Preço (07/12/2026):** **"de R$ 197 por R$ 97"** (R$ 197 riscado em vermelho), à vista ou parcelado no cartão pela Hotmart. R$ 197 é o preço base cadastrado na Hotmart; R$ 97 é a oferta promocional. Checkout com banner (personalizado, sem boleto): `https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10` (`CHECKOUT_URL`); sem `&checkoutMode=10` abre o checkout padrão, sem banner. Preço cheio (R$ 197), se um dia precisar: `https://pay.hotmart.com/R108836375E?checkoutMode=10`. Número de parcelas e juros seguem a Hotmart: a página não mostra valor de parcela, número de parcelas nem "sem juros". Garantia de 7 dias. Venda pela Hotmart.
 - **Acesso:** 1 ano, a partir da compra, pelo app ou site da Hotmart.
-- **Os 7 temas estão prontos** (vídeos, apostila e simulado em cada um; nada "em produção"). Assuntos de cada tema (chips dos cards):
+- **Os 8 temas estão prontos** (Legislação Educacional entrou como 8º tema em 08/12/2026) (vídeos, apostila e simulado em cada um; nada "em produção"). Assuntos de cada tema (chips dos cards):
   - **Tendências Pedagógicas:** Liberais × Progressistas; Tradicional; Escola Nova; Não-Diretiva (Rogers); Tecnicista (Skinner); Libertadora (Paulo Freire); Libertária; Histórico-Crítica (Saviani). Simulado: 70 questões.
   - **Teorias da Aprendizagem:** Piaget; Vygotsky; Wallon; Ausubel; Ciclos de Vida Humana; Revisão: de quem é? Simulado: mais de 40 (são 50).
   - **Avaliação da Aprendizagem:** diagnóstica, formativa e somativa; Cipriano Luckesi; Jussara Hoffmann; análise de erros. Mais de 50 (60).
@@ -112,10 +112,11 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
   - **BNCC · Educação Infantil e Anos Iniciais:** estrutura e etapas; competências gerais; Linguagens; Matemática; Ciências da Natureza; Ciências Humanas. Mais de 50 (58).
   - **Alfabetização e Letramento:** Magda Soares; psicogênese (Emilia Ferreiro); políticas públicas; métodos; sondagem da escrita; atualização das políticas. Mais de 60 (63).
   - **Direito à Educação e Inclusão:** educação, direito da criança; marcos da educação inclusiva; AEE nos anos iniciais; nova política (PAEE e PEI); quem faz o quê na inclusão. Mais de 50 (60).
+  - **Legislação Educacional:** CF/88 arts. 205 a 214; financiamento e Fundeb; LDB: organização; etapas e modalidades; Novo PNE 2026–2036 (Lei nº 15.388/2026). Simulado com mais de 70 questões
 - **Duração real das pílulas** (vídeos horizontais, medida em 06/12/2026): cerca de 2 min cada, 78 min somando os 7 temas. A página só diz "cerca de 2 minutos" por pílula.
-- **Simulado:** **421 questões** nos 7 temas → página diz "+400" / "mais de 400"; 10 questões sorteadas do banco do tema, com explicação em cada uma; o sorteio prioriza as que o aluno não viu; botão de reforço dos pontos fracos; cada questão indica a parte da apostila; evolução salva na conta (e-mail + PIN). Simulados no ar em https://sites.google.com/view/simulados-nao-erre-mais.
+- **Simulado:** **421 questões** nos 7 primeiros temas + **76** de Legislação (08/12/2026) → página diz "+400" / "mais de 400"; 10 questões sorteadas do banco do tema, com explicação em cada uma; o sorteio prioriza as que o aluno não viu; botão de reforço dos pontos fracos; cada questão indica a parte da apostila; evolução salva na conta (e-mail + PIN). Simulados no ar em https://sites.google.com/view/simulados-nao-erre-mais.
 - **Prefácios da vitrine:** gancho + prefácio de cada tema tirados da abertura da apostila do tema ("Antes de começar", "Para quem?", introdução), em `NaoErreMais/temas/<tema>/fonte/` no Estúdio do professor. Mudou a apostila → revise o prefácio.
-- **Bônus:** uma apostila de aprofundamento em PDF **para cada tema**: um capítulo para cada pílula, ⚠️ pegadinha, 💡 curiosidade, 🎯 como cai na prova, 📌 resumo em 1 minuto, questões comentadas, quadro comparativo, linha do tempo e glossário. Na página, a apostila aparece com os livros 3D dos 7 temas (das pastas de entrega em Downloads, convertidos para webp 620×664).
+- **Bônus:** uma apostila de aprofundamento em PDF **para cada tema**: um capítulo para cada pílula, ⚠️ pegadinha, 💡 curiosidade, 🎯 como cai na prova, 📌 resumo em 1 minuto, questões comentadas, quadro comparativo, linha do tempo e glossário. Na página, a apostila aparece com os livros 3D dos 8 temas (das pastas de entrega em Downloads, convertidos para webp 620×664).
 - **Professor:** Romário Costa — professor pedagogo; pós-graduado em Ensino Híbrido; graduado em Tecnologia Educacional (UFMT); formador de professores (rede municipal de Sapezal, MT); especialista em IA na personalização do ensino e da aprendizagem; criador do treinamento *Aulas Engajadoras*; músico, compositor, guitarrista, produtor audiovisual e musical. Citação: "O conhecimento é um lugar, e nós, professores, somos os guias que mostram o caminho para se chegar até ele."
 - **Redes:** Instagram **@metodonaoerremais** (instagram.com/metodonaoerremais, desde 06/12/2026; antigo @romarioaulasengajadoras); TikTok @prof.romariocosta; YouTube @engajadamente. A assinatura da citação do livro ("Romário Costa · @prof.romariocosta") fica como está no livro. Só na seção do professor e no rodapé (nunca perto dos CTAs).
 
@@ -182,6 +183,7 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-07 | Vitrine: livro 3D novo da BNCC ("Educação Infantil e Anos Iniciais", de `temas/bncc-anos-iniciais/fonte/ebook/book_3d.png`) e prefácio com a Educação Infantil (direitos de aprendizagem e campos de experiência) + assunto "Educação Infantil", seguindo o CAP. 3 novo da apostila |
 | 2026-12-08 | Botões de compra apontam para o checkout com banner (`&checkoutMode=10`), pedido da sessão Hotmart com autorização do Romário |
 | 2026-12-08 | Topo: o livro de Tendências ao lado da foto deu lugar à imagem do professor com todos os livros no padrão dos banners (pedido do Romário; imagem da sessão de banners, aprovada por ele) |
+| 2026-12-08 | **Legislação Educacional entra como 8º tema** (Romário: "Sim, ir para 8 temas"): livro 3D e prefácio na vitrine (tirado do "Antes de começar" da apostila), cor #2E7BFF, "mais de 70 questões"; "7 temas"/"Sete livros" viram "8 temas"/"Oito livros" em números, vitrine, oferta e FAQ; faixa de cores com 8 cores |
 | 2026-12-07 | Segundo Meta Pixel "Método Não Erre Mais! (Jefferson)" (1954955822535842, portfólio Balles Tech), pedido da sessão Meta Ads: `fbq('init')` logo após o do professor (1169486838799896, que continua); PageView, ViewContent e InitiateCheckout vão para os dois (sem trackSingle); noscript com os dois IDs |
 | 2026-12-07 | Preço "de R$ 197 por R$ 97" (texto do Romário) e link do checkout promocional da Hotmart, repassados pela sessão Hotmart com o OK dele. Substitui a regra "sem preço riscado" |
 | 2026-12-06 | Instagram da página trocado para @metodonaoerremais (pedido do Romário, repassado pela sessão Meta Ads). Os botões das cartas continuam apontando para cada Reels |
