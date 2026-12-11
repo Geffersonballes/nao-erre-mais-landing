@@ -97,6 +97,7 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .hero h1{font-size:clamp(2.6rem,6.4vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.025em}
 .hero h1 .w{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(.35em);transition:opacity .9s,filter .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
 .hero h1.in .w{opacity:1;filter:none;transform:none}
+.hero #h1{font-size:clamp(1.85rem,8.2vw,4.3rem)}
 .hero h1 .mark{color:#0B1440;background:var(--yellow);padding:0 .18em;border-radius:.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero .sub{margin-top:22px;font-size:clamp(1.02rem,1.6vw,1.2rem);color:var(--muted);max-width:560px}
 .hero .sub b{color:#fff;font-weight:600}
@@ -153,6 +154,10 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .duel div span:last-child{text-align:right}
 .problem .turn{margin-top:40px;font:600 clamp(1.1rem,2vw,1.35rem)/1.5 var(--f-t);max-width:760px}
 .problem .turn b{color:var(--yellow)}
+.problem .go{color:var(--yellow);text-decoration:underline;text-underline-offset:4px}
+.virada{padding:70px 0 30px}
+.virada .lead b{color:var(--yellow)}
+.virada .so-ap{display:none}html.ap .virada .so-ap{display:inline}
 
 /* BIBLIOTECA 3D */
 .library{padding-top:120px;overflow:hidden}
@@ -257,7 +262,7 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .pg-band p{margin-top:10px;color:#C9D1EA;font-size:.94rem}
 .nets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 .net{display:flex;align-items:center;gap:12px;text-decoration:none;background:#fff;border:2px solid #14215C;border-radius:16px;padding:14px;color:#14215C;transition:transform .25s,box-shadow .25s}
-.net:hover,.net:focus-visible{transform:translateY(-3px);box-shadow:5px 6px 0 #14215C}
+a.net:hover,a.net:focus-visible{transform:translateY(-3px);box-shadow:5px 6px 0 #14215C}
 .net .ico{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#14215C;color:#FFD400}
 .net .ico svg{width:22px;height:22px}
 .net b{display:block;font:800 .98rem var(--f-t)}
@@ -445,7 +450,7 @@ fbq('track','PageView');
 <header class="top">
   <div class="nav">
     <a class="logo" href="#" aria-label="Método Não Erre Mais!, início"><span class="mini">NÃO ERRE MAIS!</span><span class="txt">Pedagogia</span></a>
-    <nav aria-label="Seções"><a href="#livros">Os livros</a><a href="#como">Como funciona</a><a href="#professor">Professor</a><a href="#faq">Dúvidas</a></nav>
+    <nav aria-label="Seções"><a href="#pegadinhas">Teste rápido</a><a href="#como">O método</a><a href="#simulado">Simulado</a><a href="#faq">Dúvidas</a></nav>
     <a class="btn cta" href="#oferta">Quero entrar</a>
   </div>
 </header>
@@ -456,8 +461,8 @@ fbq('track','PageView');
   <div class="wrap">
     <div>
       <div class="ap-hero">
-        <h1>Conhecimentos Específicos valem <span class="mark">60 dos 100 pontos</span> da sua prova objetiva. É o bloco que mais pesa na sua nota.</h1>
-        <p class="ap-sub">Não adianta ir bem em Português e travar justo nele. O <b>Método Não Erre Mais!</b> é um sistema de estudo e revisão do que a banca cobra em Conhecimentos Específicos: <b>aulas curtas, apostila e simulado</b>.</p>
+        <h1>Conhecimentos Específicos valem <span class="mark">60 dos 100 pontos</span> da sua prova objetiva. Você tem certeza de que domina?</h1>
+        <p class="ap-sub">Quem acha que já sabe deixa esse bloco para depois, e é nele que a banca coloca as pegadinhas. O <b>Método Não Erre Mais!</b> mostra o que ela cobra e, com o simulado, <b>aponta exatamente onde você ainda erra</b>.</p>
         <div class="ap-deal">
           <div class="pr"><small>acesso completo · 1 ano</small><s>R$ 97</s><b>R$ 67</b><span>à vista ou 12x de R$ 6,93 no cartão</span></div>
           <a class="btn cta ap-btn" href="#oferta">QUERO DOMINAR OS 60% POR R$ 67 →</a>
@@ -469,15 +474,15 @@ fbq('track','PageView');
         <span class="stamp">MÉTODO NÃO ERRE MAIS!</span>
         <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>PARA CONCURSOS</span>
       </div>
-      <h1 id="h1">Estude certo. <span class="mark">Pare de errar.</span></h1>
-      <p class="tagline rv d1">Não é sobre estudar por horas. É sobre <span class="hl">acertar o que mais cai.</span></p>
-      <p class="sub rv d1">Sem horas de vídeo nem material denso: pílulas de <b>2 minutos</b> direto ao <b>ponto-chave</b> de cada tema, uma apostila para aprofundar e um simulado que mostra <b>exatamente onde você ainda erra</b>.</p>
+      <h1 id="h1">Você acha que já domina <span class="mark">Conhecimentos Específicos?</span></h1>
+      <p class="tagline rv d1">É exatamente aí que <span class="hl">a banca te pega.</span></p>
+      <p class="sub rv d1">O <b>Método Não Erre Mais!</b> mostra o que a banca cobra em cada tema, desmonta as pegadinhas em pílulas de <b>2 minutos</b> e, com o simulado, aponta <b>exatamente onde você ainda erra</b>.</p>
       <div class="colorbar rv d2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="cta-row rv d2">
         <a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a>
-        <a class="ghost" href="#livros">Abrir os livros</a>
+        <a class="ghost" href="#pegadinhas">Fazer o teste rápido</a>
       </div>
-      <p class="price-note rv d3">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart · 7 dias de garantia</p>
+      <p class="price-note rv d3">de <s>R$ 97</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão pela Hotmart · 7 dias de garantia</p>
       </div>
     </div>
     <a class="hero-art rv d1 buy" id="heroArt" href="#oferta" aria-label="Ver a oferta do Método Não Erre Mais!">
@@ -492,6 +497,57 @@ fbq('track','PageView');
   <div class="scroll-hint" aria-hidden="true">role<i></i></div>
 </section>
 
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span></div></div>
+
+<!-- PROBLEMA -->
+<section class="problem" id="espelho">
+  <div class="wrap">
+    <span class="kick rv">por que você vai mal</span>
+    <h2 class="rv">Você leu Freire, conhece a LDB, já estudou a BNCC. <span class="dim">Por isso deixa Conhecimentos Específicos para depois.</span> E na hora da questão, <span class="hl">duas alternativas parecem certas.</span></h2>
+    <div class="duel">
+      <div class="rv"><span>Piaget</span><span class="vs">ou</span><span>Vygotsky?</span></div>
+      <div class="rv d1"><span>Libertadora</span><span class="vs">ou</span><span>Libertária?</span></div>
+      <div class="rv d2"><span>Alfabetização</span><span class="vs">ou</span><span>Letramento?</span></div>
+    </div>
+    <p class="turn rv">Não é falta de estudo. É a sensação de que já sabe. Quem acha que domina não revisa, e a banca aposta justamente na <b>troca de uma palavra, de um autor, de um número</b>.</p>
+    <p class="turn rv" style="margin-top:14px">Duvida? <a class="go" href="#pegadinhas">Faça o teste abaixo ↓</a></p>
+  </div>
+</section>
+
+<!-- PEGADINHAS -->
+<section id="pegadinhas" style="padding-top:20px">
+  <div class="wrap">
+    <div class="center">
+      <span class="kick rv">teste rápido</span>
+      <h2 class="rv">Você cairia <span class="hl">nessa?</span></h2>
+      <p class="lead rv d1" style="margin-top:16px">Três pegadinhas de verdade, tiradas das pílulas. Responda de cabeça e só depois toque na carta para ver o macete.</p>
+    </div>
+    <div class="traps">
+      <div class="card3d rv" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
+        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Renovada Progressivista” é uma tendência Progressista?</p><span class="hint">↻ toque para virar</span></div>
+        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Progressiv<u>i</u>sta, com “i” no meio, é a Escola Nova, e ela é <b>Liberal</b>.</p></div>
+      </div></div>
+      <div class="card3d rv d1" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
+        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">Libertadora e Libertária são a mesma coisa?</p><span class="hint">↻ toque para virar</span></div>
+        <div class="face back"><span class="t">o macete</span><p>Liber-ta-<b>DORA</b> é Paulo Freire: temas geradores e diálogo. <b>Libertária</b> é autogestão e assembleias.</p></div>
+      </div></div>
+      <div class="card3d rv d2" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
+        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Liberal” quer dizer liberdade?</p><span class="hint">↻ toque para virar</span></div>
+        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Segundo Libâneo, <b>Liberal</b> adapta e conserva; <b>Progressista</b> critica e transforma.</p></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIRADA -->
+<section class="virada">
+  <div class="wrap center">
+    <span class="kick rv">a boa notícia</span>
+    <h2 class="rv">Errar nesse bloco <span class="hl">tem conserto.</span></h2>
+    <p class="lead rv d1" style="margin-top:16px">A banca volta sempre aos mesmos autores, leis e documentos, e às mesmas trocas de palavra. Quem estuda o ponto-chave de cada tema e treina no que erra <b>chega à prova preparado para gabaritar Conhecimentos Específicos</b>.<span class="so-ap"> Em Aparecida de Goiânia, são 60 dos 100 pontos da prova objetiva.</span></p>
+  </div>
+</section>
 
 <!-- APARECIDA: três pilares -->
 <section class="ap-pilares">
@@ -510,31 +566,20 @@ fbq('track','PageView');
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span></div></div>
-
-<!-- NÚMEROS -->
-<section class="stats">
+<!-- COMO FUNCIONA -->
+<section id="como">
   <div class="wrap">
-    <div class="stat-grid">
-      <div class="stat rv"><b data-count="8">0</b><span>temas prontos, cada um com vídeos, apostila e simulado</span></div>
-      <div class="stat rv d1"><b>+<span data-count="450">0</span></b><span>questões comentadas nos simulados</span></div>
-      <div class="stat rv d2"><b><span data-count="1">0</span><em>ano</em></b><span>de acesso pela Hotmart, no celular ou no computador</span></div>
-      <div class="stat rv d3"><b><span data-count="7">0</span><em>dias</em></b><span>de garantia: não gostou, recebe tudo de volta</span></div>
+    <div class="center">
+      <span class="kick rv">o que é o Método Não Erre Mais!</span>
+      <h2 class="rv">Assista. Aprofunde. <span class="hl">Treine até acertar.</span></h2>
+      <p class="lead rv d1" style="margin-top:16px">Um sistema de estudo e revisão do que a banca cobra em Conhecimentos Específicos, em três passos.</p>
     </div>
-  </div>
-</section>
-
-<!-- PROBLEMA -->
-<section class="problem">
-  <div class="wrap">
-    <span class="kick rv">o que derruba na prova</span>
-    <h2 class="rv">Você estudou. <span class="dim">Leu, grifou, resumiu.</span> E na hora da questão, <span class="hl">dois nomes pareciam certos.</span></h2>
-    <div class="duel">
-      <div class="rv"><span>Piaget</span><span class="vs">ou</span><span>Vygotsky?</span></div>
-      <div class="rv d1"><span>Libertadora</span><span class="vs">ou</span><span>Libertária?</span></div>
-      <div class="rv d2"><span>Alfabetização</span><span class="vs">ou</span><span>Letramento?</span></div>
+    <div class="steps">
+      <div class="step rv" data-tilt><span class="ic">🎬</span><span class="num">01</span><h3>Assista</h3><p>Pílulas de cerca de 2 minutos, visuais e ritmadas, com as pegadinhas daquele assunto desmontadas.</p></div>
+      <div class="step rv d1" data-tilt><span class="ic">📖</span><span class="num">02</span><h3>Aprofunde</h3><p>Quer ir além? A apostila do tema traz um capítulo para cada pílula, com autores, esquemas e questões comentadas.</p></div>
+      <div class="step rv d2" data-tilt><span class="ic">🎯</span><span class="num">03</span><h3>Treine</h3><p>O simulado sorteia 10 questões, priorizando as que você ainda não viu, e explica cada resposta.</p></div>
     </div>
-    <p class="turn rv">A banca aposta nesse detalhe. O <b>Método Não Erre Mais!</b> foi feito para ele: mostra a diferença em poucos minutos, aprofunda quando você quiser e treina até a confusão sumir.</p>
+    
   </div>
 </section>
 
@@ -567,22 +612,18 @@ fbq('track','PageView');
   </div>
 </section>
 
-<!-- COMO FUNCIONA -->
-<section id="como">
+<!-- SIMULADO -->
+<section id="simulado" style="padding-top:40px">
   <div class="wrap">
     <div class="center">
-      <span class="kick rv">como funciona</span>
-      <h2 class="rv">Assista. Aprofunde. <span class="hl">Treine até acertar.</span></h2>
-    </div>
-    <div class="steps">
-      <div class="step rv" data-tilt><span class="ic">🎬</span><span class="num">01</span><h3>Assista</h3><p>Pílulas de cerca de 2 minutos, visuais e ritmadas, com as pegadinhas daquele assunto desmontadas.</p></div>
-      <div class="step rv d1" data-tilt><span class="ic">📖</span><span class="num">02</span><h3>Aprofunde</h3><p>Quer ir além? A apostila do tema traz um capítulo para cada pílula, com autores, esquemas e questões comentadas.</p></div>
-      <div class="step rv d2" data-tilt><span class="ic">🎯</span><span class="num">03</span><h3>Treine</h3><p>O simulado sorteia 10 questões, priorizando as que você ainda não viu, e explica cada resposta.</p></div>
+      <span class="kick rv">o simulado</span>
+      <h2 class="rv">Ele mostra <span class="hl">exatamente onde você erra.</span></h2>
+      <p class="lead rv d1" style="margin-top:16px">Mais de 450 questões comentadas. No fim de cada rodada, o botão <b>“Reforçar meus pontos fracos”</b> monta um treino só com os temas em que você mais errou.</p>
     </div>
     <div class="panel rv" id="panel">
       <div>
-        <h3>O simulado mostra onde você erra.</h3>
-        <p>No fim de cada rodada você vê o que já está dominado e o que precisa reforçar. Com um toque, ele monta um treino só com os seus pontos fracos, e cada questão indica a parte da apostila para revisar. Sua evolução fica salva na sua conta.</p>
+        <h3>Seu painel de desempenho</h3>
+        <p>Cada assunto aparece como dominado, em evolução ou para reforçar. Cada questão indica a parte da apostila para revisar, e sua evolução fica salva na sua conta.</p>
       </div>
       <div class="bars" aria-label="Exemplo do painel de desempenho">
         <div class="bar-row"><span>Jean Piaget</span><div class="bar"><i data-w="100" style="background:#1DBF73"></i></div><span class="badge b-dom">Dominado</span></div>
@@ -595,37 +636,24 @@ fbq('track','PageView');
   </div>
 </section>
 
-<!-- PEGADINHAS -->
-<section id="pegadinhas" style="padding-top:40px">
-  <div class="wrap">
-    <div class="center">
-      <span class="kick rv">teste rápido</span>
-      <h2 class="rv">Você cairia <span class="hl">nessa?</span></h2>
-      <p class="lead rv d1" style="margin-top:16px">Pegadinhas de verdade, tiradas das pílulas. Toque na carta para ver o macete.</p>
-    </div>
-    <div class="traps">
-      <div class="card3d rv" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Renovada Progressivista” é uma tendência Progressista?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Progressiv<u>i</u>sta, com “i” no meio, é a Escola Nova, e ela é <b>Liberal</b>.</p><div class="watch"><small>assista à pílula</small><div><a href="https://www.youtube.com/watch?v=SO5DW-cbMBE" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Escola Nova"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>YouTube</a><a href="https://www.tiktok.com/@prof.romariocosta/video/7710303622894079239" target="_blank" rel="noopener" aria-label="Assistir no TikTok: Escola Nova"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg>TikTok</a><a href="https://www.instagram.com/reel/DgiFYkLNLl-/" target="_blank" rel="noopener" aria-label="Assistir no Instagram: Escola Nova"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a></div></div></div>
-      </div></div>
-      <div class="card3d rv d1" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">Libertadora e Libertária são a mesma coisa?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p>Liber-ta-<b>DORA</b> é Paulo Freire: temas geradores e diálogo. <b>Libertária</b> é autogestão e assembleias.</p><div class="watch"><small>assista à pílula</small><div><a href="https://www.youtube.com/watch?v=cZgfDQ3RZL8" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Tendência Libertadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>YouTube</a><a href="https://www.tiktok.com/@prof.romariocosta/video/7710305003956751624" target="_blank" rel="noopener" aria-label="Assistir no TikTok: Tendência Libertadora"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg>TikTok</a><a href="https://www.instagram.com/prof.romariocosta/reel/Dgp3NWUN-y4/" target="_blank" rel="noopener" aria-label="Assistir no Instagram: Tendência Libertadora"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a></div></div></div>
-      </div></div>
-      <div class="card3d rv d2" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Liberal” quer dizer liberdade?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Segundo Libâneo, <b>Liberal</b> adapta e conserva; <b>Progressista</b> critica e transforma.</p><div class="watch"><small>assista à pílula</small><div><a href="https://www.youtube.com/watch?v=bELvXpUKMO4" target="_blank" rel="noopener" aria-label="Assistir no YouTube: Liberais × Progressistas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg>YouTube</a><a href="https://www.tiktok.com/@prof.romariocosta/video/7708992056756063508" target="_blank" rel="noopener" aria-label="Assistir no TikTok: Liberais × Progressistas"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg>TikTok</a><a href="https://www.instagram.com/reel/Df1Eye5BScW/" target="_blank" rel="noopener" aria-label="Assistir no Instagram: Liberais × Progressistas"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg>Instagram</a></div></div></div>
-      </div></div>
-    </div>
-  </div>
-</section>
-
 <!-- VÍDEO (aparece quando houver VIDEO_ID) -->
 <section class="video-sec" id="videoSec" style="padding-top:40px">
   <div class="wrap center">
     <span class="kick">veja funcionando</span>
     <h2>A plataforma <span class="hl">na prática</span></h2>
     <div class="video" id="video"></div>
+  </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="stats" style="padding:50px 0 20px">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat rv"><b data-count="8">0</b><span>temas prontos, cada um com vídeos, apostila e simulado</span></div>
+      <div class="stat rv d1"><b>+<span data-count="450">0</span></b><span>questões comentadas nos simulados</span></div>
+      <div class="stat rv d2"><b><span data-count="1">0</span><em>ano</em></b><span>de acesso pela Hotmart, no celular ou no computador</span></div>
+      <div class="stat rv d3"><b><span data-count="7">0</span><em>dias</em></b><span>de garantia: não gostou, recebe tudo de volta</span></div>
+    </div>
   </div>
 </section>
 
@@ -650,7 +678,7 @@ fbq('track','PageView');
       </article>
       <article class="page r">
         <div class="pg-band"><span class="pg-kick">continue estudando comigo</span><h3>A revisão continua <span>nas redes!</span></h3><p>Episódios novos, cortes com as pegadinhas que mais caem e dicas de prova.</p></div>
-        <div class="nets"><a class="net" href="https://www.instagram.com/metodonaoerremais/" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span><span class="tx"><b>Instagram</b><span class="h">@metodonaoerremais</span><small>instagram.com/metodonaoerremais</small></span></a><a class="net" href="https://www.tiktok.com/@prof.romariocosta" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg></span><span class="tx"><b>TikTok</b><span class="h">@prof.romariocosta</span><small>tiktok.com/@prof.romariocosta</small></span></a><a class="net" href="https://www.youtube.com/@engajadamente" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube</b><span class="h">@engajadamente</span><small>youtube.com/@engajadamente</small></span></a><a class="net" href="https://wa.me/5565992478366" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span><span class="tx"><b>WhatsApp</b><span class="h">Prof. Romário Costa</span><small>(65) 99247-8366</small></span></a><a class="net" href="https://www.facebook.com/RomarioMD3" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14 2c-3.3 0-4 2.4-4 4v2.5H8V12h2v10h4V12h2.8l.4-3.5H14z"/></svg></span><span class="tx"><b>Facebook</b><span class="h">Romário Costa</span><small>Página: Aulas Engajadoras</small></span></a><a class="net" href="mailto:romario.pedagogia@gmail.com" target="_blank" rel="noopener"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tx"><b>E-mail</b><span class="h">romario.pedagogia@gmail.com</span><small>Dúvidas, sugestões e parcerias</small></span></a></div>
+        <div class="nets"><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></span><span class="tx"><b>Instagram</b><span class="h">@metodonaoerremais</span><small>instagram.com/metodonaoerremais</small></span></div><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg></span><span class="tx"><b>TikTok</b><span class="h">@prof.romariocosta</span><small>tiktok.com/@prof.romariocosta</small></span></div><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></span><span class="tx"><b>YouTube</b><span class="h">@engajadamente</span><small>youtube.com/@engajadamente</small></span></div><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></span><span class="tx"><b>WhatsApp</b><span class="h">Prof. Romário Costa</span><small>(65) 99247-8366</small></span></div><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2.1L14 2c-3.3 0-4 2.4-4 4v2.5H8V12h2v10h4V12h2.8l.4-3.5H14z"/></svg></span><span class="tx"><b>Facebook</b><span class="h">Romário Costa</span><small>Página: Aulas Engajadoras</small></span></div><div class="net"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="tx"><b>E-mail</b><span class="h">romario.pedagogia@gmail.com</span><small>Dúvidas, sugestões e parcerias</small></span></div></div>
         <p class="pg-end">Bons estudos e <span>NÃO ERRE MAIS!</span></p>
         <div class="pg-foot"><span>MÉTODO NÃO ERRE MAIS!</span><span>PROF. ROMÁRIO COSTA</span></div>
       </article>
@@ -677,7 +705,7 @@ fbq('track','PageView');
           <li>1 ano de acesso pela Hotmart</li>
         </ul>
         <div class="bonus"><span class="tag">🎁 BÔNUS</span><b>Apostila de aprofundamento em PDF</b><span>Uma para cada tema, com pegadinhas, curiosidades, questões comentadas, quadro comparativo e linha do tempo.</span></div>
-        <div class="price so-std"><span class="small">investimento</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>97<small>à vista</small></div><p class="or">ou parcelado no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><p class="was">de <s>R$ 97</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
+        <div class="price so-std"><span class="small">investimento</span><p class="was">de <s>R$ 97</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><p class="was">de <s>R$ 97</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
         <a class="btn cta" href="#oferta">Quero o Método Não Erre Mais! <span class="arr">→</span></a>
         <p class="secure">🔒 compra segura · acesso imediato pela Hotmart</p>
       </div>
@@ -714,27 +742,26 @@ fbq('track','PageView');
     <h2 class="rv">Estude certo. <span class="hl">Pare de errar.</span></h2>
     <p class="lead rv">Não é sobre estudar por horas. É sobre acertar o que mais cai. Comece hoje.</p>
     <div class="rv"><a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a></div>
-    <p class="price-note rv"><span class="so-std">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart</span><span class="so-ap">de <s>R$ 97</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span> · garantia de 7 dias</p>
+    <p class="price-note rv"><span class="so-std">de <s>R$ 97</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span><span class="so-ap">de <s>R$ 97</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span> · garantia de 7 dias</p>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="soc"><a href="https://www.instagram.com/metodonaoerremais/" target="_blank" rel="noopener" aria-label="Instagram @metodonaoerremais"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a><a href="https://www.tiktok.com/@prof.romariocosta" target="_blank" rel="noopener" aria-label="TikTok @prof.romariocosta"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.4 2.2 1.9 3.8 4.1 4v3.2c-1.5 0-2.9-.5-4.1-1.3v6.3c0 3.4-2.7 6-6 6s-6-2.6-6-6 2.7-6 6-6c.3 0 .6 0 .9.1v3.3c-.3-.1-.6-.2-.9-.2-1.5 0-2.8 1.3-2.8 2.8s1.3 2.8 2.8 2.8 2.8-1.3 2.8-2.8V3h3.2z"/></svg></a><a href="https://www.youtube.com/@engajadamente" target="_blank" rel="noopener" aria-label="YouTube @engajadamente"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9v6l5-3z" fill="currentColor"/></svg></a></div>
+    
     <p>Método Não Erre Mais! · Pedagogia · Conhecimentos Específicos · Prof. Romário Costa</p>
     <p>Este produto não garante a aprovação em concursos. O resultado depende da dedicação de cada aluno.</p>
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="p so-std"><s>R$ 197</s> R$ 97<small>à vista ou parcelado</small></div><div class="p so-ap"><s>R$ 97</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
+<div class="sticky" id="sticky"><div class="p so-std"><s>R$ 97</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><div class="p so-ap"><s>R$ 97</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
-const CHECKOUT_URL = AP ? "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10"   // R$ 67, só Aparecida
-                        : "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10";  // R$ 97, página comum
-const PRECO = AP ? 67 : 97;
+const CHECKOUT_URL = "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10";   // R$ 67 para todos (11/12/2026); antiga R$ 97: off=tezm9qv8
+const PRECO = 67;
 try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); } catch (e) {}
 const VIDEO_ID = "";              // ID do vídeo tutorial no YouTube (ex.: "dQw4w9WgXcQ")
 /* ======================= */
