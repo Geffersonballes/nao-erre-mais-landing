@@ -144,7 +144,8 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .stat::before{content:"";position:absolute;inset:0;background:radial-gradient(240px circle at 0 0,rgba(255,212,0,.1),transparent 70%)}
 .stat b{display:block;font:900 clamp(2.4rem,5vw,3.4rem)/1 var(--f-t);letter-spacing:-.03em}
 .stat b em{font-style:normal;font-size:.42em;color:var(--yellow);margin-left:6px;letter-spacing:0}
-.stat span{display:block;margin-top:10px;color:var(--muted);font-size:.9rem}
+.stat>span{display:block;margin-top:10px;color:var(--muted);font-size:.9rem}
+.stat b span{display:inline;margin:0;color:inherit;font:inherit}
 
 /* problema */
 .problem h2{font-size:clamp(2rem,5vw,3.6rem);max-width:900px}
