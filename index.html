@@ -380,6 +380,44 @@ footer p + p{margin-top:6px}
   .marquee{margin:0 -20px}
 }
 @media (max-width:480px){.logo .txt{display:none}}
+
+/* ===== versão Aparecida de Goiânia (link com "aparecida") ===== */
+.so-ap,.ap-bar,.ap-hero,.ap-pilares{display:none}
+html.ap .so-std{display:none}
+html.ap .so-ap{display:revert}
+a.hero-art{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+a.seal{text-decoration:none;-webkit-tap-highlight-color:transparent}
+html.ap .ap-bar{display:block;position:fixed;top:0;left:0;right:0;z-index:72;height:32px;overflow:hidden;background:var(--yellow);color:#0B1440;font:800 .74rem/32px var(--f-t);letter-spacing:.06em;white-space:nowrap;text-transform:uppercase}
+.ap-bar .run{display:inline-flex;gap:48px;padding-left:16px;animation:apRun 22s linear infinite}
+@keyframes apRun{to{transform:translateX(-50%)}}
+html.ap header.top{top:40px}
+html.ap .progress{top:32px}
+html.ap .hero-brand,html.ap .std-hero{display:none}
+html.ap .ap-hero{display:block}
+.hero .ap-hero h1{font:900 clamp(1.5rem,6.1vw,3rem)/1.12 var(--f-t);letter-spacing:-.02em;text-transform:none;margin:0}
+.ap-hero .ap-sub{margin-top:10px;color:var(--muted);font-size:clamp(.92rem,3.6vw,1.1rem);line-height:1.45}
+.ap-hero .ap-sub b{color:var(--text)}
+.ap-deal{margin-top:16px;padding:12px 12px 10px;border-radius:18px;background:var(--glass);border:1px solid var(--line2)}
+.ap-deal .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.ap-deal .pr small{flex-basis:100%;font:700 .7rem var(--f-t);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.ap-deal .pr s{color:var(--muted);font:700 .95rem var(--f-t);text-decoration-color:var(--red);text-decoration-thickness:2px}
+.ap-deal .pr b{font:900 2.1rem/1 var(--f-t);color:#fff}
+.ap-deal .pr span{font-size:.86rem;color:var(--muted)}
+.btn.ap-btn{display:flex;width:100%;min-height:56px;margin-top:12px;padding:12px 10px;font-size:min(1.08rem,3.6vw);letter-spacing:0;white-space:nowrap;text-align:center}
+.ap-deal .ap-mini{margin-top:9px;font-size:.78rem;color:var(--dim);text-align:center}
+html.ap .ap-pilares{display:block;padding:56px 0 40px}
+.ap-pilares h2{font:900 clamp(1.4rem,5.4vw,2.2rem)/1.15 var(--f-t)}
+.ap-pilares .pil{display:grid;gap:12px;margin-top:20px}
+.ap-pilares .pil div{padding:16px 16px 16px 18px;border-radius:16px;background:var(--glass);border:1px solid var(--line);border-left:4px solid var(--yellow)}
+.ap-pilares .pil b{display:block;font:800 1.02rem/1.25 var(--f-t)}
+.ap-pilares .pil p{margin-top:6px;color:var(--muted);font-size:.92rem;line-height:1.45}
+.ap-pilares .ap-deal{max-width:560px;margin:22px auto 0}
+@media (min-width:860px){.ap-pilares .pil{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:979px){
+  html.ap .hero{min-height:0;padding:120px 0 28px}
+  html.ap .hero .wrap{gap:26px}
+}
+@media (prefers-reduced-motion:reduce){.ap-bar .run{animation:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   .rv,.hero h1 .w{opacity:1;transform:none;filter:none}
@@ -393,6 +431,7 @@ fbq('init','1954955822535842'); /* Pixel do Jefferson (Balles Tech) */
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1169486838799896&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1954955822535842&ev=PageView&noscript=1"></noscript>
+<script>try{if(/aparecida/i.test(decodeURIComponent(location.search)))document.documentElement.classList.add('ap')}catch(e){}</script>
 <!-- Microsoft Clarity (projeto do painel Balles Sales; visitas separadas por domínio) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
 </head>
@@ -402,6 +441,7 @@ fbq('track','PageView');
 <div class="bg-grid" aria-hidden="true"></div>
 <div class="cursor-light" aria-hidden="true"></div>
 
+<div class="ap-bar" aria-label="Atenção, candidatos de Aparecida de Goiânia: 60% da prova objetiva é Conhecimento Específico"><div class="run" aria-hidden="true"><span>⚠ Atenção, candidatos de Aparecida de Goiânia • 60% da prova objetiva é Conhecimento Específico</span><span>⚠ Atenção, candidatos de Aparecida de Goiânia • 60% da prova objetiva é Conhecimento Específico</span></div></div>
 <header class="top">
   <div class="nav">
     <a class="logo" href="#" aria-label="Método Não Erre Mais!, início"><span class="mini">NÃO ERRE MAIS!</span><span class="txt">Pedagogia</span></a>
@@ -415,7 +455,16 @@ fbq('track','PageView');
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="alvo" id="alvo" hidden><b>PE-I Pedagogia · Aparecida de Goiânia</b><span>Prova 31/01/2027 · Conhecimentos Específicos valem 60 de 100 pontos na objetiva</span></p>
+      <div class="ap-hero">
+        <h1>Conhecimentos Específicos valem <span class="mark">60 dos 100 pontos</span> da sua prova objetiva. É o bloco que mais pesa na sua nota.</h1>
+        <p class="ap-sub">Não adianta ir bem em Português e travar justo nele. O <b>Método Não Erre Mais!</b> é um sistema de estudo e revisão do que a banca cobra em Conhecimentos Específicos: <b>aulas curtas, apostila e simulado</b>.</p>
+        <div class="ap-deal">
+          <div class="pr"><small>acesso completo · 1 ano</small><s>R$ 97</s><b>R$ 67</b><span>à vista ou 12x de R$ 6,93 no cartão</span></div>
+          <a class="btn cta ap-btn" href="#oferta">QUERO DOMINAR OS 60% POR R$ 67 →</a>
+          <p class="ap-mini">PE-I Pedagogia · prova em 31/01/2027 · 7 dias de garantia</p>
+        </div>
+      </div>
+      <div class="std-hero">
       <div class="hero-brand rv">
         <span class="stamp">MÉTODO NÃO ERRE MAIS!</span>
         <span class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg>PARA CONCURSOS</span>
@@ -429,17 +478,36 @@ fbq('track','PageView');
         <a class="ghost" href="#livros">Abrir os livros</a>
       </div>
       <p class="price-note rv d3">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart · 7 dias de garantia</p>
+      </div>
     </div>
-    <div class="hero-art rv d1" id="heroArt" aria-hidden="true">
+    <a class="hero-art rv d1 buy" id="heroArt" href="#oferta" aria-label="Ver a oferta do Método Não Erre Mais!">
       <div class="halo" data-depth="8"></div>
       
       <img class="topo" src="img/topo.webp?v=59108e31" srcset="img/topo-520.webp?v=77f34e15 520w, img/topo.webp?v=59108e31 900w" sizes="(max-width: 900px) 92vw, 560px" alt="" data-depth="10" width="900" height="1106" fetchpriority="high" decoding="async">
       <div class="chip c1" data-depth="26"><span class="d">✓</span><span>Dominado<small>Jean Piaget</small></span></div>
       <div class="chip c2" data-depth="40"><span class="d">!</span><span>Reforçar<small>Henri Wallon</small></span></div>
       <div class="chip c3" data-depth="20"><span class="d">+</span><span>mais de 450<small>questões comentadas</small></span></div>
-    </div>
+    </a>
   </div>
   <div class="scroll-hint" aria-hidden="true">role<i></i></div>
+</section>
+
+
+<!-- APARECIDA: três pilares -->
+<section class="ap-pilares">
+  <div class="wrap">
+    <h2>O que o Método faz pelos seus 60 pontos</h2>
+    <div class="pil">
+      <div><b>1. O edital de Aparecida, por tema</b><p>Os conteúdos de Conhecimentos Específicos do PE-I Pedagogia organizados nos 8 temas: CF, LDB, ECA, PNE e BNCC, teorias da aprendizagem, currículo, inclusão e relações étnico-raciais, alfabetização e avaliação.</p></div>
+      <div><b>2. As pegadinhas da banca</b><p>Cada pílula de cerca de 2 minutos mostra a troca de palavra, de autor ou de número que derruba candidato, e como separar a alternativa certa da parecida.</p></div>
+      <div><b>3. Treino no que você erra</b><p>Simulado on-line com mais de 450 questões comentadas e o botão <b>“Reforçar meus pontos fracos”</b>, que monta o treino com os temas em que você mais errou.</p></div>
+    </div>
+    <div class="ap-deal">
+      <div class="pr"><small>acesso completo · 1 ano</small><s>R$ 97</s><b>R$ 67</b><span>à vista ou 12x de R$ 6,93 no cartão</span></div>
+      <a class="btn cta ap-btn" href="#oferta">QUERO DOMINAR OS 60% POR R$ 67 →</a>
+      <p class="ap-mini">7 dias de garantia: se não for para você, a Hotmart devolve 100% do valor.</p>
+    </div>
+  </div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span></div></div>
@@ -609,13 +677,13 @@ fbq('track','PageView');
           <li>1 ano de acesso pela Hotmart</li>
         </ul>
         <div class="bonus"><span class="tag">🎁 BÔNUS</span><b>Apostila de aprofundamento em PDF</b><span>Uma para cada tema, com pegadinhas, curiosidades, questões comentadas, quadro comparativo e linha do tempo.</span></div>
-        <div class="price"><span class="small">investimento</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>97<small>à vista</small></div><p class="or">ou parcelado no cartão pela Hotmart</p></div>
+        <div class="price so-std"><span class="small">investimento</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>97<small>à vista</small></div><p class="or">ou parcelado no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><p class="was">de <s>R$ 97</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
         <a class="btn cta" href="#oferta">Quero o Método Não Erre Mais! <span class="arr">→</span></a>
         <p class="secure">🔒 compra segura · acesso imediato pela Hotmart</p>
       </div>
     </div>
     <div class="guarantee rv">
-      <div class="seal"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
+      <a class="seal buy" href="#oferta" aria-label="7 dias de garantia: ir para o pagamento"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></a>
       <div><h3>Risco zero para você</h3><p>Entre, assista às pílulas e faça os simulados. Se em até 7 dias achar que não é para você, peça o reembolso pela Hotmart e receba 100% do valor de volta.</p></div>
     </div>
   </div>
@@ -646,7 +714,7 @@ fbq('track','PageView');
     <h2 class="rv">Estude certo. <span class="hl">Pare de errar.</span></h2>
     <p class="lead rv">Não é sobre estudar por horas. É sobre acertar o que mais cai. Comece hoje.</p>
     <div class="rv"><a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a></div>
-    <p class="price-note rv">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart · garantia de 7 dias</p>
+    <p class="price-note rv"><span class="so-std">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart</span><span class="so-ap">de <s>R$ 97</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span> · garantia de 7 dias</p>
   </div>
 </section>
 </main>
@@ -659,12 +727,15 @@ fbq('track','PageView');
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="p"><s>R$ 197</s> R$ 97<small>à vista ou parcelado</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
+<div class="sticky" id="sticky"><div class="p so-std"><s>R$ 197</s> R$ 97<small>à vista ou parcelado</small></div><div class="p so-ap"><s>R$ 97</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
-try { if (/aparecida/i.test(decodeURIComponent(location.search))) document.getElementById('alvo').hidden = false; } catch (e) {}
-const CHECKOUT_URL = "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10";   // cole o link do checkout da Hotmart
+const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
+const CHECKOUT_URL = AP ? "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10"   // R$ 67, só Aparecida
+                        : "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10";  // R$ 97, página comum
+const PRECO = AP ? 67 : 97;
+try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); } catch (e) {}
 const VIDEO_ID = "";              // ID do vídeo tutorial no YouTube (ex.: "dQw4w9WgXcQ")
 /* ======================= */
 
@@ -683,15 +754,15 @@ function checkoutComUtm() {
   if (!u.searchParams.has('sck') && q.get('utm_content')) u.searchParams.set('sck', q.get('utm_content'));
   return u.toString();
 }
-document.querySelectorAll('a.cta').forEach(a => {
+document.querySelectorAll('a.cta, a.buy').forEach(a => {
   if (!TEM_CHECKOUT) return;
   a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
-  a.addEventListener('click', () => track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: 97 }));
+  a.addEventListener('click', () => track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO }));
 });
 /* ViewContent: a oferta (preço) apareceu na tela, uma vez por visita */
 (() => {
   const of = document.getElementById('oferta'); if (!of || !('IntersectionObserver' in window)) return;
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: 97 }); } }, { threshold: .35 });
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: PRECO }); } }, { threshold: .35 });
   io.observe(of);
 })();
 
