@@ -216,6 +216,14 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 
 /* pegadinhas: cartas que viram */
 .traps{display:grid;gap:18px;margin-top:50px}
+.tour{padding:56px 0 10px;text-align:center}
+.tour-v{position:relative;display:block;width:100%;max-width:880px;margin:22px auto 0;padding:0;border:0;border-radius:22px;overflow:hidden;aspect-ratio:16/9;background:#0B1440;cursor:pointer;box-shadow:0 24px 60px -24px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.08)}
+.tour-v img,.tour-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover;display:block}
+.tour-play{position:absolute;left:50%;top:81%;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--yellow);box-shadow:0 10px 30px rgba(0,0,0,.5);transition:transform .2s}
+.tour-play:after{content:"";position:absolute;left:31px;top:24px;border-style:solid;border-width:15px 0 15px 24px;border-color:transparent transparent transparent #0B1440}
+.tour-v:hover .tour-play,.tour-v:focus-visible .tour-play{transform:scale(1.08)}
+.tour-dur{position:absolute;right:14px;bottom:12px;background:rgba(11,20,64,.85);color:#fff;font:700 .78rem var(--f-t);padding:4px 10px;border-radius:99px}
+@media (max-width:599px){.tour{padding-top:44px}.tour-v{border-radius:16px}.tour-play{width:64px;height:64px;margin:-32px 0 0 -32px}.tour-play:after{left:25px;top:19px;border-width:13px 0 13px 21px}}
 .teste-ce{max-width:600px;margin:34px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
 .teste-ce iframe{display:block;width:100%;height:520px;border:0;background:#FBF6EC}
 .card3d{perspective:1100px;height:250px;cursor:pointer;outline:none}
@@ -444,7 +452,11 @@ fbq('init','1954955822535842'); /* Pixel do Jefferson (Balles Tech) */
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1169486838799896&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1954955822535842&ev=PageView&noscript=1"></noscript>
-<script>try{if(/aparecida/i.test(decodeURIComponent(location.search)))document.documentElement.classList.add('ap')}catch(e){}</script>
+<script>/* cidade da visita: ?cidade=<nome> no link do anúncio; "aparecida" em qualquer parte do link também vale; fica guardada no navegador */
+try{var q=new URLSearchParams(location.search),c=(q.get('cidade')||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
+if(!c&&/aparecida/i.test(decodeURIComponent(location.search)))c='aparecida';
+if(c)localStorage.setItem('nem_cidade',c);else c=localStorage.getItem('nem_cidade')||'';
+window.NEM_CIDADE=c;if(c==='aparecida')document.documentElement.classList.add('ap')}catch(e){}</script>
 <!-- Microsoft Clarity (projeto do painel Balles Sales; visitas separadas por domínio) -->
 <script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
 </head>
@@ -487,7 +499,7 @@ fbq('track','PageView');
         <a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a>
         <a class="ghost" href="#pegadinhas">Fazer o teste rápido</a>
       </div>
-      <p class="price-note rv d3">de <s>R$ 197</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão pela Hotmart · 7 dias de garantia</p>
+      <p class="price-note rv d3">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão pela Hotmart · 7 dias de garantia</p>
       </div>
     </div>
     <a class="hero-art rv d1 buy" id="heroArt" href="#oferta" aria-label="Ver a oferta do Método Não Erre Mais!">
@@ -504,6 +516,17 @@ fbq('track','PageView');
 
 
 <div class="marquee" aria-hidden="true"><div class="track"><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span><span>Tendências Pedagógicas<i></i></span><span>Teorias da Aprendizagem<i></i></span><span>Avaliação da Aprendizagem<i></i></span><span>Currículo e Didática<i></i></span><span>BNCC · Educação Infantil e Anos Iniciais<i></i></span><span>Alfabetização e Letramento<i></i></span><span>Direito à Educação, Inclusão e Diversidade<i></i></span><span>Legislação Educacional<i></i></span></div></div>
+
+<!-- TOUR: vídeo "Método Não Erre Mais! por dentro" (YouTube ENGAJADAMENTE, 6uYbk7lEt1Q); o player só carrega no clique -->
+<section class="tour" id="tour">
+  <div class="wrap">
+    <span class="kick rv">veja por dentro</span>
+    <button class="tour-v rv d1" id="tourV" type="button" aria-label="Assistir: Método Não Erre Mais! por dentro (1 minuto)">
+      <img src="tour_capa.jpg" alt="Método Não Erre Mais! por dentro" width="1280" height="720" loading="lazy">
+      <span class="tour-play" aria-hidden="true"></span><span class="tour-dur">1 min</span>
+    </button>
+  </div>
+</section>
 
 <!-- PROBLEMA -->
 <section class="problem" id="espelho">
@@ -697,7 +720,7 @@ fbq('track','PageView');
           <li>1 ano de acesso pela Hotmart</li>
         </ul>
         <div class="bonus"><span class="tag">🎁 BÔNUS</span><b>Apostila de aprofundamento em PDF</b><span>Uma para cada tema, com pegadinhas, curiosidades, questões comentadas, quadro comparativo e linha do tempo.</span></div>
-        <div class="price so-std"><span class="small">investimento</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
+        <div class="price so-std"><span class="small">investimento</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>97<small>à vista</small></div><p class="or">ou parcelado no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><p class="was">de <s>R$ 197</s> por</p><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
         <a class="btn cta" href="#oferta">Quero o Método Não Erre Mais! <span class="arr">→</span></a>
         <p class="secure">🔒 compra segura · acesso imediato pela Hotmart</p>
       </div>
@@ -734,7 +757,7 @@ fbq('track','PageView');
     <h2 class="rv">Estude certo. <span class="hl">Pare de errar.</span></h2>
     <p class="lead rv">Não é sobre estudar por horas. É sobre acertar o que mais cai. Comece hoje.</p>
     <div class="rv"><a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a></div>
-    <p class="price-note rv"><span class="so-std">de <s>R$ 197</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span><span class="so-ap">de <s>R$ 197</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span> · garantia de 7 dias</p>
+    <p class="price-note rv"><span class="so-std">de <s>R$ 197</s> por <b>R$ 97 à vista</b> ou parcelado no cartão</span><span class="so-ap">de <s>R$ 197</s> por <b>R$ 67 à vista</b> ou 12x de R$ 6,93 no cartão</span> · garantia de 7 dias</p>
   </div>
 </section>
 </main>
@@ -747,14 +770,21 @@ fbq('track','PageView');
   </div>
 </footer>
 
-<div class="sticky" id="sticky"><div class="p so-std"><s>R$ 197</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><div class="p so-ap"><s>R$ 197</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
+<div class="sticky" id="sticky"><div class="p so-std"><s>R$ 197</s> R$ 97<small>à vista ou parcelado</small></div><div class="p so-ap"><s>R$ 197</s> R$ 67<small>à vista ou 12x de R$ 6,93</small></div><a class="btn cta" href="#oferta">Quero entrar</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
-const CHECKOUT_URL = "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10";   // R$ 67 para todos (11/12/2026); antiga R$ 97: off=tezm9qv8
-const PRECO = 67;
-try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); } catch (e) {}
+/* pagamento por cidade (decisão do professor, 11/12/2026). Cidade nova: acrescente aqui o nome do ?cidade= e o link da Hotmart */
+const CIDADES = {
+  aparecida: { url: "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10", preco: 67 },   // turma Aparecida de Goiânia
+  // campoverde: falta criar a oferta de R$ 67 na Hotmart
+};
+const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida)
+const CID = CIDADES[window.NEM_CIDADE] || GERAL;
+const CHECKOUT_URL = CID.url;
+const PRECO = CID.preco;
+try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (window.clarity) clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); } catch (e) {}
 const VIDEO_ID = "";              // ID do vídeo tutorial no YouTube (ex.: "dQw4w9WgXcQ")
 /* ======================= */
 
@@ -778,6 +808,18 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
   a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO }));
 });
+/* tour em vídeo: troca a capa pelo player do YouTube só quando a pessoa toca */
+(() => {
+  const b = document.getElementById('tourV'); if (!b) return;
+  b.addEventListener('click', () => {
+    if (b.querySelector('iframe')) return;
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/6uYbk7lEt1Q?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = 'Método Não Erre Mais! por dentro'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
+    try { if (window.clarity) clarity('event', 'tour_play'); } catch (e) {}
+  });
+})();
 /* simulado embutido (mesmo site): altura automática, rolagem e botão de compra medido */
 (() => {
   const f = document.getElementById('testeCE'); if (!f) return;
