@@ -216,6 +216,8 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 
 /* pegadinhas: cartas que viram */
 .traps{display:grid;gap:18px;margin-top:50px}
+.teste-ce{max-width:600px;margin:34px auto 0;border-radius:24px;overflow:hidden;box-shadow:0 24px 60px -24px rgba(0,0,0,.8)}
+.teste-ce iframe{display:block;width:100%;height:520px;border:0;background:#FBF6EC}
 .card3d{perspective:1100px;height:250px;cursor:pointer;outline:none}
 .card3d .in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .card3d.flip .in{transform:rotateY(180deg)}
@@ -524,22 +526,9 @@ fbq('track','PageView');
     <div class="center">
       <span class="kick rv">teste rápido</span>
       <h2 class="rv">Você cairia <span class="hl">nessa?</span></h2>
-      <p class="lead rv d1" style="margin-top:16px">Três pegadinhas de verdade, tiradas das pílulas. Responda de cabeça e só depois toque na carta para ver o macete.</p>
+      <p class="lead rv d1" style="margin-top:16px">Faça o simulado: 10 questões no nível da prova, sem cadastro. O resultado aparece no final.</p>
     </div>
-    <div class="traps">
-      <div class="card3d rv" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Renovada Progressivista” é uma tendência Progressista?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Progressiv<u>i</u>sta, com “i” no meio, é a Escola Nova, e ela é <b>Liberal</b>.</p></div>
-      </div></div>
-      <div class="card3d rv d1" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">Libertadora e Libertária são a mesma coisa?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p>Liber-ta-<b>DORA</b> é Paulo Freire: temas geradores e diálogo. <b>Libertária</b> é autogestão e assembleias.</p></div>
-      </div></div>
-      <div class="card3d rv d2" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
-        <div class="face front"><span class="t">tendências pedagógicas</span><p class="q">“Liberal” quer dizer liberdade?</p><span class="hint">↻ toque para virar</span></div>
-        <div class="face back"><span class="t">o macete</span><p><b>Não!</b> Segundo Libâneo, <b>Liberal</b> adapta e conserva; <b>Progressista</b> critica e transforma.</p></div>
-      </div></div>
-    </div>
+    <div class="teste-ce rv"><iframe id="testeCE" src="teste/" title="Simulado: Testando seus Conhecimentos Específicos" loading="lazy" scrolling="no"></iframe></div>
   </div>
 </section>
 
@@ -789,6 +778,24 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
   a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO }));
 });
+/* simulado embutido (mesmo site): altura automática, rolagem e botão de compra medido */
+(() => {
+  const f = document.getElementById('testeCE'); if (!f) return;
+  const topo = () => { const y = f.getBoundingClientRect().top + scrollY - 90; if (Math.abs(scrollY - y) > 40) scrollTo({ top: y, behavior: 'smooth' }); };
+  f.addEventListener('load', () => {
+    let d; try { d = f.contentDocument; } catch (e) { return; } if (!d || !d.body) return;
+    const st = d.createElement('style'); st.textContent = 'html,body{height:auto!important;min-height:0!important}.topo{gap:12px}.topo span:first-child{white-space:nowrap}.topo span:last-child{text-align:right}'; d.head.appendChild(st);
+    const w = d.querySelector('.w') || d.body;
+    const ajusta = () => { f.style.height = Math.ceil(w.getBoundingClientRect().height) + 'px'; };
+    ajusta(); if ('ResizeObserver' in window) new ResizeObserver(ajusta).observe(d.body); setInterval(ajusta, 1500);
+    d.addEventListener('click', e => {
+      const b = e.target.closest && e.target.closest('button, a'); if (!b) return;
+      if (b.id === 'go' || b.id === 'nx') setTimeout(() => { ajusta(); topo(); }, 60);
+      if (b.id === 'cta' && TEM_CHECKOUT) { b.href = checkoutComUtm(); b.target = '_blank'; b.rel = 'noopener'; track('InitiateCheckout', { content_name: 'Método Não Erre Mais! (simulado)', currency: 'BRL', value: PRECO }); }
+    }, true);
+    try { if (window.clarity) clarity('event', 'simulado_carregado'); } catch (e) {}
+  });
+})();
 /* ViewContent: a oferta (preço) apareceu na tela, uma vez por visita */
 (() => {
   const of = document.getElementById('oferta'); if (!of || !('IntersectionObserver' in window)) return;
