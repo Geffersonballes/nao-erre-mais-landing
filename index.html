@@ -820,7 +820,11 @@ function checkoutComUtm() {
 document.querySelectorAll('a.cta, a.buy').forEach(a => {
   if (!TEM_CHECKOUT) return;
   a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
-  a.addEventListener('click', () => track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO }));
+  a.addEventListener('click', () => {
+    track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
+    /* Google Ads: conversão "NEM | Início de checkout (clique comprar)" */
+    try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18595396645/ng2ZCJSx0MwdEKX4_KJF', value: PRECO, currency: 'BRL' }); } catch (e) {}
+  });
 });
 /* tour em vídeo: troca a capa pelo player do YouTube só quando a pessoa toca */
 (() => {
