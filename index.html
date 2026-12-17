@@ -452,6 +452,10 @@ html.ap .ap-pilares{display:block;padding:56px 0 40px}
   .rv,.hero h1 .w{opacity:1;transform:none;filter:none}
 }
 </style>
+<script>/* visita interna (dono, professor, equipe): abrir uma vez com ?interno=1 marca o aparelho e a página deixa de contar a visita no Clarity, no Google Ads e nos Pixels da Meta; ?interno=0 desmarca */
+try{var qi=new URLSearchParams(location.search).get('interno');if(qi==='1')localStorage.setItem('nem_interno','1');if(qi==='0')localStorage.removeItem('nem_interno');
+window.NEM_INTERNO=localStorage.getItem('nem_interno')==='1';if(window.NEM_INTERNO){window.fbq=function(){};window.fbq.loaded=!0;window._fbq=window.fbq;
+document.addEventListener('DOMContentLoaded',function(){var b=document.createElement('div');b.textContent='Modo interno: esta visita não conta';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;background:#111a;color:#fff;font:600 11px/1.2 sans-serif;padding:5px 8px;border-radius:6px;pointer-events:none';document.body.appendChild(b)})}}catch(e){}</script>
 <!-- Meta Pixels: "Método Não Erre Mais!" (1169486838799896, do professor) e "Método Não Erre Mais! (Jefferson)" (1954955822535842) -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -466,10 +470,10 @@ if(!c&&/aparecida/i.test(decodeURIComponent(location.search)))c='aparecida';
 if(c)localStorage.setItem('nem_cidade',c);else c=localStorage.getItem('nem_cidade')||'';
 window.NEM_CIDADE=c;if(c==='aparecida')document.documentElement.classList.add('ap')}catch(e){}</script>
 <!-- Google tag (gtag.js) do Google Ads, conta 762-936-1644 (Balles Tech) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18595396645"></script>
+<script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18595396645';document.head.appendChild(gs)}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');</script>
 <!-- Microsoft Clarity (projeto do painel Balles Sales; visitas separadas por domínio) -->
-<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
+<script>if(!window.NEM_INTERNO)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
