@@ -69,6 +69,11 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .nav nav a{text-decoration:none;font:600 .86rem var(--f-t);color:var(--muted);padding:8px 14px;border-radius:999px;transition:color .2s,background .2s}
 .nav nav a:hover{color:#fff;background:var(--glass2)}
 .nav .btn{padding:11px 20px;font-size:.86rem;white-space:nowrap}
+/* atalhos do topo: Material grátis (só quando o bloco #material aparece) e Fale conosco. No celular viram uma fileira abaixo da barra */
+.nav nav a.mat-ir{color:var(--yellow)}.nav nav a{white-space:nowrap}[data-mat-ir][hidden]{display:none!important}
+.atalhos{display:none}#material{scroll-margin-top:120px}
+@media (max-width:1180px){.nav nav a{padding:8px 10px}.nav nav a.nav-opc{display:none}}
+@media (max-width:959px){.nav nav a:not(.mat-ir):not(.wa-link){display:none}}
 
 /* botões */
 .btn{--h:0;position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:800 1rem var(--f-t);letter-spacing:.01em;color:#0B1440;background:var(--yellow);padding:18px 30px;border-radius:999px;border:0;cursor:pointer;box-shadow:0 0 0 1px rgba(255,212,0,.5),0 14px 40px -10px rgba(255,212,0,.55);transition:transform .25s,box-shadow .25s}
@@ -410,6 +415,10 @@ footer p + p{margin-top:6px}
   section{padding:84px 0}
   .nav nav{display:none}
   .nav .btn{margin-left:auto}
+  .atalhos{pointer-events:auto;display:flex;justify-content:center;gap:8px;margin-top:8px}
+  .atalhos a{font:700 .8rem var(--f-t);padding:8px 14px;border-radius:999px;background:rgba(9,16,44,.78);border:1px solid var(--line2);color:#fff;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+  .atalhos a.mat-ir{background:var(--yellow);color:#111;border-color:transparent}
+  html:not(.ap) .hero,html.ap .hero{padding-top:156px}
   .stage{--bw:175px;--gap:.5}
   .card3d{height:280px}
   .chip{font-size:.74rem;padding:8px 11px}
@@ -497,9 +506,10 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
 <header class="top">
   <div class="nav">
     <a class="logo" href="#" aria-label="Método Não Erre Mais!, início"><span class="mini">NÃO ERRE MAIS!</span><span class="txt">Pedagogia</span></a>
-    <nav aria-label="Seções"><a href="#pegadinhas">Teste rápido</a><a href="#como">O método</a><a href="#livros">O que você recebe</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a></nav>
+    <nav aria-label="Seções"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Material grátis</a><a href="#pegadinhas">Teste rápido</a><a class="nav-opc" href="#como">O método</a><a class="nav-opc" href="#livros">O que você recebe</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a><a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">Fale conosco</a></nav>
     <a class="btn cta" href="#oferta">Quero entrar</a>
   </div>
+  <div class="atalhos"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Material grátis</a><a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">💬 Fale conosco</a></div>
 </header>
 
 <main>
@@ -873,9 +883,19 @@ const fine = matchMedia('(pointer: fine)').matches;
   if (!box || !MAT || !teste) return;
   box.hidden = false;
   box.querySelector('[data-mat-cidade]').textContent = MAT[2];
-  const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]');
+  const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
   const wa = 'https://wa.me/556592478366?text=' + encodeURIComponent(`Quero receber o material grátis da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
   abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; form.nome.focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
+  /* atalho no menu do topo (pedido do Gefferson, 19/12/2026): leva ao bloco já com o formulário aberto */
+  document.querySelectorAll('[data-mat-ir]').forEach(a => {
+    a.hidden = false;
+    a.addEventListener('click', ev => {
+      ev.preventDefault();
+      if (!abrir.hidden && ok.hidden) { abrir.hidden = true; form.hidden = false; }
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try { if (window.clarity) clarity('event', 'material_menu'); } catch (e) {}
+    });
+  });
   form.addEventListener('input', () => { erro.hidden = true; });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
@@ -887,7 +907,7 @@ const fine = matchMedia('(pointer: fine)').matches;
     try { fetch('https://n8n.ballestech.com.br/webhook/nem-material', { method: 'POST', body: dados, keepalive: true }).catch(() => {}); } catch (e) {}
     try { if (window.clarity) clarity('event', 'material_enviou'); } catch (e) {}
     form.hidden = true;
-    const ok = box.querySelector('[data-mat-ok]'); ok.hidden = false; ok.querySelector('[data-mat-link]').href = wa;
+    ok.hidden = false; ok.querySelector('[data-mat-link]').href = wa;
     setTimeout(() => { location.href = wa; }, 400);
   });
 })();
