@@ -807,7 +807,7 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
       <p data-mat-txt>Receba no seu WhatsApp a apostila grátis para o concurso de <b data-mat-cidade></b>.</p>
       <button class="btn" type="button" data-mat-abrir>Quero a minha apostila grátis</button>
       <form data-mat-form hidden novalidate>
-        <label data-mat-escolha hidden>Sua cidade<select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde">Campo Verde</option><option value="barra">Barra do Garças</option></select></label>
+        <label data-mat-escolha hidden>Sua cidade<select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde" disabled>Campo Verde (em breve)</option><option value="barra">Barra do Garças</option></select></label>
         <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
         <label>Seu e-mail<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
         <label>Seu WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
@@ -890,6 +890,14 @@ const fine = matchMedia('(pointer: fine)').matches;
   const teste = new URLSearchParams(location.search).get('material') === '1';
   box.hidden = false;
   const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
+  /* Campo Verde: o edital ainda não saiu, a apostila fica "em breve" (pedido do Gefferson, 19/12/2026) */
+  const EM_BREVE = ['campoverde'];
+  if (fixa && EM_BREVE.includes(fixa[0])) {
+    box.querySelector('[data-mat-txt]').textContent = `A apostila grátis de ${fixa[2]} chega em breve: o edital ainda não saiu. Assim que sair, ela aparece aqui.`;
+    abrir.hidden = true;
+    document.querySelectorAll('[data-mat-ir]').forEach(a => { a.hidden = false; a.addEventListener('click', ev => { ev.preventDefault(); box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+    return;
+  }
   if (fixa) box.querySelector('[data-mat-cidade]').textContent = fixa[2];
   else { box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba a apostila grátis no seu WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }
   abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
