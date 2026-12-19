@@ -72,7 +72,8 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 /* atalhos do topo: Material grátis (só quando o bloco #material aparece) e Fale conosco. No celular viram uma fileira abaixo da barra */
 .nav nav a.mat-ir{color:var(--yellow)}.nav nav a{white-space:nowrap}[data-mat-ir][hidden]{display:none!important}
 .atalhos{display:none}#material{scroll-margin-top:120px}
-@media (max-width:1180px){.nav nav a{padding:8px 10px}.nav nav a.nav-opc{display:none}}
+.nav nav a.nav-opc{display:none}
+@media (max-width:1180px){.nav nav a{padding:8px 10px}}
 @media (max-width:959px){.nav nav a:not(.mat-ir):not(.wa-link){display:none}}
 
 /* botões */
@@ -84,13 +85,13 @@ header.top{position:fixed;top:14px;left:0;right:0;z-index:70;pointer-events:none
 .ghost{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font:700 .98rem var(--f-t);color:#fff;padding:17px 26px;border-radius:999px;border:1px solid var(--line2);background:var(--glass);transition:border-color .25s,background .25s}
 .ghost:hover{border-color:var(--yellow);background:var(--glass2)}
 .wa-duvida{margin-top:34px}.wa-duvida p{color:var(--muted);margin:0 0 14px}
-/* material grátis (em teste: só aparece com ?material=1) */
+/* apostila grátis (aberta a todos desde 19/12/2026) */
 .material{max-width:560px;margin:46px auto 0;padding:28px 24px;border-radius:24px;border:1px solid var(--line2);background:var(--glass);text-align:center}
 .material h3{font-size:clamp(1.3rem,2.4vw,1.6rem);margin:0 0 8px}.material>p{color:var(--muted);margin:0 0 18px}
 .material form{display:grid;gap:12px;text-align:left;margin-top:18px}
 .material label{display:grid;gap:6px;font:600 .86rem var(--f-t);color:var(--text)}
-.material input{font:400 1rem var(--f-b);color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;width:100%}
-.material input:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:transparent}
+.material input,.material select{font:400 1rem var(--f-b);color:var(--text);background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;width:100%}
+.material input:focus,.material select:focus{outline:2px solid var(--yellow);outline-offset:1px;border-color:transparent}
 .material .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .material .btn{width:100%;margin-top:4px}.material small{color:var(--dim);font-size:.78rem;line-height:1.45}
 .material .ok{color:var(--text);margin:14px 0 0}.material .ok a{color:var(--yellow)}
@@ -415,9 +416,12 @@ footer p + p{margin-top:6px}
   section{padding:84px 0}
   .nav nav{display:none}
   .nav .btn{margin-left:auto}
-  .atalhos{pointer-events:auto;display:flex;justify-content:center;gap:8px;margin-top:8px}
+  .atalhos{pointer-events:auto;display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;padding-inline:14px}
   .atalhos a{font:700 .8rem var(--f-t);padding:8px 14px;border-radius:999px;background:rgba(9,16,44,.78);border:1px solid var(--line2);color:#fff;text-decoration:none;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-  .atalhos a.mat-ir{background:var(--yellow);color:#111;border-color:transparent}
+  .atalhos a.mat-ir{background:var(--yellow);color:#111;border-color:transparent;white-space:nowrap;font-size:.78rem;padding:9px 14px}
+  .atalhos .ou{font:700 .78rem var(--f-t);color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  @media (max-width:359px){.atalhos{gap:5px;padding-inline:8px}.atalhos a.mat-ir{font-size:.72rem;padding:9px 11px}}
+  .atalhos a.fale{flex:none;width:36px;height:36px;padding:0;display:grid;place-items:center;background:#25D366;border-color:transparent;color:#fff}.atalhos a.fale svg{width:20px;height:20px}
   html:not(.ap) .hero,html.ap .hero{padding-top:156px}
   .stage{--bw:175px;--gap:.5}
   .card3d{height:280px}
@@ -506,10 +510,10 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
 <header class="top">
   <div class="nav">
     <a class="logo" href="#" aria-label="Método Não Erre Mais!, início"><span class="mini">NÃO ERRE MAIS!</span><span class="txt">Pedagogia</span></a>
-    <nav aria-label="Seções"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Material grátis</a><a href="#pegadinhas">Teste rápido</a><a class="nav-opc" href="#como">O método</a><a class="nav-opc" href="#livros">O que você recebe</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a><a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">Fale conosco</a></nav>
+    <nav aria-label="Seções"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Garanta já a sua apostila grátis</a><a href="#pegadinhas">Teste rápido</a><a class="nav-opc" href="#como">O método</a><a class="nav-opc" href="#livros">O que você recebe</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a><a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">Fale conosco</a></nav>
     <a class="btn cta" href="#oferta">Quero entrar</a>
   </div>
-  <div class="atalhos"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Material grátis</a><a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">💬 Fale conosco</a></div>
+  <div class="atalhos"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Garanta já a sua apostila grátis</a><span class="ou" aria-hidden="true">ou</span><a class="wa-link fale" href="https://wa.me/556592478366" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a></div>
 </header>
 
 <main>
@@ -799,10 +803,11 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
       <details class="rv"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe todo o valor de volta.</p></details>
     </div>
     <div class="material" id="material" hidden>
-      <h3>Material bônus grátis</h3>
-      <p>Receba no seu WhatsApp o material grátis para o concurso de <b data-mat-cidade></b>.</p>
-      <button class="btn" type="button" data-mat-abrir>Quero o material grátis</button>
+      <h3>Garanta já a sua apostila grátis</h3>
+      <p data-mat-txt>Receba no seu WhatsApp a apostila grátis para o concurso de <b data-mat-cidade></b>.</p>
+      <button class="btn" type="button" data-mat-abrir>Quero a minha apostila grátis</button>
       <form data-mat-form hidden novalidate>
+        <label data-mat-escolha hidden>Sua cidade<select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde">Campo Verde</option><option value="barra">Barra do Garças</option></select></label>
         <label>Seu nome<input name="nome" autocomplete="name" required maxlength="80"></label>
         <label>Seu e-mail<input name="email" type="email" autocomplete="email" required maxlength="120"></label>
         <label>Seu WhatsApp com DDD<input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
@@ -811,7 +816,7 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
         <button class="btn" type="submit">Receber no WhatsApp</button>
         <small>Ao enviar, você autoriza o contato do Prof. Romário pelo WhatsApp e pelo e-mail. Para não receber mais mensagens, é só responder SAIR.</small>
       </form>
-      <p class="ok" data-mat-ok hidden>Pronto! Abrimos o seu WhatsApp com a mensagem pronta: <b>toque em enviar</b> e o material chega em seguida. Se não abriu, <a data-mat-link href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
+      <p class="ok" data-mat-ok hidden>Pronto! Abrimos o seu WhatsApp com a mensagem pronta: <b>toque em enviar</b> e a apostila chega em seguida. Se não abriu, <a data-mat-link href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
     </div>
     <div class="center wa-duvida rv"><p>Ficou com alguma dúvida? Fale com a gente no WhatsApp.</p><a class="ghost wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>
   </div>
@@ -873,20 +878,22 @@ const fine = matchMedia('(pointer: fine)').matches;
   });
 })();
 
-/* material grátis por cidade (pedido do Gefferson, 19/12/2026). EM TESTE: o bloco só aparece com ?material=1 e não manda evento ao Pixel nem ao Google.
+/* apostila (material) grátis por cidade (pedido do Gefferson, 19/12/2026; aberta a todos os visitantes no mesmo dia, título "Garanta já a sua apostila grátis").
    O formulário grava o lead no CRM (n8n /webhook/nem-material) e abre o WhatsApp do Romário com o código NEM-MATERIAL-<CIDADE>:
-   é a pessoa que manda a primeira mensagem (protege o número), e o robô responde com o PDF da cidade. */
+   é a pessoa que manda a primeira mensagem (protege o número), e o robô responde com o PDF da cidade.
+   Sem cidade na visita (página geral), o formulário pede a cidade. Não manda evento ao Pixel nem ao Google. */
 (() => {
   const box = document.getElementById('material');
-  const MAT = { lucas: ['lucas', 'LUCAS', 'Lucas do Rio Verde'], campoverde: ['campoverde', 'CAMPOVERDE', 'Campo Verde'], barradogarcas: ['barra', 'BARRA', 'Barra do Garças'] }[window.NEM_CIDADE];
+  if (!box) return;
+  const CIDS = { lucas: ['lucas', 'LUCAS', 'Lucas do Rio Verde'], campoverde: ['campoverde', 'CAMPOVERDE', 'Campo Verde'], barra: ['barra', 'BARRA', 'Barra do Garças'] };
+  const fixa = CIDS[{ lucas: 'lucas', campoverde: 'campoverde', barradogarcas: 'barra' }[window.NEM_CIDADE]];
   const teste = new URLSearchParams(location.search).get('material') === '1';
-  if (!box || !MAT || !teste) return;
   box.hidden = false;
-  box.querySelector('[data-mat-cidade]').textContent = MAT[2];
   const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
-  const wa = 'https://wa.me/556592478366?text=' + encodeURIComponent(`Quero receber o material grátis da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
-  abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; form.nome.focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
-  /* atalho no menu do topo (pedido do Gefferson, 19/12/2026): leva ao bloco já com o formulário aberto */
+  if (fixa) box.querySelector('[data-mat-cidade]').textContent = fixa[2];
+  else { box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba a apostila grátis no seu WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }
+  abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
+  /* atalho no menu do topo: leva ao bloco já com o formulário aberto */
   document.querySelectorAll('[data-mat-ir]').forEach(a => {
     a.hidden = false;
     a.addEventListener('click', ev => {
@@ -899,10 +906,12 @@ const fine = matchMedia('(pointer: fine)').matches;
   form.addEventListener('input', () => { erro.hidden = true; });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
+    const MAT = fixa || CIDS[form.cidade.value];
     const nome = form.nome.value.trim(), email = form.email.value.trim(), tel = form.telefone.value.replace(/\D/g, '');
-    const falha = !nome || nome.length < 2 ? 'Escreva o seu nome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail.' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
+    const falha = !MAT ? 'Escolha a cidade do seu concurso.' : !nome || nome.length < 2 ? 'Escreva o seu nome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail.' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
     erro.hidden = !falha; erro.textContent = falha;
     if (falha) return;
+    const wa = 'https://wa.me/556592478366?text=' + encodeURIComponent(`Quero receber o material grátis da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
     const dados = new URLSearchParams({ nome, email, telefone: tel, cidade: MAT[0], site: form.site.value, teste: teste ? '1' : '' });
     try { fetch('https://n8n.ballestech.com.br/webhook/nem-material', { method: 'POST', body: dados, keepalive: true }).catch(() => {}); } catch (e) {}
     try { if (window.clarity) clarity('event', 'material_enviou'); } catch (e) {}
