@@ -468,7 +468,7 @@ fbq('track','PageView');
 try{var q=new URLSearchParams(location.search),c=(q.get('cidade')||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();
 if(!c&&/aparecida/i.test(decodeURIComponent(location.search)))c='aparecida';
 if(c)localStorage.setItem('nem_cidade',c);else c=localStorage.getItem('nem_cidade')||'';
-window.NEM_CIDADE=c;if(c==='aparecida')document.documentElement.classList.add('ap')}catch(e){}</script>
+window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a página geral (R$ 97) */}catch(e){}</script>
 <!-- Google tag (gtag.js) do Google Ads, conta 762-936-1644 (Balles Tech) -->
 <script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18595396645';document.head.appendChild(gs)}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');</script>
@@ -808,7 +808,7 @@ window.NEM_CIDADE=c;if(c==='aparecida')document.documentElement.classList.add('a
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
 /* pagamento por cidade (decisão do professor, 11/12/2026). Cidade nova: acrescente aqui o nome do ?cidade= e o link da Hotmart */
 const CIDADES = {
-  aparecida: { url: "https://pay.hotmart.com/R108836375E?off=7r9qk781&checkoutMode=10", preco: 67 },   // turma Aparecida de Goiânia
+  // aparecida: encerrada em 18/12/2026 (oferta 7r9qk781 apagada na Hotmart); visita de lá cai na oferta geral
   lucas: { url: "https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10", preco: 97 },   // turma Lucas do Rio Verde (oferta "Lucas do Rio Verde · Lançamento R$ 97")
   // campoverde: falta criar a oferta de R$ 67 na Hotmart
 };
