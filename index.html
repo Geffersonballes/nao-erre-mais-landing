@@ -496,7 +496,7 @@ if(c)localStorage.setItem('nem_cidade',c);else c=localStorage.getItem('nem_cidad
 window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a página geral (R$ 97) */}catch(e){}</script>
 <!-- Google tag (gtag.js) do Google Ads, conta 762-936-1644 (Balles Tech) -->
 <script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18595396645';document.head.appendChild(gs)}</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');gtag('config','AW-18645302783');/* conta nova 408-778-8899 (engajadamente) */</script>
 <!-- Microsoft Clarity (projeto do painel Balles Sales; visitas separadas por domínio) -->
 <script>if(!window.NEM_INTERNO)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
 </head>
@@ -955,6 +955,8 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
     track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
     /* Google Ads: conversão "NEM | Início de checkout (clique comprar)" */
     try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18595396645/ng2ZCJSx0MwdEKX4_KJF', value: PRECO, currency: 'BRL' }); } catch (e) {}
+    /* Google Ads conta nova 408-778-8899: "Iniciar finalização de compra" */
+    try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL' }); } catch (e) {}
   });
 });
 /* tour em vídeo: troca a capa pelo player do YouTube só quando a pessoa toca */
