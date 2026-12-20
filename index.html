@@ -809,8 +809,8 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
       <button class="btn" type="button" data-mat-abrir>Quero a minha apostila grátis</button>
       <form data-mat-form hidden novalidate>
         <label data-mat-escolha hidden><span>Sua cidade<span class="obr" aria-hidden="true"> *</span></span><select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde" disabled>Campo Verde (em breve)</option><option value="barra">Barra do Garças</option></select></label>
-        <label><span>Seu nome<span class="obr" aria-hidden="true"> *</span></span><input name="nome" autocomplete="name" required maxlength="80"></label>
-        <label><span>Seu e-mail<span class="obr" aria-hidden="true"> *</span></span><input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label><span>Seu nome <em class="obr-txt">opcional</em></span><input name="nome" autocomplete="name" maxlength="80"></label>
+        <label><span>Seu e-mail <em class="obr-txt">opcional</em></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
         <label><span>Seu WhatsApp com DDD<span class="obr" aria-hidden="true"> *</span> <em class="obr-txt">obrigatório: a apostila chega por ele</em></span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
         <div class="hp" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off"></label></div>
         <p class="obr-nota"><span class="obr">*</span> Campos obrigatórios</p>
@@ -921,7 +921,7 @@ const fine = matchMedia('(pointer: fine)').matches;
     ev.preventDefault();
     const MAT = fixa || CIDS[form.cidade.value];
     const nome = form.nome.value.trim(), email = form.email.value.trim(), tel = form.telefone.value.replace(/\D/g, '');
-    const falha = !MAT ? 'Escolha a cidade do seu concurso.' : !nome || nome.length < 2 ? 'Escreva o seu nome.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail.' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
+    const falha = !MAT ? 'Escolha a cidade do seu concurso.' : email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail (ou deixe em branco).' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
     erro.hidden = !falha; erro.textContent = falha;
     if (falha) return;
     const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Quero receber o material grátis da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
