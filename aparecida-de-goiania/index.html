@@ -116,7 +116,7 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 
 /* professor */
 .prof{display:grid;gap:18px}
-.prof img{width:150px;height:150px;border-radius:12px;object-fit:cover;object-position:50% 6%;background:#DDE3F3;border:1px solid var(--borda)}
+.prof img{width:150px;height:150px;object-fit:cover;object-position:50% 6%}   /* sem fundo nem borda (pedido do Gefferson, 21/12/2026): a foto já é recortada (PNG transparente) */
 @media (min-width:700px){.prof{grid-template-columns:200px 1fr;gap:28px;align-items:start}.prof img{width:200px;height:230px}}
 
 /* relatos */
