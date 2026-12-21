@@ -116,8 +116,8 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 
 /* professor */
 .prof{display:grid;gap:18px}
-.prof img{width:150px;height:150px;object-fit:cover;object-position:50% 6%}   /* sem fundo nem borda (pedido do Gefferson, 21/12/2026): a foto já é recortada (PNG transparente) */
-@media (min-width:700px){.prof{grid-template-columns:200px 1fr;gap:28px;align-items:start}.prof img{width:200px;height:230px}}
+.prof img{width:150px;height:auto}   /* sem fundo nem borda (pedido do Gefferson, 21/12/2026). Foto inteira (sem cortar em quadrado); professor-romario-bio.webp = a mesma foto com o topo do cabelo arredondado, porque o arquivo original vem cortado em cima */
+@media (min-width:700px){.prof{grid-template-columns:200px 1fr;gap:28px;align-items:start}.prof img{width:200px;height:auto}}
 
 /* relatos */
 .relatos{display:grid;gap:16px}
@@ -149,6 +149,10 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .faq details p{padding:0 18px 18px}
 .duvida{margin-top:28px;text-align:center}
 .duvida p{margin-bottom:12px}
+/* material grátis no fim da página (só nas páginas de cidade) */
+.gratis{margin-top:28px;padding:24px 20px;border:2px dashed #E3B800;border-radius:14px;background:#FFF9DB;text-align:center}
+.gratis h3{font-size:1.25rem;color:var(--azul);margin-bottom:8px}
+.gratis p{margin-bottom:16px}
 
 /* fim */
 .fim{text-align:center}
@@ -206,7 +210,7 @@ fbq('track','PageView');
   <div class="larga">
     <div>
       
-      <h1 id="h1">Conhecimentos Específicos de Pedagogia para o concurso de São Luís de Montes Belos, em vídeos curtos</h1>
+      <h1 id="h1">Conhecimentos Específicos e legislação educacional para o concurso de São Luís de Montes Belos com método apostila, simulado online e vídeos curtos.</h1>
       <p class="sub">O professor mostra a troca de palavra que a banca usa. O simulado aponta onde você ainda erra.</p>
       <div class="prof-mini">
         <img src="/img/professor-romario.webp?v=1" alt="" width="640" height="786" decoding="async">
@@ -275,7 +279,7 @@ fbq('track','PageView');
   <div class="col">
     <h2>Quem é o professor</h2>
     <div class="prof">
-      <img src="/img/professor-romario.webp?v=1" alt="Prof. Romário Costa" loading="lazy" decoding="async" width="640" height="786">
+      <img src="/img/professor-romario-bio.webp?v=2" alt="Prof. Romário Costa" loading="lazy" decoding="async" width="640" height="816">
       <div>
         <p>Sou professor pedagogo e formador de professores na rede municipal de Sapezal (MT), pós-graduado em Ensino Híbrido e graduado em Tecnologia Educacional pela UFMT.</p>
         <p>Na pandemia, vi que conteúdo curto e bem planejado ensina de verdade. Daí nasceu o método.</p>
@@ -377,6 +381,11 @@ fbq('track','PageView');
       <details><summary>Já comprei curso e não terminei. E agora?</summary><p>Aqui dá para estudar um tema de cada vez, e o simulado mostra o que falta revisar. Você tem 7 dias para ver se o formato serve para você.</p></details>
       <details><summary>Como funciona o simulado?</summary><p>Você entra com o seu e-mail e um PIN de 4 números. A cada rodada saem 10 questões, com explicação em cada uma. No fim, você pode treinar só os seus pontos fracos.</p></details>
     </div>
+    <div class="gratis" id="gratis" hidden>
+      <h3 data-g-tit>Ganhe grátis um curso para o seu concurso</h3>
+      <p data-g-txt>Ele chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
+      <a class="bt2" data-g-bt href="https://wa.me/556596401269" target="_blank" rel="noopener">🎁 Quero o curso grátis</a>
+    </div>
     <div class="duvida"><p>Ficou com alguma dúvida?</p><a class="bt2 wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Tirar dúvida no WhatsApp</a></div>
   </div>
 </section>
@@ -437,7 +446,24 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
   });
 })();
 
-/* 21/12/2026 (pedido do Gefferson): teste de venda SEM material grátis. O formulário/curso grátis (#material, NEM-MATERIAL-<CIDADE>) saiu da página; o WhatsApp é só para dúvida. Versão antiga no histórico do git (commit cabba84). */
+/* Material grátis de volta (pedido do Gefferson, 21/12/2026, mais tarde: "vamos voltar com este funil"), agora no FIM da página, no lugar do
+   "Ficou com alguma dúvida?" (só nas páginas de cidade; a geral continua só com a dúvida). O botão e os links de WhatsApp abrem o WhatsApp com o
+   código NEM-MATERIAL-<CIDADE>: o robô do CRM manda o curso grátis na hora e segue a conversa se a pessoa tiver dúvida (mesmo funil de antes). */
+(() => {
+  const C = { lucas: ['LUCAS', 'Lucas do Rio Verde', 'Tendências Pedagógicas'], barradogarcas: ['BARRA', 'Barra do Garças', 'História e Leis do Município'], aparecida: ['APARECIDA', 'Aparecida de Goiânia', 'Tendências Pedagógicas'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória', 'Tendências Pedagógicas'], praiagrande: ['PRAIAGRANDE', 'Praia Grande', 'Tendências Pedagógicas'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos', 'Tendências Pedagógicas'], tresarroios: ['TRESARROIOS', 'Três Arroios', 'Tendências Pedagógicas'], meriti: ['MERITI', 'São João de Meriti', 'Tendências Pedagógicas'] }[window.NEM_CIDADE];
+  const box = document.getElementById('gratis');
+  if (!box) return;
+  if (!C) { box.remove(); return; }   /* página geral: sem bônus */
+  const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber o bônus grátis da turma de ${C[1]} e tirar uma dúvida. NEM-MATERIAL-${C[0]}`);
+  box.querySelector('[data-g-tit]').textContent = `Ganhe grátis o curso de ${C[2]}`;
+  box.querySelector('[data-g-txt]').textContent = `Para o concurso de ${C[1]}. Ele chega no seu WhatsApp, e por lá você também tira suas dúvidas.`;
+  box.hidden = false;
+  const d = document.querySelector('.duvida'); if (d) d.hidden = true;
+  document.querySelectorAll('a.wa-link').forEach(a => { a.href = wa; });   /* esses já mandam Contact (bloco acima) */
+  const bt = box.querySelector('[data-g-bt]');
+  bt.href = wa;
+  bt.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
+})();
 
 /* links de compra */
 const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
