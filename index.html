@@ -804,21 +804,21 @@ window.NEM_CIDADE=c;/* Aparecida encerrada em 18/12/2026: a visita de lá vê a 
       <details class="rv"><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. Se não gostar, pede o reembolso pela Hotmart e recebe todo o valor de volta.</p></details>
     </div>
     <div class="material" id="material" hidden>
-      <h3>Garanta já a sua apostila grátis</h3>
+      <h3 data-mat-tit>Garanta já a sua apostila grátis</h3>
       <p data-mat-txt>Receba no seu WhatsApp a apostila grátis para o concurso de <b data-mat-cidade></b>.</p>
       <button class="btn" type="button" data-mat-abrir>Quero a minha apostila grátis</button>
       <form data-mat-form hidden novalidate>
         <label data-mat-escolha hidden><span>Sua cidade<span class="obr" aria-hidden="true"> *</span></span><select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde" disabled>Campo Verde (em breve)</option><option value="barra">Barra do Garças</option></select></label>
         <label><span>Seu nome <em class="obr-txt">opcional</em></span><input name="nome" autocomplete="name" maxlength="80"></label>
         <label><span>Seu e-mail <em class="obr-txt">opcional</em></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
-        <label><span>Seu WhatsApp com DDD<span class="obr" aria-hidden="true"> *</span> <em class="obr-txt">obrigatório: a apostila chega por ele</em></span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
+        <label><span>Seu WhatsApp com DDD<span class="obr" aria-hidden="true"> *</span> <em class="obr-txt" data-mat-obr>obrigatório: a apostila chega por ele</em></span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
         <div class="hp" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off"></label></div>
         <p class="obr-nota"><span class="obr">*</span> Campos obrigatórios</p>
         <p class="erro" data-mat-erro hidden></p>
         <button class="btn" type="submit">Receber no WhatsApp</button>
         <small>Ao enviar, você autoriza o contato do Prof. Romário pelo WhatsApp e pelo e-mail. Para não receber mais mensagens, é só responder SAIR.</small>
       </form>
-      <p class="ok" data-mat-ok hidden>Pronto! Abrimos o seu WhatsApp com a mensagem pronta: <b>toque em enviar</b> e a apostila chega em seguida. Se não abriu, <a data-mat-link href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
+      <p class="ok" data-mat-ok hidden>Pronto! Abrimos o seu WhatsApp com a mensagem pronta: <b>toque em enviar</b> e <span data-mat-chega>a apostila chega</span> em seguida. Se não abriu, <a data-mat-link href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
     </div>
     <div class="center wa-duvida rv"><p>Ficou com alguma dúvida? Fale com a gente no WhatsApp.</p><a class="ghost wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a></div>
   </div>
@@ -890,6 +890,21 @@ const fine = matchMedia('(pointer: fine)').matches;
   if (!box) return;
   const CIDS = { lucas: ['lucas', 'LUCAS', 'Lucas do Rio Verde'], campoverde: ['campoverde', 'CAMPOVERDE', 'Campo Verde'], barra: ['barra', 'BARRA', 'Barra do Garças'] };
   const fixa = CIDS[{ lucas: 'lucas', campoverde: 'campoverde', barradogarcas: 'barra' }[window.NEM_CIDADE]];
+  /* Barra ganha o CURSO grátis de Tendências Pedagógicas na área de membros, no lugar da apostila (pedido do Gefferson, 20/12/2026).
+     O código NEM-MATERIAL-BARRA não muda: o robô do CRM responde com o link do curso. */
+  const CURSO = { barra: 'Tendências Pedagógicas' };
+  const presente = cod => CURSO[cod]
+    ? { tit: 'Garanta já o seu curso grátis', txt: `Ganhe o curso grátis de ${CURSO[cod]}, com videoaulas, apostila e simulado, para o concurso de `, btn: 'Quero o meu curso grátis', chega: 'o link do curso chega', obr: 'obrigatório: o link do curso chega por ele', menu: '🎁 Garanta já o seu curso grátis', msg: 'o curso grátis' }
+    : { tit: 'Garanta já a sua apostila grátis', txt: 'Receba no seu WhatsApp a apostila grátis para o concurso de ', btn: 'Quero a minha apostila grátis', chega: 'a apostila chega', obr: 'obrigatório: a apostila chega por ele', menu: '🎁 Garanta já a sua apostila grátis', msg: 'o material grátis' };
+  const aplicar = (cod, comCidade) => {
+    const t = presente(cod);
+    box.querySelector('[data-mat-tit]').textContent = t.tit;
+    box.querySelector('[data-mat-chega]').textContent = t.chega;
+    box.querySelector('[data-mat-obr]').textContent = t.obr;
+    abrir.textContent = t.btn;
+    document.querySelectorAll('[data-mat-ir]').forEach(a => { a.textContent = t.menu; });
+    if (comCidade) { const p = box.querySelector('[data-mat-txt]'); p.textContent = t.txt; const b = document.createElement('b'); b.textContent = CIDS[cod][2]; p.append(b, '.'); }
+  };
   const teste = new URLSearchParams(location.search).get('material') === '1';
   box.hidden = false;
   const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
@@ -913,10 +928,11 @@ const fine = matchMedia('(pointer: fine)').matches;
     abrir.hidden = true;
     return;
   }
-  if (fixa) box.querySelector('[data-mat-cidade]').textContent = fixa[2];
+  if (fixa) { box.querySelector('[data-mat-cidade]').textContent = fixa[2]; aplicar(fixa[0], true); }
   else { box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba a apostila grátis no seu WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }
   abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
   form.addEventListener('input', () => { erro.hidden = true; });
+  if (!fixa) form.cidade.addEventListener('change', () => { if (CIDS[form.cidade.value]) aplicar(form.cidade.value, false); });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     const MAT = fixa || CIDS[form.cidade.value];
@@ -924,7 +940,7 @@ const fine = matchMedia('(pointer: fine)').matches;
     const falha = !MAT ? 'Escolha a cidade do seu concurso.' : email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail (ou deixe em branco).' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
     erro.hidden = !falha; erro.textContent = falha;
     if (falha) return;
-    const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Quero receber o material grátis da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
+    const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Quero receber ${presente(MAT[0]).msg} da turma de ${MAT[2]}. NEM-MATERIAL-${MAT[1]}`);
     const dados = new URLSearchParams({ nome, email, telefone: tel, cidade: MAT[0], site: form.site.value, teste: teste ? '1' : '' });
     try { fetch('https://n8n.ballestech.com.br/webhook/nem-material', { method: 'POST', body: dados, keepalive: true }).catch(() => {}); } catch (e) {}
     try { if (window.clarity) clarity('event', 'material_enviou'); } catch (e) {}
