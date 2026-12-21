@@ -5,6 +5,7 @@
      v3 estudar com método), adaptados dos estáticos v1-v3 de Barra (BG Campanha 3).
      Uso: criativos-temas.html?c=barra|lucas|aparecida|santamaria|praiagrande|montesbelos|tresarroios|meriti&v=1|2|3&f=sq|st  (sq = 1080x1350, st = 1080x1920) -->
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;overflow:hidden;font-family:'Nunito',sans-serif}
@@ -57,6 +58,35 @@ html,body{width:1080px;overflow:hidden;font-family:'Nunito',sans-serif}
 .st.v2 .main{padding-bottom:220px}
 .st.v2 .top{padding-top:170px}
 .st .txt{margin-top:60px}
+
+/* ===== Paleta da landing (21/12/2026, pedido do Gefferson: "padronizar as paletas de cor para a mesma da landing") =====
+   fundo #FBF8F1, branco, texto #1B2440, secundário #4B5568, títulos/faixa #13205E, amarelo #FFD400 só como marca-texto/faixa,
+   botão verde #15803D, bordas #E5DFD0, fonte Figtree */
+#c,#c *{font-family:'Figtree',system-ui,sans-serif !important}
+#c .y{color:#13205E;background:#FFD400;padding:0 .18em;border-radius:6px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+#c .disc{color:#4B5568;opacity:1}
+#c .cta{background:#15803D !important;color:#fff !important;font-weight:800}
+#c .cta small{color:#fff !important;opacity:.9}
+.v1{background:#FBF8F1;color:#1B2440}
+.v1 .pill{background:#13205E;color:#fff}
+.v1 h1{color:#13205E;font-weight:900;line-height:1.08}
+.v1 .foto{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.v1 .box{background:#fff;border:3px solid #E5DFD0}
+.v1 .box b{color:#13205E;font-weight:900}
+.v1 .box p{color:#1B2440}
+.v1 .box p i{color:#13205E}
+.v1 .txt{color:#1B2440}
+.v1 .chips span{background:#fff !important;color:#13205E !important;border:3px solid #E5DFD0}
+.v2{background:#FBF8F1;color:#1B2440}
+.v2 .top{background:#13205E}
+#c.v2 .top .y{background:none;color:#FFD400;padding:0}
+.v2 h1{color:#13205E;font-weight:900}
+.v2 h1 em{background:#FFD400;color:#13205E}
+.v2 .lista{border:3px solid #E5DFD0}
+.v2 .lista div{border-bottom-color:#E5DFD0;color:#1B2440}
+.v2 .lista span.e{background:#FFD400 !important;color:#13205E}
+.v2 .lista span.a{background:#15803D !important;color:#fff}
+.v2 .txt b{color:#13205E}
 </style></head><body>
 <div id="c"></div>
 <script>
@@ -76,15 +106,15 @@ const disc='<p class="disc">Curso independente, sem vínculo com órgãos públi
 const cta=(s)=>'<div class="cta">Conheça a turma '+D.n+(s?'<small>Prova em '+D.p+'</small>':'')+'</div>';
 const longo=D.n.length>16;
 if(V==='1'){c.innerHTML='<div><span class="pill">PROVA EM '+D.n.toUpperCase()+' · '+D.p+'</span></div>'+
- '<div class="hero"><h1>'+(D.h||'A maior parte da nota está em <span class="y">Conhecimentos Específicos</span>')+'</h1><img class="foto" src="../img/professor.webp"></div>'+
+ '<div class="hero"><h1>'+(D.h||'A maior parte da nota está em <span class="y">Conhecimentos Específicos</span>')+'</h1><img class="foto" src="../img/professor-romario.webp"></div>'+
  '<div class="box"><b>'+D.pts+'</b><p>'+(D.bt||'dos <i>'+D.tot+' pontos</i> da prova valem Específicos. <i>'+D.qs+' das '+D.qt+'</i> questões.')+'</p></div>'+
- '<p class="txt">O <span class="y">Método Não Erre Mais!</span> trabalha 8 temas em aulas curtas, apostilas e <span class="y">mais de 800 questões comentadas</span>.</p>'+
+ '<p class="txt">O <span class="y">Método Não Erre Mais!</span> trabalha 9 temas em aulas curtas, apostilas e <span class="y">mais de 800 questões comentadas</span>.</p>'+
  '<div class="chips"><span style="background:#1fbf6a">Aulas curtas</span><span style="background:#8aa0ff">Simulado</span><span style="background:#ff4f8b;color:#fff">Pelo celular</span></div>'+
  cta(false)+disc;
  if(longo)c.querySelector('.cta').style.fontSize='40px';}
 if(V==='2'){c.innerHTML='<div class="top">MÉTODO NÃO ERRE MAIS! · <span class="y">'+D.n+'</span></div><div class="main">'+
  '<h1>Em qual tema de Pedagogia você <em>ainda erra mais?</em></h1>'+
- '<div class="lista"><div>Tendências Pedagógicas<span style="background:#ff4f8b">errei</span></div><div>Avaliação da aprendizagem<span style="background:#1fbf6a">acertei</span></div><div>Currículo e BNCC<span style="background:#ff4f8b">errei</span></div></div>'+
+ '<div class="lista"><div>Tendências Pedagógicas<span class="e" style="background:#ff4f8b">errei</span></div><div>Avaliação da aprendizagem<span class="a" style="background:#1fbf6a">acertei</span></div><div>Currículo e BNCC<span class="e" style="background:#ff4f8b">errei</span></div></div>'+
  '<p class="txt">O simulado do Método mostra o seu desempenho por assunto e tem o botão <b>"Reforçar meus pontos fracos"</b>. Mais de 800 questões comentadas, no celular.</p>'+
  cta(true)+disc+'</div>';}
 if(V==='3'){c.innerHTML='<div><span class="pill">MÉTODO NÃO ERRE MAIS! · '+D.n.toUpperCase()+'</span></div>'+

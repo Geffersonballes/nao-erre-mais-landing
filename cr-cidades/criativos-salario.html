@@ -5,6 +5,7 @@
 <!-- Dados do Edital 01/2026 de Barra do Garças (Selecon): Professor de Educação Infantil e de Anos Iniciais,
      30h, R$ 5.771,96; regime estatutário (item 1.3); validade 2 anos prorrogável uma vez (13.2);
      prova objetiva 31/01/2027; 40 dos 70 pontos em Específicos (20 de 50 questões). -->
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;background:#081030;overflow:hidden;font-family:'Inter',sans-serif;color:#fff}
@@ -35,9 +36,36 @@ h1 em{font-style:normal;color:#ffd600;display:block}
 .ok i{flex:none;width:40px;height:40px;border-radius:50%;background:#22c55e;position:relative;margin-top:2px}
 .ok i:after{content:"";position:absolute;left:14px;top:7px;width:9px;height:18px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
 .prof{position:absolute;right:-10px;width:450px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
-.livros{position:absolute;right:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:470px}
+.livros{position:absolute;right:30px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;width:520px}
 .livros img{width:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
 .disc{position:absolute;left:60px;right:60px;font:600 20px/1.3 Inter;color:#9aa6d4;text-align:center}
+
+/* ===== Paleta da landing (21/12/2026, pedido do Gefferson) ===== */
+#c,#c *{font-family:'Figtree',system-ui,sans-serif !important}
+html,body{background:#FBF8F1;color:#1B2440}
+#c{background:#FBF8F1;color:#1B2440}
+#c:before{background-image:linear-gradient(rgba(19,32,94,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(19,32,94,.05) 1px,transparent 1px)}
+.tag{border:3px solid #E5DFD0}
+.tag b{color:#4B5568}
+.tag span{color:#13205E}
+.pill{background:#13205E;color:#fff}
+h1{color:#13205E;font-weight:900}
+h1 em{color:#13205E;display:inline-block;background:#FFD400;padding:0 .18em;border-radius:6px;margin-top:6px}
+.sal{background:#fff;border:3px solid #E5DFD0;color:#13205E}
+.sal .top b{color:#13205E}
+.sal .top span{background:#13205E;color:#fff}
+.sal .v{color:#13205E}
+.sal .c{color:#4B5568}
+.ring .d{background:conic-gradient(#15803D 0 var(--p),#E5DFD0 var(--p) 100%)}
+.ring .d i{background:#fff;color:#13205E}
+.ring p{color:#1B2440}
+.ring p em{color:#15803D}
+.ok div{color:#1B2440}
+.ok i{background:#15803D}
+.livros{display:flex;flex-direction:column;align-items:center;gap:8px}
+.livros .r{display:flex;gap:8px;justify-content:center}
+.livros img{width:96px;filter:drop-shadow(0 6px 8px rgba(19,32,94,.25))}
+.disc{color:#4B5568}
 </style></head><body><div id="c"></div>
 <script>
 const q=new URLSearchParams(location.search),st=q.get('f')==='st', c=document.getElementById('c');
@@ -55,7 +83,8 @@ const D={
 }[q.get('c')||'barra'];
 c.style.setProperty('--p',D.pc+'%');
 const H=st?1920:1350, top0=st?200:48;
-const livros=[1,2,3,4,5,6,7,8].map(n=>`<img src="../img/livro-${n}.webp">`).join('');
+const L=n=>`<img src="../img/livro-${n}.webp">`;
+const livros='<div class="r">'+[1,2,3,4].map(L).join('')+'</div><div class="r">'+[5,6,7,8,9].map(L).join('')+'</div>';   /* 4 em cima, 5 embaixo (pedido do Gefferson) */
 c.innerHTML=`<div class="wrap" style="top:${top0}px">
  <div class="tag"><b>CURSO PREPARATÓRIO INDEPENDENTE</b><span>PEDAGOGIA PARA CONCURSOS</span></div><br>
  <div class="pill">CONCURSO PARA PROFESSOR</div>
@@ -65,7 +94,7 @@ c.innerHTML=`<div class="wrap" style="top:${top0}px">
  <div class="ring"><div class="d"><i>${D.pct}</i></div><p>${D.pts}<br><em>${D.lbl||'são de Específicos'}</em></p></div>
  <div class="ok"><div><i></i>Cargo estatutário</div><div><i></i>Validade: ${D.val||'2 anos,<br>prorrogável por +2'}</div><div><i></i>${D.provaTxt||'Prova em '+D.prova}</div></div>
 </div>
-<img class="prof" src="../img/professor.webp" style="top:${st?1060:660}px">
+<img class="prof" src="../img/professor-romario.webp" style="top:${st?1060:660}px">
 <div class="livros" style="top:${st?1500:1030}px">${livros}</div>
 <div class="disc" style="top:${H-(st?130:70)}px">Curso independente, sem vínculo com órgãos públicos ou bancas organizadoras. Não garante aprovação. Valores segundo o edital.</div>`;
 document.documentElement.style.height=H+'px';document.body.style.height=H+'px';
