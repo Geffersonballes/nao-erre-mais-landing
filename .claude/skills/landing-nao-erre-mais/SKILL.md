@@ -250,3 +250,4 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-21 | Relatos: 2 comentários aprovados da Jholiana S. nas aulas da Hotmart (Informática e Português, 18/12/2026), com o curso indicado e só a inicial do sobrenome. Gefferson: "Pode colocar". | |
 | 2026-12-21 | Relatos com o print real (Gefferson: "coloque o print real, para não parecer genérico"): WhatsApp da Profa. J. com nome e foto desfocados; comentários da Hotmart com o sobrenome desfocado. Imagens em img/relatos/. | |
 | 2026-12-21 | Foto nova do professor (camisa branca, enviada pelo Gefferson) de volta no bloco "Quem criou o método", com o fundo preto recortado para ficar com a cor do cartão; sem selo e sem fundo amarelo. img/professor-romario.webp | |
+| 2026-12-21 | Cartão do professor centralizado no computador (uma página só, sem a inclinação de livro), a pedido do Gefferson. | |
