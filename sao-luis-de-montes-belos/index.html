@@ -910,6 +910,20 @@ const fine = matchMedia('(pointer: fine)').matches;
   const teste = new URLSearchParams(location.search).get('material') === '1';
   /* Página geral (sem ?cidade=): sem curso grátis nem apostila. Só checkout geral (com os order bumps) e WhatsApp de dúvida (pedido do Gefferson, 21/12/2026) */
   if (!fixa) return;
+  /* Bônus pelo WhatsApp (pedido do Gefferson, 21/12/2026): o formulário saiu da página. Nas páginas de cidade, o card amarelo
+     "Bônus e tire sua dúvida", o ícone verde do WhatsApp e o "Tirar dúvida no WhatsApp" abrem o WhatsApp com o código
+     NEM-MATERIAL-<CIDADE>: o robô manda o curso grátis na hora e segue a conversa se a pessoa tiver dúvida.
+     (O código do formulário abaixo ficou sem uso; o bloco #material continua escondido.) */
+  {
+    const waBonus = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber o bônus grátis da turma de ${fixa[2]} e tirar uma dúvida. NEM-MATERIAL-${fixa[1]}`);
+    document.querySelectorAll('[data-mat-ir]').forEach(a => {
+      a.hidden = false; a.textContent = '🎁 Bônus e tire sua dúvida'; a.href = waBonus; a.target = '_blank'; a.rel = 'noopener';
+      a.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
+    });
+    document.querySelectorAll('a.wa-link').forEach(a => { a.href = waBonus; });
+    document.querySelectorAll('.atalhos .ou').forEach(o => { o.hidden = true; });
+    return;
+  }
   box.hidden = false;
   const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
   /* Campo Verde: o edital ainda não saiu, a apostila fica "em breve" (pedido do Gefferson, 19/12/2026) */
@@ -918,17 +932,7 @@ const fine = matchMedia('(pointer: fine)').matches;
      (pedido do Gefferson, 20/12/2026: sem link direto para o WhatsApp, o pedido fica gravado no CRM e entra na fila
      mesmo se o WhatsApp do atendimento estiver fora do ar). Antes, nas páginas de cidade, o botão abria o WhatsApp direto. */
   const emBreve = fixa && EM_BREVE.includes(fixa[0]);
-  /* Botão verde do WhatsApp do topo (ao lado do atalho do bônus): nas páginas de cidade leva ao mesmo lugar do card do bônus
-     (pedido do Gefferson, 21/12/2026: os contatos chegavam como dúvida, não como pedido do bônus). O "Tirar dúvida no WhatsApp"
-     do fim da página continua sendo o suporte. Troca o nó para largar o clique de WhatsApp (evento Contact) posto antes. */
-  document.querySelectorAll('.atalhos a.fale').forEach(a => {
-    const b = a.cloneNode(true);
-    b.classList.remove('wa-link'); b.href = '#material'; b.removeAttribute('target'); b.removeAttribute('rel');
-    b.setAttribute('aria-label', 'Garanta o seu bônus grátis');
-    b.setAttribute('data-mat-ir-fale', '');
-    a.replaceWith(b);
-  });
-  document.querySelectorAll('[data-mat-ir], [data-mat-ir-fale]').forEach(a => {
+  document.querySelectorAll('[data-mat-ir]').forEach(a => {
     a.hidden = false;
     a.addEventListener('click', ev => {
       ev.preventDefault();
