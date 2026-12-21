@@ -493,8 +493,8 @@ fbq('init','1954955822535842'); /* Pixel do Jefferson (Balles Tech) */
 fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1169486838799896&ev=PageView&noscript=1"><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1954955822535842&ev=PageView&noscript=1"></noscript>
-<script>/* cidade da visita (21/12/2026, decisão do Gefferson): cada cidade tem página FIXA própria (/barra-do-garcas/, /lucas-do-rio-verde/, /aparecida-de-goiania/), gerada por gerar-cidades.py. Esta raiz é a página geral, igual para todos. Link antigo com ?cidade=<nome> vai para a página da cidade (mesmo destino para qualquer visitante, sem guardar nada no navegador). Cidade sem página (ex.: Campo Verde) fica na geral. */
-(function(){var P={barradogarcas:'barra-do-garcas',lucas:'lucas-do-rio-verde',aparecida:'aparecida-de-goiania'};try{var q=new URLSearchParams(location.search),c=(q.get('cidade')||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();if(P[c]){q.delete('cidade');var s=q.toString();location.replace('/'+P[c]+'/'+(s?'?'+s:'')+location.hash);}}catch(e){}window.NEM_CIDADE='';})();</script>
+<script>/* cidade da visita (21/12/2026, decisão do Gefferson): cada cidade tem página FIXA própria (/barra-do-garcas/, /lucas-do-rio-verde/, /aparecida-de-goiania/, e desde 21/12 também /santa-maria-da-vitoria/, /praia-grande/, /sao-luis-de-montes-belos/, /tres-arroios/, /sao-joao-de-meriti/), gerada por gerar-cidades.py. Esta raiz é a página geral, igual para todos. Link antigo com ?cidade=<nome> vai para a página da cidade (mesmo destino para qualquer visitante, sem guardar nada no navegador). Cidade sem página (ex.: Campo Verde) fica na geral. */
+(function(){var P={barradogarcas:'barra-do-garcas',lucas:'lucas-do-rio-verde',aparecida:'aparecida-de-goiania',santamaria:'santa-maria-da-vitoria',praiagrande:'praia-grande',montesbelos:'sao-luis-de-montes-belos',tresarroios:'tres-arroios',meriti:'sao-joao-de-meriti',santamariadavitoria:'santa-maria-da-vitoria',saoluisdemontesbelos:'sao-luis-de-montes-belos',saojoaodemeriti:'sao-joao-de-meriti'};try{var q=new URLSearchParams(location.search),c=(q.get('cidade')||'').normalize('NFD').replace(/[^a-zA-Z]/g,'').toLowerCase();if(P[c]){q.delete('cidade');var s=q.toString();location.replace('/'+P[c]+'/'+(s?'?'+s:'')+location.hash);}}catch(e){}window.NEM_CIDADE='';})();</script>
 <!-- Google tag (gtag.js) do Google Ads, conta 762-936-1644 (Balles Tech) -->
 <script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18595396645';document.head.appendChild(gs)}</script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');gtag('config','AW-18645302783');/* conta nova 408-778-8899 (engajadamente) */</script>
@@ -852,6 +852,11 @@ const CIDADES = {
   lucas: { url: "https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10", preco: 97 },   // turma Lucas do Rio Verde (oferta "Lucas do Rio Verde · Lançamento R$ 97")
   campoverde: { url: "https://pay.hotmart.com/R108836375E?off=391dbh4z&checkoutMode=10", preco: 97 },   // turma Campo Verde (18/12)
   barradogarcas: { url: "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10", preco: 97 },   // turma Barra do Garças (18/12)
+  santamaria: { url: "https://pay.hotmart.com/R108836375E?off=dmtm7j9a&checkoutMode=10", preco: 97 },   // turma Santa Maria da Vitória (21/12/2026, oferta "Santa Maria da Vitória · Lançamento R$ 97")
+  praiagrande: { url: "https://pay.hotmart.com/R108836375E?off=gnbiu8os&checkoutMode=10", preco: 97 },   // turma Praia Grande (21/12/2026, oferta "Praia Grande · Lançamento R$ 97")
+  montesbelos: { url: "https://pay.hotmart.com/R108836375E?off=g0otayvu&checkoutMode=10", preco: 97 },   // turma São Luís de Montes Belos (21/12/2026, oferta "São Luís de Montes Belos · Lançamento R$ 97")
+  tresarroios: { url: "https://pay.hotmart.com/R108836375E?off=p2lwmorn&checkoutMode=10", preco: 97 },   // turma Três Arroios (21/12/2026, oferta "Três Arroios · Lançamento R$ 97")
+  meriti: { url: "https://pay.hotmart.com/R108836375E?off=qs79cfzm&checkoutMode=10", preco: 97 },   // turma São João de Meriti (21/12/2026, oferta "São João de Meriti · Lançamento R$ 97")
 };
 const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida)
 const CID = CIDADES[window.NEM_CIDADE] || GERAL;
@@ -868,7 +873,7 @@ const fine = matchMedia('(pointer: fine)').matches;
 /* TEMPORÁRIO (20/12/2026, pedido do Gefferson): WhatsApp do Romário (556592478366) desconectado; todos os links wa.me apontam para o Gefferson (556596401269) até reconectar. Para voltar: trocar 556596401269 por 556592478366 nos links wa.me. */
 /* WhatsApp de dúvidas e suporte (pedido do Gefferson, 18/12/2026): a mensagem já vai com o código da turma (NEM-...), que o CRM usa para reconhecer o lead e a cidade */
 (() => {
-  const WA = { lucas: ['LUCAS', 'Lucas do Rio Verde'], campoverde: ['CAMPOVERDE', 'Campo Verde'], barradogarcas: ['BARRA', 'Barra do Garças'], aparecida: ['APARECIDA', 'Aparecida de Goiânia'] }[window.NEM_CIDADE] || ['GERAL', ''];
+  const WA = { lucas: ['LUCAS', 'Lucas do Rio Verde'], campoverde: ['CAMPOVERDE', 'Campo Verde'], barradogarcas: ['BARRA', 'Barra do Garças'], aparecida: ['APARECIDA', 'Aparecida de Goiânia'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória'], praiagrande: ['PRAIAGRANDE', 'Praia Grande'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos'], tresarroios: ['TRESARROIOS', 'Três Arroios'], meriti: ['MERITI', 'São João de Meriti'] }[window.NEM_CIDADE] || ['GERAL', ''];
   const txt = `Olá! Vim pela página do Método Não Erre Mais e quero tirar uma dúvida${WA[1] ? ' da turma de ' + WA[1] : ''}. NEM-${WA[0]}`;
   document.querySelectorAll('a.wa-link').forEach(a => {
     a.href = 'https://wa.me/556596401269?text=' + encodeURIComponent(txt);
@@ -883,13 +888,13 @@ const fine = matchMedia('(pointer: fine)').matches;
 (() => {
   const box = document.getElementById('material');
   if (!box) return;
-  const CIDS = { lucas: ['lucas', 'LUCAS', 'Lucas do Rio Verde'], campoverde: ['campoverde', 'CAMPOVERDE', 'Campo Verde'], barra: ['barra', 'BARRA', 'Barra do Garças'], aparecida: ['aparecida', 'APARECIDA', 'Aparecida de Goiânia'] };
-  const fixa = CIDS[{ lucas: 'lucas', campoverde: 'campoverde', barradogarcas: 'barra', aparecida: 'aparecida' }[window.NEM_CIDADE]];
+  const CIDS = { lucas: ['lucas', 'LUCAS', 'Lucas do Rio Verde'], campoverde: ['campoverde', 'CAMPOVERDE', 'Campo Verde'], barra: ['barra', 'BARRA', 'Barra do Garças'], aparecida: ['aparecida', 'APARECIDA', 'Aparecida de Goiânia'], santamaria: ['santamaria', 'SANTAMARIA', 'Santa Maria da Vitória'], praiagrande: ['praiagrande', 'PRAIAGRANDE', 'Praia Grande'], montesbelos: ['montesbelos', 'MONTESBELOS', 'São Luís de Montes Belos'], tresarroios: ['tresarroios', 'TRESARROIOS', 'Três Arroios'], meriti: ['meriti', 'MERITI', 'São João de Meriti'] };
+  const fixa = CIDS[{ lucas: 'lucas', campoverde: 'campoverde', barradogarcas: 'barra', aparecida: 'aparecida', santamaria: 'santamaria', praiagrande: 'praiagrande', montesbelos: 'montesbelos', tresarroios: 'tresarroios', meriti: 'meriti' }[window.NEM_CIDADE]];
   /* Barra ganha um CURSO grátis na área de membros no lugar da apostila (20/12/2026; em 21/12 conferido: é o de História e Leis do Município).
      O código NEM-MATERIAL-BARRA não muda: o robô do CRM responde com o link do curso. */
   /* Curso grátis de cada cidade (conferido na área de membros em 21/12/2026, confirmado pelo Gefferson): Barra → "Barra do Garças para Concursos:
      História e Leis do Município" (products/9332214); Lucas → "Tendências Pedagógicas · Curso Gratuito" (products/9337157). O link vem do robô do CRM. */
-  const CURSO = { barra: 'História e Leis do Município', lucas: 'Tendências Pedagógicas', aparecida: 'Tendências Pedagógicas' };   // Aparecida: decisão do Gefferson, 21/12/2026
+  const CURSO = { barra: 'História e Leis do Município', lucas: 'Tendências Pedagógicas', aparecida: 'Tendências Pedagógicas', santamaria: 'Tendências Pedagógicas', praiagrande: 'Tendências Pedagógicas', montesbelos: 'Tendências Pedagógicas', tresarroios: 'Tendências Pedagógicas', meriti: 'Tendências Pedagógicas' };   // Aparecida e as 5 cidades novas: decisão do Gefferson, 21/12/2026 (bônus de todas é Tendências Pedagógicas)
   const presente = cod => cod in CURSO
     ? { tit: 'Garanta já o seu curso grátis', txt: `Ganhe o curso grátis${CURSO[cod] ? ' de ' + CURSO[cod] : ''} para o concurso de `, btn: 'Quero o meu curso grátis', chega: 'o link do curso chega', obr: 'obrigatório: o link do curso chega por ele', menu: '🎁 Garanta já o seu curso grátis', msg: 'o curso grátis' }
     : { tit: 'Garanta já a sua apostila grátis', txt: 'Receba no seu WhatsApp a apostila grátis para o concurso de ', btn: 'Quero a minha apostila grátis', chega: 'a apostila chega', obr: 'obrigatório: a apostila chega por ele', menu: '🎁 Garanta já a sua apostila grátis', msg: 'o material grátis' };
