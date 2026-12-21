@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Criativos por cidade - 3 temas</title>
+<!-- Formato novo (21/12/2026): 1 campanha por cidade, 3 temas (v1 peso dos Específicos, v2 onde você ainda erra,
+     v3 estudar com método), adaptados dos estáticos v1-v3 de Barra (BG Campanha 3).
+     Uso: criativos-temas.html?c=barra|lucas|aparecida&v=1|2|3&f=sq|st  (sq = 1080x1350, st = 1080x1920) -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;overflow:hidden;font-family:'Nunito',sans-serif}
+#c{position:relative;width:1080px;height:1350px;overflow:hidden;display:flex;flex-direction:column}
+#c.st{height:1920px}
+.y{color:#ffd600}
+.disc{font:600 21px/1.35 Nunito;text-align:center;opacity:.8}
+/* v1 */
+.v1{background:radial-gradient(120% 80% at 70% 10%,#1f3a9e 0%,#0d1a55 45%,#070f33 100%);color:#fff;padding:60px 64px 40px}
+.v1 .pill{display:inline-block;background:#ffd600;color:#0d1a55;border-radius:40px;padding:12px 26px;font:800 28px Nunito;letter-spacing:.2px}
+.v1 .hero{display:flex;justify-content:space-between;align-items:flex-start;margin-top:26px}
+.v1 h1{font:800 76px/1.02 'Baloo 2';width:600px}
+.v1 .foto{width:360px;height:440px;object-fit:cover;object-position:top;border-radius:0 0 0 0;margin-right:-24px;margin-top:-10px;-webkit-mask-image:linear-gradient(#000 85%,transparent)}
+.v1 .box{margin-top:6px;border:3px solid #4d63d6;background:rgba(15,28,90,.85);border-radius:26px;padding:30px 38px;display:flex;align-items:center;gap:34px}
+.v1 .box b{font:900 150px/0.9 'Baloo 2';color:#ffd600}
+.v1 .box p{font:700 40px/1.25 Nunito}
+.v1 .box p i{font-style:normal;color:#7f95ff;font-weight:900}
+.v1 .txt{margin-top:34px;font:700 40px/1.35 Nunito}
+.v1 .chips{display:flex;gap:16px;margin-top:30px}
+.v1 .chips span{border-radius:30px;padding:12px 24px;font:900 28px Nunito;color:#0d1a55}
+.v1 .cta{margin-top:auto;background:#ffd600;color:#0d1a55;border-radius:24px;padding:30px;text-align:center;font:800 44px 'Baloo 2'}
+.v1 .disc{margin-top:18px}
+/* v2 */
+.v2{background:#fbf7ec;color:#13183a}
+.v2 .top{background:#24379c;color:#fff;padding:40px 64px;font:900 34px Nunito}
+.v2 .main{padding:56px 64px 40px;display:flex;flex-direction:column;flex:1}
+.v2 h1{font:800 72px/1.15 'Baloo 2'}
+.v2 h1 em{font-style:normal;background:#ffd600;padding:0 14px;border-radius:8px}
+.v2 .lista{margin-top:60px;border:3px solid #24379c;border-radius:26px;background:#fff;padding:16px 34px}
+.v2 .lista div{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font:700 36px Nunito;border-bottom:2px dashed #d9d9e6}
+.v2 .lista div:last-child{border:0}
+.v2 .lista span{color:#fff;border-radius:14px;padding:6px 18px;font:900 28px Nunito}
+.v2 .txt{margin-top:44px;font:600 40px/1.4 Nunito}
+.v2 .txt b{color:#24379c;font-weight:900}
+.v2 .cta{margin-top:auto;background:#24379c;color:#fff;border-radius:24px;padding:30px;text-align:center;font:800 44px 'Baloo 2'}
+.v2 .cta small,.v1 .cta small,.v3 .cta small{display:block;font:700 28px Nunito;color:#ffd600;margin-top:4px}
+.v1 .cta small,.v3 .cta small{color:#0d1a55}
+.v2 .disc{margin-top:18px;color:#13183a}
+/* v3 */
+.v3{background:radial-gradient(120% 70% at 30% 0%,#1a2c86 0%,#0b1548 50%,#070f33 100%);color:#fff;padding:64px 64px 40px}
+.v3 .pill{display:inline-block;background:#ff4f8b;border-radius:40px;padding:12px 26px;font:900 28px Nunito}
+.v3 h1{margin-top:44px;font:800 82px/1.12 'Baloo 2'}
+.v3 ul{list-style:none;margin-top:80px}
+.v3 li{display:flex;gap:24px;align-items:flex-start;font:700 38px/1.35 Nunito;margin-bottom:30px}
+.v3 li i{flex:none;width:48px;height:48px;border-radius:50%;background:#1fbf6a;display:flex;align-items:center;justify-content:center;font:900 30px Nunito;font-style:normal;margin-top:2px}
+.v3 .cta{margin-top:auto;background:#ffd600;color:#0d1a55;border-radius:24px;padding:30px;text-align:center;font:800 46px 'Baloo 2'}
+.v3 .disc{margin-top:22px}
+/* vertical: mais respiro */
+.st.v1,.st.v3{padding-top:200px;padding-bottom:220px}
+.st.v2 .main{padding-bottom:220px}
+.st.v2 .top{padding-top:170px}
+.st .txt{margin-top:60px}
+</style></head><body>
+<div id="c"></div>
+<script>
+const q=new URLSearchParams(location.search),C=q.get('c')||'barra',V=q.get('v')||'1',F=q.get('f')||'sq';
+const D={
+ barra:{n:'Barra do Garças',p:'31/01',pts:40,tot:70,qs:20,qt:50},           // edital 01/2026: 20 questões x 2,0 = 40 de 70
+ lucas:{n:'Lucas do Rio Verde',p:'14/02',pts:50,tot:80,qs:25,qt:40},        // 25 questões x 2,0 = 50 de 80
+ aparecida:{n:'Aparecida de Goiânia',p:'31/01',pts:60,tot:100,qs:30,qt:50}  // PE-I Pedagogia: 30 questões x 2 = 60 de 100
+}[C];
+const c=document.getElementById('c');c.classList.add('v'+V);if(F==='st')c.classList.add('st');
+const disc='<p class="disc">Curso independente, sem vínculo com órgãos públicos ou bancas organizadoras. Não garante aprovação.</p>';
+const cta=(s)=>'<div class="cta">Conheça a turma '+D.n+(s?'<small>Prova em '+D.p+'</small>':'')+'</div>';
+const longo=D.n.length>16;
+if(V==='1'){c.innerHTML='<div><span class="pill">PROVA EM '+D.n.toUpperCase()+' · '+D.p+'</span></div>'+
+ '<div class="hero"><h1>A maior parte da nota está em <span class="y">Conhecimentos Específicos</span></h1><img class="foto" src="../img/professor.webp"></div>'+
+ '<div class="box"><b>'+D.pts+'</b><p>dos <i>'+D.tot+' pontos</i> da prova valem Específicos. <i>'+D.qs+' das '+D.qt+'</i> questões.</p></div>'+
+ '<p class="txt">O <span class="y">Método Não Erre Mais!</span> trabalha 8 temas em aulas curtas, apostilas e <span class="y">mais de 800 questões comentadas</span>.</p>'+
+ '<div class="chips"><span style="background:#1fbf6a">Aulas curtas</span><span style="background:#8aa0ff">Simulado</span><span style="background:#ff4f8b;color:#fff">Pelo celular</span></div>'+
+ cta(false)+disc;
+ if(longo)c.querySelector('.cta').style.fontSize='40px';}
+if(V==='2'){c.innerHTML='<div class="top">MÉTODO NÃO ERRE MAIS! · <span class="y">'+D.n+'</span></div><div class="main">'+
+ '<h1>Em qual tema de Pedagogia você <em>ainda erra mais?</em></h1>'+
+ '<div class="lista"><div>Tendências Pedagógicas<span style="background:#ff4f8b">errei</span></div><div>Avaliação da aprendizagem<span style="background:#1fbf6a">acertei</span></div><div>Currículo e BNCC<span style="background:#ff4f8b">errei</span></div></div>'+
+ '<p class="txt">O simulado do Método mostra o seu desempenho por assunto e tem o botão <b>"Reforçar meus pontos fracos"</b>. Mais de 800 questões comentadas, no celular.</p>'+
+ cta(true)+disc+'</div>';}
+if(V==='3'){c.innerHTML='<div><span class="pill">MÉTODO NÃO ERRE MAIS! · '+D.n.toUpperCase()+'</span></div>'+
+ '<h1>Não dá para estudar tudo de novo. Dá para <span class="y">corrigir o que você ainda erra.</span></h1>'+
+ '<ul><li><i>✓</i><span>Cada tema traz as <span class="y">pegadinhas mais cobradas</span>, em vídeos curtos</span></li><li><i>✓</i><span><span class="y">Mais de 800 questões comentadas</span> para treinar</span></li><li><i>✓</i><span>Simulado que mostra <span class="y">onde você ainda erra</span></span></li></ul>'+
+ cta(true)+disc;}
+</script>
+</body></html>
