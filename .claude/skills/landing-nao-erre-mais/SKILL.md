@@ -130,9 +130,13 @@ O `index.html` é gerado a partir de um modelo com as imagens em base64 (livros 
 - [x] Lista dos 7 temas para a seção de temas (os bônus ficam fora)
 - [x] Quantitativo de questões por tema (contado nos simulados publicados)
 
+### Páginas fixas por cidade (21/12/2026)
+
+Cada cidade tem página própria, igual para qualquer visitante: `/barra-do-garcas/` e `/lucas-do-rio-verde/`. Elas são **geradas** a partir do `index.html` por `python gerar-cidades.py` (troca o bloco `<script>/* cidade da visita` por `window.NEM_CIDADE='<chave>'`, põe caminho absoluto nas imagens, título e `canonical` da cidade e a faixa "Concurso de <cidade> - MT · Prova em <data>" acima do título). **Nunca edite as páginas de cidade à mão:** edite o `index.html` e rode o gerador. Publicar sempre junto: `git add index.html */index.html`. A raiz é a página geral: não guarda cidade no navegador; link antigo com `?cidade=barradogarcas|lucas` vai para a página fixa (mantém UTMs e `#`). Cidade nova: linha em `CIDADES` do `gerar-cidades.py` + checkout no mapa `CIDADES` do script + `P` do bloco de redirecionamento.
+
 ## Fluxo de trabalho técnico
 
-1. Editar `index.html` (CSS em `<style>`, JS em `<script>`; imagens da apostila em base64 webp).
+1. Editar `index.html` (CSS em `<style>`, JS em `<script>`; imagens da apostila em base64 webp) e rodar `python gerar-cidades.py`.
 2. Testar com Playwright em **375 px** e **1280 px**: sem erros no console e `scrollWidth` igual à largura da janela (nada vazando na lateral). Tirar print das seções alteradas e olhar.
 3. Atualizar esta skill (regra de ouro acima).
 4. Commit em português, explicando o que mudou, e `git push origin main`.
@@ -227,3 +231,5 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-21 | **Topo mais limpo e botão do presente maior** (Gefferson: "essa primeira parte da landing está muito poluída de textos… o botão para a pessoa pegar o presente grátis precisa ser maior… tira esse texto de baixo"). Saiu do hero das páginas de cidade o parágrafo `.sub` ("O Método Não Erre Mais! mostra o que a banca cobra em cada tema…"); o topo agora é título, pergunta, "É exatamente aí que a banca te pega.", faixa de cores e botões (Aparecida tem hero próprio e não mudou). No celular (até 759px) o botão amarelo do curso grátis na fileira `.atalhos` passou de 0,78rem/9px para **1rem com padding 14×20 e brilho amarelo**, e o botão redondo do WhatsApp de 36 para 46px; abaixo de 390px a fonte cai para .86rem. O topo do hero desceu de 156 para 172px para acomodar. |
 | 2026-12-21 | **Sai o aviso de preço do topo** (Gefferson: "Pode tirar esse texto aí também, 97 à vista"). Removido o `.price-note` ("R$ 97 à vista ou parcelado no cartão pela Hotmart · 7 dias de garantia") logo abaixo dos botões do hero. O preço e a garantia continuam na seção de oferta (`#oferta`). |
 | 2026-12-21 | **"Quero parar de errar" discreto nas páginas com curso grátis** (Gefferson aprovou a prévia: "Pode deixar"). No celular (até 759px), quando existe o atalho do presente visível (`.atalhos .mat-ir`, via `html:has(...)`), o botão `.std-hero .cta-row .btn.cta` vira só contorno amarelo, sem preenchimento nem brilho, para o curso grátis ser o botão principal. A página geral (sem curso grátis) mantém o botão cheio. |
+| 2026-12-21 | **Página fixa por cidade** (Gefferson: "criar página para cada cidade … campanha, página, checkout e bônus daquela cidade"). `/barra-do-garcas/` e `/lucas-do-rio-verde/` geradas por `gerar-cidades.py`; a raiz deixa de trocar conteúdo pela cidade guardada no navegador e redireciona `?cidade=` para a página fixa. Motivo: o Google suspendeu a conta de anúncios por "cloaking" e a página que mudava sozinha é a causa provável. |
+| 2026-12-21 | **Bônus certo de cada cidade** (conferido na área de membros e confirmado pelo Gefferson): Barra → curso grátis "História e Leis do Município" (products/9332214); Lucas → "Tendências Pedagógicas" (products/9337157). Saiu do texto do presente "com videoaulas, apostila e simulado". |
