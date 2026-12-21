@@ -16,6 +16,7 @@ SITE = "https://naoerremais.engajadamente.cloud"
 CIDADES = {
     "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027"},
     "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027"},
+    "aparecida": {"pasta": "aparecida-de-goiania", "nome": "Aparecida de Goiânia", "uf": "GO", "prova": "31/01/2027"},
 }
 
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
