@@ -807,14 +807,11 @@ fbq('track','PageView');
       <button class="btn" type="button" data-mat-abrir>Quero a minha apostila grátis</button>
       <form data-mat-form hidden novalidate>
         <label data-mat-escolha hidden><span>Sua cidade<span class="obr" aria-hidden="true"> *</span></span><select name="cidade"><option value="">Escolha a cidade do seu concurso</option><option value="lucas">Lucas do Rio Verde</option><option value="campoverde" disabled>Campo Verde (em breve)</option><option value="barra">Barra do Garças</option></select></label>
-        <label><span>Seu nome <em class="obr-txt">opcional</em></span><input name="nome" autocomplete="name" maxlength="80"></label>
-        <label><span>Seu e-mail <em class="obr-txt">opcional</em></span><input name="email" type="email" autocomplete="email" maxlength="120"></label>
         <label><span>Seu WhatsApp com DDD<span class="obr" aria-hidden="true"> *</span> <em class="obr-txt" data-mat-obr>obrigatório: a apostila chega por ele</em></span><input name="telefone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(65) 99999-9999" required maxlength="20"></label>
         <div class="hp" aria-hidden="true"><label>Site<input name="site" tabindex="-1" autocomplete="off"></label></div>
-        <p class="obr-nota"><span class="obr">*</span> Campos obrigatórios</p>
         <p class="erro" data-mat-erro hidden></p>
         <button class="btn" type="submit">Receber no WhatsApp</button>
-        <small>Ao enviar, você autoriza o contato do Prof. Romário pelo WhatsApp e pelo e-mail. Para não receber mais mensagens, é só responder SAIR.</small>
+        <small>Ao enviar, você autoriza o contato do Prof. Romário pelo WhatsApp. Para não receber mais mensagens, é só responder SAIR.</small>
       </form>
       <p class="ok" data-mat-ok hidden>Pronto! Abrimos o seu WhatsApp com a mensagem pronta: <b>toque em enviar</b> e <span data-mat-chega>a apostila chega</span> em seguida. Se não abriu, <a data-mat-link href="#" target="_blank" rel="noopener">toque aqui</a>.</p>
     </div>
@@ -932,13 +929,14 @@ const fine = matchMedia('(pointer: fine)').matches;
   }
   if (fixa) { box.querySelector('[data-mat-cidade]').textContent = fixa[2]; aplicar(fixa[0], true); }
   /* página geral: sai antes (if (!fixa) return), sem curso grátis (21/12) */
-  abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
+  abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.telefone : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
   form.addEventListener('input', () => { erro.hidden = true; });
   if (!fixa) form.cidade.addEventListener('change', () => { if (CIDS[form.cidade.value]) aplicar(form.cidade.value, false); });
   form.addEventListener('submit', ev => {
     ev.preventDefault();
     const MAT = fixa || CIDS[form.cidade.value];
-    const nome = form.nome.value.trim(), email = form.email.value.trim(), tel = form.telefone.value.replace(/\D/g, '');
+    /* formulário só com o WhatsApp (pedido do Gefferson, 21/12/2026): nome e e-mail saíram */
+    const nome = '', email = '', tel = form.telefone.value.replace(/\D/g, '');
     const falha = !MAT ? 'Escolha a cidade do seu concurso.' : email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? 'Confira o seu e-mail (ou deixe em branco).' : !/^(55)?\d{10,11}$/.test(tel) ? 'Confira o seu WhatsApp, com DDD.' : '';
     erro.hidden = !falha; erro.textContent = falha;
     if (falha) return;
