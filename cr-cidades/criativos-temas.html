@@ -3,7 +3,7 @@
 <title>Criativos por cidade - 3 temas</title>
 <!-- Formato novo (21/12/2026): 1 campanha por cidade, 3 temas (v1 peso dos Específicos, v2 onde você ainda erra,
      v3 estudar com método), adaptados dos estáticos v1-v3 de Barra (BG Campanha 3).
-     Uso: criativos-temas.html?c=barra|lucas|aparecida&v=1|2|3&f=sq|st  (sq = 1080x1350, st = 1080x1920) -->
+     Uso: criativos-temas.html?c=barra|lucas|aparecida|santamaria|praiagrande|montesbelos|tresarroios|meriti&v=1|2|3&f=sq|st  (sq = 1080x1350, st = 1080x1920) -->
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -64,15 +64,20 @@ const q=new URLSearchParams(location.search),C=q.get('c')||'barra',V=q.get('v')|
 const D={
  barra:{n:'Barra do Garças',p:'31/01',pts:40,tot:70,qs:20,qt:50},           // edital 01/2026: 20 questões x 2,0 = 40 de 70
  lucas:{n:'Lucas do Rio Verde',p:'14/02',pts:50,tot:80,qs:25,qt:40},        // 25 questões x 2,0 = 50 de 80
- aparecida:{n:'Aparecida de Goiânia',p:'31/01',pts:60,tot:100,qs:30,qt:50}  // PE-I Pedagogia: 30 questões x 2 = 60 de 100
+ aparecida:{n:'Aparecida de Goiânia',p:'31/01',pts:60,tot:100,qs:30,qt:50}, // PE-I Pedagogia: 30 questões x 2 = 60 de 100
+ santamaria:{n:'Santa Maria da Vitória',p:'24/01',pts:40,tot:100,qs:20,qt:60,h:'<span class="y">40% da nota</span> está em Conhecimentos Específicos'},   // ICDS: Específicos 20 q = 40 de 100
+ praiagrande:{n:'Praia Grande',p:'24/01',pts:60,tot:100,qs:20,qt:40},            // IBAM: 20 q x 3 = 60 de 100
+ montesbelos:{n:'São Luís de Montes Belos',p:'24/01',pts:50,tot:100,qs:20,qt:50,h:'Metade da nota está em <span class="y">Pedagogia e Legislação Educacional</span>',bt:'dos <i>100 pontos</i> estão em Específicos (30) e Políticas e Legislação (20). <i>20 das 50</i> questões.'}, // Verbena: 10 q x 3 + 10 q x 2
+ tresarroios:{n:'Três Arroios',p:'31/01',pts:'56,25',tot:90,qs:25,qt:40,h:'A maior parte da nota está em <span class="y">Pedagogia e Legislação</span>',bt:'dos <i>90 pontos</i> estão em Legislação, Fundamentos e Específicos. <i>25 das 40</i> questões.'}, // FUNDATEC: 25 q x 2,25
+ meriti:{n:'São João de Meriti',p:'24/01',pts:60,tot:90,qs:20,qt:40}             // IBAM: 20 q x 3 = 60 de 90
 }[C];
 const c=document.getElementById('c');c.classList.add('v'+V);if(F==='st')c.classList.add('st');
 const disc='<p class="disc">Curso independente, sem vínculo com órgãos públicos ou bancas organizadoras. Não garante aprovação.</p>';
 const cta=(s)=>'<div class="cta">Conheça a turma '+D.n+(s?'<small>Prova em '+D.p+'</small>':'')+'</div>';
 const longo=D.n.length>16;
 if(V==='1'){c.innerHTML='<div><span class="pill">PROVA EM '+D.n.toUpperCase()+' · '+D.p+'</span></div>'+
- '<div class="hero"><h1>A maior parte da nota está em <span class="y">Conhecimentos Específicos</span></h1><img class="foto" src="../img/professor.webp"></div>'+
- '<div class="box"><b>'+D.pts+'</b><p>dos <i>'+D.tot+' pontos</i> da prova valem Específicos. <i>'+D.qs+' das '+D.qt+'</i> questões.</p></div>'+
+ '<div class="hero"><h1>'+(D.h||'A maior parte da nota está em <span class="y">Conhecimentos Específicos</span>')+'</h1><img class="foto" src="../img/professor.webp"></div>'+
+ '<div class="box"><b>'+D.pts+'</b><p>'+(D.bt||'dos <i>'+D.tot+' pontos</i> da prova valem Específicos. <i>'+D.qs+' das '+D.qt+'</i> questões.')+'</p></div>'+
  '<p class="txt">O <span class="y">Método Não Erre Mais!</span> trabalha 8 temas em aulas curtas, apostilas e <span class="y">mais de 800 questões comentadas</span>.</p>'+
  '<div class="chips"><span style="background:#1fbf6a">Aulas curtas</span><span style="background:#8aa0ff">Simulado</span><span style="background:#ff4f8b;color:#fff">Pelo celular</span></div>'+
  cta(false)+disc;

@@ -46,7 +46,12 @@ if(st) c.classList.add('st');
 const D={
  barra:{n:'Barra do Garças - MT',sal:'R$ 5.771,96',cargo:'Professor de Educação Infantil e de Anos Iniciais',pc:57.1,pct:'57%',pts:'40 dos 70 pontos',prova:'31/01/2027'},
  lucas:{n:'Lucas do Rio Verde - MT',sal:'R$ 6.255,47',cargo:'Professor de Pedagogia',pc:62.5,pct:'63%',pts:'50 dos 80 pontos',prova:'14/02/2027'},
- aparecida:{n:'Aparecida de Goiânia - GO',sal:'R$ 4.508,28',cargo:'Profissional da Educação I (PE-I) - Pedagogia',pc:60,pct:'60%',pts:'60 dos 100 pontos',prova:'31/01/2027'}
+ aparecida:{n:'Aparecida de Goiânia - GO',sal:'R$ 4.508,28',cargo:'Profissional da Educação I (PE-I) - Pedagogia',pc:60,pct:'60%',pts:'60 dos 100 pontos',prova:'31/01/2027'},
+ santamaria:{n:'Santa Maria da Vitória - BA',sal:'R$ 5.130,63',h:'40H SEMANAIS',cargo:'Professor Zona Urbana',pc:40,pct:'40%',pts:'40 dos 100 pontos',prova:'24/01/2027'},
+ praiagrande:{n:'Praia Grande - SP',sal:'R$ 4.974,64',cargo:'Professor Adjunto I (Ed. Infantil e Anos Iniciais)',pc:60,pct:'60%',pts:'60 dos 100 pontos',prova:'24/01/2027',val:'1 ano,<br>prorrogável por +1'},
+ montesbelos:{n:'São Luís de Montes Belos - GO',sal:'R$ 4.362,19',cargo:'Professor Nível II - Pedagogia',pc:50,pct:'50%',pts:'50 dos 100 pontos',lbl:'são de Específicos<br>e Legislação',prova:'24/01/2027'},
+ tresarroios:{n:'Três Arroios - RS',sal:'R$ 6.146,70',h:'40H SEMANAIS',cargo:'Professor Pedagogo (20h: R$ 3.073,35)',pc:62.5,pct:'63%',pts:'56,25 dos 90 pontos',lbl:'são de Pedagogia<br>e Legislação',prova:'31/01/2027',provaTxt:'Prova prevista:<br>31/01/2027'},
+ meriti:{n:'São João de Meriti - RJ',sal:'R$ 3.078,38',h:'24H SEMANAIS',cargo:'Professor II (salário inicial)',pc:66.7,pct:'67%',pts:'60 dos 90 pontos',prova:'24/01/2027'}
 }[q.get('c')||'barra'];
 c.style.setProperty('--p',D.pc+'%');
 const H=st?1920:1350, top0=st?200:48;
@@ -55,10 +60,10 @@ c.innerHTML=`<div class="wrap" style="top:${top0}px">
  <div class="tag"><b>CURSO PREPARATÓRIO INDEPENDENTE</b><span>PEDAGOGIA PARA CONCURSOS</span></div><br>
  <div class="pill">CONCURSO PARA PROFESSOR</div>
  <h1>Vale cada hora de estudo.<em>${D.n}</em></h1>
- <div class="sal"><div class="top"><b>SALÁRIO</b><span>30H SEMANAIS</span></div>
+ <div class="sal"><div class="top"><b>SALÁRIO</b><span>${D.h||'30H SEMANAIS'}</span></div>
   <div class="v">${D.sal}</div><div class="c">${D.cargo}</div></div>
- <div class="ring"><div class="d"><i>${D.pct}</i></div><p>${D.pts}<br><em>são de Específicos</em></p></div>
- <div class="ok"><div><i></i>Cargo estatutário</div><div><i></i>Validade: 2 anos,<br>prorrogável por +2</div><div><i></i>Prova em ${D.prova}</div></div>
+ <div class="ring"><div class="d"><i>${D.pct}</i></div><p>${D.pts}<br><em>${D.lbl||'são de Específicos'}</em></p></div>
+ <div class="ok"><div><i></i>Cargo estatutário</div><div><i></i>Validade: ${D.val||'2 anos,<br>prorrogável por +2'}</div><div><i></i>${D.provaTxt||'Prova em '+D.prova}</div></div>
 </div>
 <img class="prof" src="../img/professor.webp" style="top:${st?1060:660}px">
 <div class="livros" style="top:${st?1500:1030}px">${livros}</div>
