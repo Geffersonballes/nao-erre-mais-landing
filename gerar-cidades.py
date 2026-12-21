@@ -13,10 +13,16 @@ RAIZ = pathlib.Path(__file__).resolve().parent
 SITE = "https://naoerremais.engajadamente.cloud"
 
 # chave = valor de window.NEM_CIDADE usado pelo script do index.html (checkout, WhatsApp, presente grátis)
+# Campos opcionais (revisão de 21/12/2026). Só preencha com dado conferido no edital; sem o dado, a página mostra o texto genérico:
+#   "banca":  nome da banca, usado só no aviso do rodapé ("sem vínculo com ... a banca X"). Sem ele: "a banca organizadora do concurso".
+#   "edital": lista de frases curtas para o bloco "Concurso de <cidade>" (cargo, peso da prova, número de questões, vagas...). Sem ele, o bloco não aparece.
 CIDADES = {
     "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027"},
-    "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027"},
-    "aparecida": {"pasta": "aparecida-de-goiania", "nome": "Aparecida de Goiânia", "uf": "GO", "prova": "31/01/2027"},
+    "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027",
+              "banca": "Selecon"},   # banca: já estava no rodapé publicado
+    "aparecida": {"pasta": "aparecida-de-goiania", "nome": "Aparecida de Goiânia", "uf": "GO", "prova": "31/01/2027",
+                  # do edital, registrado na skill em 09 e 10/12/2026 (50 questões; Conhecimentos Específicos: 30 questões com peso 2)
+                  "edital": ["<b>Cargo:</b> PE-I Pedagogia", "Conhecimentos Específicos valem <b>60 dos 100 pontos</b> da prova objetiva."]},
     "santamaria": {"pasta": "santa-maria-da-vitoria", "nome": "Santa Maria da Vitória", "uf": "BA", "prova": "24/01/2027"},
     "praiagrande": {"pasta": "praia-grande", "nome": "Praia Grande", "uf": "SP", "prova": "24/01/2027"},
     "montesbelos": {"pasta": "sao-luis-de-montes-belos", "nome": "São Luís de Montes Belos", "uf": "GO", "prova": "24/01/2027"},
@@ -43,13 +49,25 @@ def gerar():
                       f"<title>Método Não Erre Mais! · Pedagogia · Concurso de {c['nome']} - {c['uf']}</title>", html, count=1, flags=re.S)
         html = re.sub(r'<link rel="canonical"[^>]*>\s*', "", html)
         html = html.replace("</title>", f'</title>\n<link rel="canonical" href="{url}">', 1)
-        # faixa da cidade no topo, acima do título
-        faixa = (f'<p class="cid-faixa" style="display:inline-block;margin:0 0 14px;padding:7px 16px;border-radius:999px;'
-                 f'background:#ffd600;color:#13205e;font-weight:800;font-size:.95rem;letter-spacing:.2px">'
-                 f'Concurso de {c["nome"]} - {c["uf"]} · Prova em {c["prova"]}</p>')
-        if html.count('<div class="std-hero">') != 1:
-            raise SystemExit("não achei o <div class=\"std-hero\"> do topo")
-        html = html.replace('<div class="std-hero">', '<div class="std-hero">\n      ' + faixa, 1)
+        # trechos por cidade (revisão de 21/12/2026): sai o que está entre <!--GERAL--> e <!--/GERAL-->;
+        # o que está dentro de <!--CIDADE ... /CIDADE--> vira conteúdo, com os dados da cidade
+        if "<!--GERAL-->" not in html or "<!--CIDADE" not in html:
+            raise SystemExit("não achei os marcadores GERAL/CIDADE no index.html")
+        html = re.sub(r"<!--GERAL-->.*?<!--/GERAL-->", "", html, flags=re.S)
+        html = re.sub(r"<!--CIDADE(.*?)/CIDADE-->", lambda m: m.group(1).strip(), html, flags=re.S)
+        # bloco "Concurso de <cidade>": só entra onde há dado real do edital além da data (campo "edital"); senão sai inteiro
+        if c.get("edital"):
+            html = html.replace("[[EDITAL]]", "").replace("[[/EDITAL]]", "")
+        else:
+            html = re.sub(r"\[\[EDITAL\]\].*?\[\[/EDITAL\]\]\s*", "", html, flags=re.S)
+        d, m, a = c["prova"].split("/")
+        extra = "\n    ".join(f"<p>{linha}</p>" for linha in c.get("edital", []))
+        banca = f"a banca {c['banca']}" if c.get("banca") else "a banca organizadora do concurso"
+        for marca, valor in (("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
+                             ("{{PROVA_ISO}}", f"{a}-{m}-{d}"), ("{{BANCA}}", banca), ("{{EDITAL_EXTRA}}", extra)):
+            html = html.replace(marca, valor)
+        if "{{" in html.split("<script>/* visita interna")[0] or re.search(r"\{\{[A-Z_]+\}\}", html):
+            raise SystemExit("sobrou marcador {{...}} sem preencher na página de " + c["nome"])
         destino = RAIZ / c["pasta"] / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8", newline="\n")
