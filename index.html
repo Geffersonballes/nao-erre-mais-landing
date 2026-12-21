@@ -892,9 +892,9 @@ const fine = matchMedia('(pointer: fine)').matches;
   const fixa = CIDS[{ lucas: 'lucas', campoverde: 'campoverde', barradogarcas: 'barra' }[window.NEM_CIDADE]];
   /* Barra ganha o CURSO grátis de Tendências Pedagógicas na área de membros, no lugar da apostila (pedido do Gefferson, 20/12/2026).
      O código NEM-MATERIAL-BARRA não muda: o robô do CRM responde com o link do curso. */
-  const CURSO = { barra: 'Tendências Pedagógicas' };
-  const presente = cod => CURSO[cod]
-    ? { tit: 'Garanta já o seu curso grátis', txt: `Ganhe o curso grátis de ${CURSO[cod]}, com videoaulas, apostila e simulado, para o concurso de `, btn: 'Quero o meu curso grátis', chega: 'o link do curso chega', obr: 'obrigatório: o link do curso chega por ele', menu: '🎁 Garanta já o seu curso grátis', msg: 'o curso grátis' }
+  const CURSO = { barra: 'Tendências Pedagógicas', lucas: '' };   /* Lucas (20/12): curso grátis próprio; nome ainda não informado */
+  const presente = cod => cod in CURSO
+    ? { tit: 'Garanta já o seu curso grátis', txt: `Ganhe o curso grátis${CURSO[cod] ? ' de ' + CURSO[cod] : ''}, com videoaulas, apostila e simulado, para o concurso de `, btn: 'Quero o meu curso grátis', chega: 'o link do curso chega', obr: 'obrigatório: o link do curso chega por ele', menu: '🎁 Garanta já o seu curso grátis', msg: 'o curso grátis' }
     : { tit: 'Garanta já a sua apostila grátis', txt: 'Receba no seu WhatsApp a apostila grátis para o concurso de ', btn: 'Quero a minha apostila grátis', chega: 'a apostila chega', obr: 'obrigatório: a apostila chega por ele', menu: '🎁 Garanta já a sua apostila grátis', msg: 'o material grátis' };
   const aplicar = (cod, comCidade) => {
     const t = presente(cod);
@@ -929,7 +929,7 @@ const fine = matchMedia('(pointer: fine)').matches;
     return;
   }
   if (fixa) { box.querySelector('[data-mat-cidade]').textContent = fixa[2]; aplicar(fixa[0], true); }
-  else { box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba a apostila grátis no seu WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }
+  else { aplicar('lucas', false); box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba o seu curso grátis no WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }   /* página geral: Lucas e Barra dão curso (20/12) */
   abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
   form.addEventListener('input', () => { erro.hidden = true; });
   if (!fixa) form.cidade.addEventListener('change', () => { if (CIDS[form.cidade.value]) aplicar(form.cidade.value, false); });
