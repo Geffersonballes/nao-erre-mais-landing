@@ -486,7 +486,7 @@ html.ap .ap-pilares{display:block;padding:56px 0 40px}
 
 /* ===== 21/12/2026: versão limpa (referência: landing do Professor Pinguim; público de professores mais velhos) ===== */
 .progress,.aurora,.bg-grid,.cursor-light,.marquee,.colorbar,.scroll-hint,.hero .chip,.hero .halo,.hero-art{display:none!important}
-#espelho,.virada,#simulado,.stats,.final,#livros,#pegadinhas{display:none!important}
+#espelho,.virada,#simulado,.stats,.final,#livros,#pegadinhas,.hero-foto,#professor .pg-photo{display:none!important}
 *,*::before,*::after{animation:none!important}
 .rv,.rv.in{opacity:1!important;transform:none!important;filter:none!important}
 #h1 .w{opacity:1!important;transform:none!important;filter:none!important}
@@ -511,6 +511,12 @@ main > section{padding-top:56px!important;padding-bottom:56px!important}
 main > section.hero{padding-top:24px!important}
 *{letter-spacing:normal!important}
 #como .step .ic,#professor .page.r,#professor .pg-chips,#professor .bio + .bio,#professor .pg-quote,#professor .pg-foot,#professor .page.l > .pg-kick,#pfText,#pfChips{display:none!important}
+#relatos h2{font:800 clamp(1.7rem,6vw,2.4rem)/1.15 var(--f-t);margin:0 0 22px}
+.relatos{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.relato{margin:0;padding:22px 22px 18px;border-radius:14px;background:#13204F;border-left:4px solid var(--yellow)}
+.relato blockquote{margin:0;font:500 1.2rem/1.5 var(--f-b);color:#fff}
+.relato-print{display:block;width:100%;height:auto;margin-top:14px;border-radius:10px;border:1px solid rgba(255,255,255,.15)}
+.relato figcaption{margin-top:12px;font-size:1rem;color:var(--muted)}
 .hero-link{display:inline-block;margin-top:26px;font:700 1.12rem var(--f-t);color:var(--yellow);text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:4px}
 </style>
 <script>/* visita interna (dono, professor, equipe): abrir uma vez com ?interno=1 marca o aparelho e a página deixa de contar a visita no Clarity, no Google Ads e nos Pixels da Meta; ?interno=0 desmarca */
@@ -559,7 +565,7 @@ fbq('track','PageView');
       </div>
       <div class="std-hero">
       <p class="cid-faixa" style="display:inline-block;margin:0 0 14px;padding:7px 16px;border-radius:999px;background:#ffd600;color:#13205e;font-weight:800;font-size:.95rem;letter-spacing:.2px">Concurso de São João de Meriti - RJ · Prova em 24/01/2027</p>
-      <img class="hero-foto" src="/img/professor.webp?v=1e3b1540" alt="Prof. Romário Costa" width="520" height="675" fetchpriority="high" decoding="async">
+      
       <p class="hero-marca">Pedagogia para Concursos, com o Prof. Romário Costa</p>
       <h1 id="h1">Você acha que já domina Conhecimentos Específicos?</h1>
       <p class="tagline">É exatamente aí que <span class="hl">a banca te pega.</span> O curso mostra o que mais cai e aponta onde você ainda erra.</p>
@@ -779,6 +785,30 @@ fbq('track','PageView');
 </section>
 
 <!-- OFERTA -->
+<!-- RELATOS: só relatos reais, com autorização. Para adicionar, copie um <figure class="relato">…</figure> e troque o texto, quem disse e de onde veio. Nome e foto só se a pessoa autorizar. -->
+<section id="relatos">
+  <div class="wrap">
+    <h2>O que estão dizendo</h2>
+    <div class="relatos">
+      <figure class="relato">
+        <blockquote>“… da forma como você fez. Está muito bom!”</blockquote>
+        <img class="relato-print" src="/img/relatos/whatsapp-profa-j.webp" alt="Print da conversa no WhatsApp: Da forma como você fez. Está muito bom!" width="720" height="300" loading="lazy" decoding="async">
+        <figcaption>Profa. J., pelo WhatsApp (nome e foto desfocados a pedido dela)</figcaption>
+      </figure>
+      <figure class="relato">
+        <blockquote>“Muito boa aula! Explicação clara, ótima didática e conteúdo de fácil compreensão.”</blockquote>
+        <img class="relato-print" src="/img/relatos/hotmart-jholiana-1.webp" alt="Print do comentário na aula Hardware, Software e Windows, na Hotmart" width="668" height="92" loading="lazy" decoding="async">
+        <figcaption>Jholiana S., aluna do Método Não Erre Mais! (comentário na aula de Informática, na Hotmart)</figcaption>
+      </figure>
+      <figure class="relato">
+        <blockquote>“Os exemplos ajudaram a fixar o conteúdo.”</blockquote>
+        <img class="relato-print" src="/img/relatos/hotmart-jholiana-2.webp" alt="Print do comentário na aula Interpretação de Texto, na Hotmart" width="668" height="92" loading="lazy" decoding="async">
+        <figcaption>Jholiana S., aluna do Método Não Erre Mais! (comentário na aula de Português, na Hotmart)</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
 <section class="offer" id="oferta">
   <div class="wrap center">
     <span class="kick rv">comece hoje</span>

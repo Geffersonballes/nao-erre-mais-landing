@@ -245,3 +245,7 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-21 | Rótulo do vídeo trocado de "veja por dentro" para "Como é por dentro do curso" (com C maiúsculo) (pedido do Gefferson). | |
 | 2026-12-21 | Bloco dos livros (#livros, estante 3D) escondido a pedido do Gefferson ("tire a sessão dos livros"). | |
 | 2026-12-21 | Bloco do teste rápido (#pegadinhas, cartas "Você cairia nessa?") escondido a pedido do Gefferson. | |
+| 2026-12-21 | Fotos do professor tiradas da primeira tela e do bloco "Quem criou o método" (Gefferson: "está muito com cara de IA, parecendo que teve muita edição"). | |
+| 2026-12-21 | **Bloco de relatos (#relatos)** antes da oferta (Gefferson: "crie uma sessão com relatos, e vamos apenas adicionando"). Só relatos reais e autorizados; sem nome nem foto sem permissão. Primeiro: Profa. J. pelo WhatsApp (autorizou usar o texto, com nome e foto desfocados). Para adicionar: copiar um <figure class="relato">. | |
+| 2026-12-21 | Relatos: 2 comentários aprovados da Jholiana S. nas aulas da Hotmart (Informática e Português, 18/12/2026), com o curso indicado e só a inicial do sobrenome. Gefferson: "Pode colocar". | |
+| 2026-12-21 | Relatos com o print real (Gefferson: "coloque o print real, para não parecer genérico"): WhatsApp da Profa. J. com nome e foto desfocados; comentários da Hotmart com o sobrenome desfocado. Imagens em img/relatos/. | |
