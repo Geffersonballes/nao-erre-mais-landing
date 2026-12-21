@@ -906,6 +906,8 @@ const fine = matchMedia('(pointer: fine)').matches;
     if (comCidade) { const p = box.querySelector('[data-mat-txt]'); p.textContent = t.txt; const b = document.createElement('b'); b.textContent = CIDS[cod][2]; p.append(b, '.'); }
   };
   const teste = new URLSearchParams(location.search).get('material') === '1';
+  /* Página geral (sem ?cidade=): sem curso grátis nem apostila. Só checkout geral (com os order bumps) e WhatsApp de dúvida (pedido do Gefferson, 21/12/2026) */
+  if (!fixa) return;
   box.hidden = false;
   const form = box.querySelector('[data-mat-form]'), erro = box.querySelector('[data-mat-erro]'), abrir = box.querySelector('[data-mat-abrir]'), ok = box.querySelector('[data-mat-ok]');
   /* Campo Verde: o edital ainda não saiu, a apostila fica "em breve" (pedido do Gefferson, 19/12/2026) */
@@ -929,7 +931,7 @@ const fine = matchMedia('(pointer: fine)').matches;
     return;
   }
   if (fixa) { box.querySelector('[data-mat-cidade]').textContent = fixa[2]; aplicar(fixa[0], true); }
-  else { aplicar('lucas', false); box.querySelector('[data-mat-txt]').textContent = 'Escolha a cidade do seu concurso e receba o seu curso grátis no WhatsApp.'; box.querySelector('[data-mat-escolha]').hidden = false; }   /* página geral: Lucas e Barra dão curso (20/12) */
+  /* página geral: sai antes (if (!fixa) return), sem curso grátis (21/12) */
   abrir.addEventListener('click', () => { abrir.hidden = true; form.hidden = false; (fixa ? form.nome : form.cidade).focus(); try { if (window.clarity) clarity('event', 'material_abriu'); } catch (e) {} });
   form.addEventListener('input', () => { erro.hidden = true; });
   if (!fixa) form.cidade.addEventListener('change', () => { if (CIDS[form.cidade.value]) aplicar(form.cidade.value, false); });
