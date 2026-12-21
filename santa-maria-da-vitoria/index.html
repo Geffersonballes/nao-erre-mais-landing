@@ -918,7 +918,17 @@ const fine = matchMedia('(pointer: fine)').matches;
      (pedido do Gefferson, 20/12/2026: sem link direto para o WhatsApp, o pedido fica gravado no CRM e entra na fila
      mesmo se o WhatsApp do atendimento estiver fora do ar). Antes, nas páginas de cidade, o botão abria o WhatsApp direto. */
   const emBreve = fixa && EM_BREVE.includes(fixa[0]);
-  document.querySelectorAll('[data-mat-ir]').forEach(a => {
+  /* Botão verde do WhatsApp do topo (ao lado do atalho do bônus): nas páginas de cidade leva ao mesmo lugar do card do bônus
+     (pedido do Gefferson, 21/12/2026: os contatos chegavam como dúvida, não como pedido do bônus). O "Tirar dúvida no WhatsApp"
+     do fim da página continua sendo o suporte. Troca o nó para largar o clique de WhatsApp (evento Contact) posto antes. */
+  document.querySelectorAll('.atalhos a.fale').forEach(a => {
+    const b = a.cloneNode(true);
+    b.classList.remove('wa-link'); b.href = '#material'; b.removeAttribute('target'); b.removeAttribute('rel');
+    b.setAttribute('aria-label', 'Garanta o seu bônus grátis');
+    b.setAttribute('data-mat-ir-fale', '');
+    a.replaceWith(b);
+  });
+  document.querySelectorAll('[data-mat-ir], [data-mat-ir-fale]').forEach(a => {
     a.hidden = false;
     a.addEventListener('click', ev => {
       ev.preventDefault();
