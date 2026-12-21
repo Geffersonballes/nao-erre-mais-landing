@@ -424,6 +424,8 @@ footer p + p{margin-top:6px}
   @media (max-width:389px){.atalhos{gap:5px;padding-inline:8px}.atalhos a.mat-ir{font-size:.86rem;padding:12px 13px}}
   .atalhos a.fale{flex:none;width:46px;height:46px;padding:0;display:grid;place-items:center;background:#25D366;border-color:transparent;color:#fff}.atalhos a.fale svg{width:24px;height:24px}
   html:not(.ap) .hero,html.ap .hero{padding-top:172px}
+  /* páginas com curso grátis: o presente é o botão principal; "Quero parar de errar" fica discreto (contorno), 21/12/2026 */
+  html:has(.atalhos .mat-ir:not([hidden])) .std-hero .cta-row .btn.cta{background:transparent!important;color:var(--yellow)!important;border:2px solid var(--yellow)!important;box-shadow:none!important;animation:none!important}
   .stage{--bw:175px;--gap:.5}
   .card3d{height:280px}
   .chip{font-size:.74rem;padding:8px 11px}
