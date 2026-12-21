@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#070D24">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#070D24; --bg2:#0B1433; --bg3:#101C45;
@@ -24,7 +24,7 @@
   --text:#EEF1F8; --muted:#A6B0CF; --dim:#6C789E;
   --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14);
   --glass:rgba(255,255,255,.045); --glass2:rgba(255,255,255,.08);
-  --f-t:"Poppins",system-ui,sans-serif; --f-b:"Inter",system-ui,sans-serif;
+  --f-t:"Figtree",system-ui,sans-serif; --f-b:"Figtree",system-ui,sans-serif;
   --r:22px;
   --c-tend:#F26A1B; --c-teor:#1DBF73; --c-aval:#8A3BFF; --c-curr:#FF3D8B; --c-bncc:#FFC629; --c-alfa:#1FBFB2; --c-dire:#A3E635; --c-legi:#2E7BFF;
 }
@@ -480,6 +480,38 @@ html.ap .ap-pilares{display:block;padding:56px 0 40px}
   *,*::before,*::after{animation:none!important;transition-duration:.01s!important}
   .rv,.hero h1 .w{opacity:1;transform:none;filter:none}
 }
+
+/* 21/12/2026: sem o topo fixo, a primeira tela sobe */
+.hero{padding-top:48px!important}html.ap .hero{padding-top:64px!important}
+
+/* ===== 21/12/2026: versão limpa (referência: landing do Professor Pinguim; público de professores mais velhos) ===== */
+.progress,.aurora,.bg-grid,.cursor-light,.marquee,.colorbar,.scroll-hint,.hero .chip,.hero .halo,.hero-art{display:none!important}
+#espelho,.virada,#simulado,.stats,.final,#livros{display:none!important}
+*,*::before,*::after{animation:none!important}
+.rv,.rv.in{opacity:1!important;transform:none!important;filter:none!important}
+#h1 .w{opacity:1!important;transform:none!important;filter:none!important}
+body{font-size:18px;line-height:1.65;background:var(--bg)}
+h1,h2,h3,.ppc{text-transform:none!important;letter-spacing:-.01em!important}
+.kick{text-transform:none!important;letter-spacing:0!important;font-size:1rem!important;font-weight:600!important}
+.kick:before,.kick:after{display:none!important}
+section p,section li{font-size:1.06rem}
+.hero{min-height:0!important;padding:24px 0 48px!important}
+.hero .wrap{display:block!important;max-width:720px}
+.std-hero{text-align:left}
+.std-hero{display:flex;flex-direction:column;align-items:flex-start}
+.hero-foto{order:-1;display:block;width:100%;height:290px;object-fit:cover;object-position:50% 14%;margin:0 0 6px;border-radius:0;background:radial-gradient(closest-side at 50% 48%,rgba(59,91,219,.55),rgba(36,57,143,.25) 60%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+@media (min-width:700px){.hero-foto{height:380px}}
+.cid-faixa{background:none!important;padding:0!important;border-radius:0!important;color:var(--yellow)!important;font-weight:700!important;font-size:1rem!important;margin:0 0 8px!important}
+.cid-faixa ~ .hero-marca{display:none}
+.hero-marca{margin:0 0 10px;font-size:1rem;color:var(--muted);font-weight:500}
+#h1{font:800 clamp(2rem,8.4vw,3.3rem)/1.12 var(--f-t)!important;color:#fff;margin:0}
+.hero .tagline{margin-top:16px!important;font:400 1.2rem/1.55 var(--f-b)!important;color:var(--text);letter-spacing:0!important}
+.hero .tagline .hl{color:var(--yellow);font-weight:700}
+main > section{padding-top:56px!important;padding-bottom:56px!important}
+main > section.hero{padding-top:24px!important}
+*{letter-spacing:normal!important}
+#como .step .ic,#professor .page.r,#professor .pg-chips,#professor .bio + .bio,#professor .pg-quote,#professor .pg-foot,#professor .page.l > .pg-kick,#pfText,#pfChips{display:none!important}
+.hero-link{display:inline-block;margin-top:26px;font:700 1.12rem var(--f-t);color:var(--yellow);text-decoration:none;border-bottom:2px solid var(--yellow);padding-bottom:4px}
 </style>
 <script>/* visita interna (dono, professor, equipe): abrir uma vez com ?interno=1 marca o aparelho e a página deixa de contar a visita no Clarity, no Google Ads e nos Pixels da Meta; ?interno=0 desmarca */
 try{var qi=new URLSearchParams(location.search).get('interno');if(qi==='1')localStorage.setItem('nem_interno','1');if(qi==='0')localStorage.removeItem('nem_interno');
@@ -507,14 +539,7 @@ fbq('track','PageView');
 <div class="cursor-light" aria-hidden="true"></div>
 
 <div class="ap-bar" aria-label="Atenção, candidatos de Aparecida de Goiânia: 60% da prova objetiva é Conhecimento Específico"><div class="run" aria-hidden="true"><span>⚠ Atenção, candidatos de Aparecida de Goiânia • 60% da prova objetiva é Conhecimento Específico</span><span>⚠ Atenção, candidatos de Aparecida de Goiânia • 60% da prova objetiva é Conhecimento Específico</span></div></div>
-<header class="top">
-  <div class="nav">
-    <a class="logo" href="#" aria-label="Método Não Erre Mais!, início"><span class="mini">NÃO ERRE MAIS!</span><span class="txt">Pedagogia</span></a>
-    <nav aria-label="Seções"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Garanta já a sua apostila grátis</a><a href="#pegadinhas">Teste rápido</a><a class="nav-opc" href="#como">O método</a><a class="nav-opc" href="#livros">O que você recebe</a><a href="#oferta">Preço</a><a href="#faq">Dúvidas</a><a class="wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener">Fale conosco</a></nav>
-    <a class="btn cta" href="#oferta">Quero entrar</a>
-  </div>
-  <div class="atalhos"><a class="mat-ir" href="#material" data-mat-ir hidden>🎁 Garanta já a sua apostila grátis</a><span class="ou" aria-hidden="true">ou</span><a class="wa-link fale" href="https://wa.me/556596401269" target="_blank" rel="noopener" aria-label="Fale conosco no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a></div>
-</header>
+<!-- 21/12/2026: topo (logo, Quero entrar, bônus) removido a pedido do Gefferson: página mais limpa -->
 
 <main>
 <!-- HERO -->
@@ -534,24 +559,21 @@ fbq('track','PageView');
       </div>
       <div class="std-hero">
       <p class="cid-faixa" style="display:inline-block;margin:0 0 14px;padding:7px 16px;border-radius:999px;background:#ffd600;color:#13205e;font-weight:800;font-size:.95rem;letter-spacing:.2px">Concurso de Aparecida de Goiânia - GO · Prova em 31/01/2027</p>
-      <h1 id="h1" class="ppc"><span class="t1">Pedagogia para Concursos</span> <span class="t2">Conhecimentos Específicos</span></h1>
-      <p class="hero-q rv d1"><span class="mark">Você acha que já domina Conhecimentos Específicos?</span></p>
-      <p class="tagline rv d1">É exatamente aí que <span class="hl">a banca te pega.</span></p>
-      <div class="colorbar rv d2" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <div class="cta-row rv d2">
-        <a class="btn cta" href="#oferta">Quero parar de errar <span class="arr">→</span></a>
-        <a class="ghost" href="#pegadinhas">Fazer o teste rápido</a>
-      </div>
+      <img class="hero-foto" src="/img/professor.webp?v=1e3b1540" alt="Prof. Romário Costa" width="520" height="675" fetchpriority="high" decoding="async">
+      <p class="hero-marca">Pedagogia para Concursos, com o Prof. Romário Costa</p>
+      <h1 id="h1">Você acha que já domina Conhecimentos Específicos?</h1>
+      <p class="tagline">É exatamente aí que <span class="hl">a banca te pega.</span> O curso mostra o que mais cai e aponta onde você ainda erra.</p>
+      <a class="hero-link" href="#tour">Ver como funciona <span aria-hidden="true">↓</span></a>
       </div>
     </div>
-    <a class="hero-art rv d1 buy" id="heroArt" href="#oferta" aria-label="Ver a oferta do Método Não Erre Mais!">
+    <div class="hero-art rv d1" id="heroArt">
       <div class="halo" data-depth="8"></div>
       
-      <img class="topo" src="/img/topo.webp?v=be897a1a" srcset="/img/topo-520.webp?v=acea1615 520w, /img/topo.webp?v=be897a1a 900w" sizes="(max-width: 900px) 92vw, 560px" alt="" data-depth="10" width="900" height="1106" fetchpriority="high" decoding="async">
+      <img class="topo" src="/img/topo.webp?v=be897a1a" srcset="/img/topo-520.webp?v=acea1615 520w, /img/topo.webp?v=be897a1a 900w" sizes="(max-width: 900px) 92vw, 560px" alt="" data-depth="10" width="900" height="1106" loading="lazy" decoding="async">
       <div class="chip c1" data-depth="26"><span class="d">✓</span><span>Dominado<small>Jean Piaget</small></span></div>
       <div class="chip c2" data-depth="40"><span class="d">!</span><span>Reforçar<small>Henri Wallon</small></span></div>
       <div class="chip c3" data-depth="20"><span class="d">+</span><span>mais de 800<small>questões comentadas</small></span></div>
-    </a>
+    </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">role<i></i></div>
 </section>
@@ -562,7 +584,7 @@ fbq('track','PageView');
 <!-- TOUR: vídeo "Método Não Erre Mais! por dentro" (YouTube ENGAJADAMENTE, 6uYbk7lEt1Q); o player só carrega no clique -->
 <section class="tour" id="tour">
   <div class="wrap">
-    <span class="kick rv">veja por dentro</span>
+    <span class="kick rv">Como é por dentro do curso</span>
     <button class="tour-v rv d1" id="tourV" type="button" aria-label="Assistir: Método Não Erre Mais! por dentro (1 minuto)">
       <img src="/tour_capa.jpg" alt="Método Não Erre Mais! por dentro" width="1280" height="720" loading="lazy">
       <span class="tour-play" aria-hidden="true"></span><span class="tour-dur">1 min</span>
@@ -591,7 +613,7 @@ fbq('track','PageView');
     <div class="center">
       <span class="kick rv">teste rápido</span>
       <h2 class="rv">Você cairia <span class="hl">nessa?</span></h2>
-      <p class="lead rv d1" style="margin-top:16px">Três pegadinhas de verdade, tiradas das pílulas. Responda de cabeça e só depois toque na carta para ver o macete.</p>
+      <p class="lead rv d1" style="margin-top:16px">Responda de cabeça. Depois toque na carta para ver o macete.</p>
     </div>
     <div class="traps">
       <div class="card3d rv" tabindex="0" role="button" aria-pressed="false" style="--tc:var(--c-tend)"><div class="in">
@@ -642,12 +664,12 @@ fbq('track','PageView');
     <div class="center">
       <span class="kick rv">o que é o Método Não Erre Mais!</span>
       <h2 class="rv">Assista. Aprofunde. <span class="hl">Treine até acertar.</span></h2>
-      <p class="lead rv d1" style="margin-top:16px">Um sistema de estudo e revisão do que a banca cobra em Conhecimentos Específicos, em três passos.</p>
+      
     </div>
     <div class="steps">
-      <div class="step rv" data-tilt><span class="ic">🎬</span><span class="num">01</span><h3>Assista</h3><p>Pílulas em vídeos curtos, visuais e ritmadas, com as pegadinhas daquele assunto desmontadas.</p></div>
-      <div class="step rv d1" data-tilt><span class="ic">📖</span><span class="num">02</span><h3>Aprofunde</h3><p>Quer ir além? A apostila do tema traz um capítulo para cada pílula, com autores, esquemas e questões comentadas.</p></div>
-      <div class="step rv d2" data-tilt><span class="ic">🎯</span><span class="num">03</span><h3>Treine</h3><p>O simulado sorteia 10 questões, priorizando as que você ainda não viu, e explica cada resposta.</p></div>
+      <div class="step rv" data-tilt><span class="ic">🎬</span><span class="num">01</span><h3>Assista</h3><p>Vídeos curtos com as pegadinhas de cada assunto.</p></div>
+      <div class="step rv d1" data-tilt><span class="ic">📖</span><span class="num">02</span><h3>Aprofunde</h3><p>A apostila do tema, com autores, esquemas e questões comentadas.</p></div>
+      <div class="step rv d2" data-tilt><span class="ic">🎯</span><span class="num">03</span><h3>Treine</h3><p>Simulado de 10 questões que explica cada resposta.</p></div>
     </div>
     
   </div>
@@ -658,7 +680,7 @@ fbq('track','PageView');
   <div class="wrap center">
     <span class="kick rv">a biblioteca do método</span>
     <h2 class="rv">Um livro por tema. <span class="grad">Os temas que mais caem.</span></h2>
-    <p class="lead rv d1" style="margin-top:16px">Gire a estante e abra cada livro. Cada tema tem pílulas em vídeo, apostila de aprofundamento e simulado próprio.</p>
+    <p class="lead rv d1" style="margin-top:16px">Cada tema tem vídeos, apostila e simulado.</p>
   </div>
   <div class="stage rv" id="stage" role="region" aria-roledescription="carrossel" aria-label="Livros dos temas. Use as setas para girar.">
     <div class="ring" id="ring"></div>
@@ -730,7 +752,7 @@ fbq('track','PageView');
 <!-- PROFESSOR (mesma estrutura das páginas "Quem sou" das apostilas) -->
 <section id="professor">
   <div class="wrap">
-    <div class="center"><span class="kick rv">quem criou o método</span><h2 class="rv">Direto das páginas <span class="hl">da apostila</span></h2></div>
+    <div class="center"><h2 class="rv">Quem criou <span class="hl">o método</span></h2></div>
     <div class="book rv" style="margin-top:44px">
       <article class="page l">
         <span class="pg-kick">quem criou o método</span>
@@ -741,7 +763,7 @@ fbq('track','PageView');
             <div class="pg-chips"><span>professor pedagogo</span><span>pós em Ensino Híbrido</span><span>Tecnologia Educacional (UFMT)</span><span>formador de professores</span><span>IA na educação</span><span>músico e produtor audiovisual</span></div>
           </div>
         </div>
-        <p class="bio">Professor pedagogo, pós-graduado em Ensino Híbrido e graduado em Tecnologia Educacional pela UFMT. É formador de professores na rede municipal de Sapezal (MT) e dedica-se ao uso da Inteligência Artificial na personalização do ensino.</p>
+        <p class="bio">Professor pedagogo e formador de professores na rede municipal de Sapezal (MT). Pós-graduado em Ensino Híbrido e graduado em Tecnologia Educacional pela UFMT. Criou o método com vídeos curtos, que vão direto ao que mais cai na prova.</p>
         <p class="bio">Também é músico e produtor audiovisual. Essa bagagem aparece nas pílulas do método: visuais, ritmadas, com elementos de storytelling e pensadas para o conteúdo grudar na memória. Na pandemia, viu na prática o quanto conteúdos curtos e bem planejados geram aprendizagem de verdade. Daí nasceu o <b>Método Não Erre Mais!</b>: microaprendizagem que vai direto ao ponto-chave de cada tema, produzida com apoio de Inteligência Artificial, a serviço de quem vai prestar concurso.</p>
         <blockquote class="pg-quote">Acredito que ninguém ensina nada a ninguém. A aprendizagem nasce de uma <b>simbiose entre o educando e o objeto de conhecimento</b>: sem essa interação, ela não acontece. O papel do professor é criar as oportunidades para que essa troca aconteça.<cite>— Romário Costa · @prof.romariocosta</cite></blockquote>
         <div class="pg-foot"><span>MÉTODO NÃO ERRE MAIS!</span><span>QUEM SOU</span></div>
@@ -768,21 +790,21 @@ fbq('track','PageView');
         <span class="sm">TUDO O QUE VOCÊ RECEBE</span>
         <ul>
           <li>Os temas que mais caem, todos prontos</li>
-          <li>Pílulas em vídeos curtos (microlearning), com as pegadinhas de cada assunto</li>
-          <li>Simulado em cada tema, com explicação em cada questão e reforço dos seus pontos fracos</li>
+          <li>Vídeos curtos com as pegadinhas de cada assunto</li>
+          <li>Simulado em cada tema, com a explicação de cada questão</li>
           <li>Mais de 800 questões comentadas</li>
-          <li>Sua evolução salva, no celular ou no computador</li>
-          <li>6 meses de acesso pela Hotmart</li>
+          <li>Estude no celular ou no computador</li>
+          <li>6 meses de acesso</li>
         </ul>
-        <div class="bonus"><span class="tag">🎁 BÔNUS</span><b>Apostila de aprofundamento em PDF</b><span>Uma para cada tema, com pegadinhas, curiosidades, questões comentadas, quadro comparativo e linha do tempo.</span></div>
+        <div class="bonus"><span class="tag">🎁 BÔNUS</span><b>Apostila de aprofundamento em PDF</b><span>Uma para cada tema, com questões comentadas e quadros comparativos.</span></div>
         <div class="price so-std"><span class="small">investimento</span><div class="big"><sup>R$</sup>97<small>à vista</small></div><p class="or">ou parcelado no cartão pela Hotmart</p></div><div class="price so-ap"><span class="small">preço para Aparecida de Goiânia</span><div class="big"><sup>R$</sup>67<small>à vista</small></div><p class="or">ou 12x de R$ 6,93 no cartão pela Hotmart</p></div>
         <a class="btn cta" href="#oferta">Quero o Método Não Erre Mais! <span class="arr">→</span></a>
         <p class="secure">🔒 compra segura · acesso imediato pela Hotmart</p>
       </div>
     </div>
     <div class="guarantee rv">
-      <a class="seal buy" href="#oferta" aria-label="7 dias de garantia: ir para o pagamento"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></a>
-      <div><h3>Risco zero para você</h3><p>Entre, assista às pílulas e faça os simulados. Se em até 7 dias achar que não é para você, peça o reembolso pela Hotmart e receba 100% do valor de volta.</p></div>
+      <div class="seal" aria-label="7 dias de garantia"><div><b>7</b><span>DIAS DE<br>GARANTIA</span></div></div>
+      <div><h3>Garantia de 7 dias</h3><p>Se não gostar, peça o reembolso em até 7 dias e receba 100% do valor de volta.</p></div>
     </div>
   </div>
 </section>
@@ -984,6 +1006,8 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
   if (!TEM_CHECKOUT) return;
   a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
   a.addEventListener('click', () => {
+    /* 21/12/2026: início de checkout conta só 1 vez por visita (antes cada clique contava de novo) */
+    if (window.__nemIC) return; window.__nemIC = true;
     track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
     /* Google Ads: conversão "NEM | Início de checkout (clique comprar)" */
     try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18595396645/ng2ZCJSx0MwdEKX4_KJF', value: PRECO, currency: 'BRL' }); } catch (e) {}
