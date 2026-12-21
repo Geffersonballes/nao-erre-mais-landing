@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Criativo BG - salário</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<!-- Dados do Edital 01/2026 de Barra do Garças (Selecon): Professor de Educação Infantil e de Anos Iniciais,
+     30h, R$ 5.771,96; regime estatutário (item 1.3); validade 2 anos prorrogável uma vez (13.2);
+     prova objetiva 31/01/2027; 40 dos 70 pontos em Específicos (20 de 50 questões). -->
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;background:#081030;overflow:hidden;font-family:'Inter',sans-serif;color:#fff}
+#c{position:relative;width:1080px;height:1350px;overflow:hidden;
+  background:radial-gradient(ellipse 700px 700px at 78% 72%,rgba(46,84,210,.55),transparent 70%),linear-gradient(160deg,#0d1a52,#060b24 70%)}
+#c.st{height:1920px}
+#c:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:54px 54px}
+.wrap{position:absolute;left:60px;right:60px}
+.tag{display:inline-block;background:#fff;border-radius:22px;padding:22px 34px;text-align:center}
+.tag b{display:block;font:800 25px/1.2 Poppins;color:#c9462c;letter-spacing:.3px}
+.tag span{display:block;font:800 31px/1.15 Poppins;color:#13205e}
+.pill{display:inline-block;margin-top:26px;background:#c9462c;border-radius:40px;padding:12px 30px;font:800 34px Poppins;color:#fff;letter-spacing:.3px}
+h1{margin-top:22px;font:800 62px/1.08 Poppins;letter-spacing:-1px}
+h1 em{font-style:normal;color:#ffd600;display:block}
+.sal{margin-top:28px;width:760px;background:#ffd600;border-radius:28px;padding:26px 40px 30px;color:#13205e}
+.sal .top{display:flex;justify-content:space-between;align-items:center}
+.sal .top b{font:800 36px Poppins}
+.sal .top span{background:#13205e;color:#fff;border-radius:30px;padding:8px 24px;font:800 28px Poppins}
+.sal .v{font:900 112px/1 Poppins;letter-spacing:-2px;margin-top:8px;white-space:nowrap}
+.sal .c{font:700 24px Inter;margin-top:8px;color:#3a3200}
+.ring{display:flex;align-items:center;gap:26px;margin-top:34px}
+.ring .d{width:150px;height:150px;border-radius:50%;background:conic-gradient(#ffd600 0 57.1%,#33438f 57.1% 100%);display:flex;align-items:center;justify-content:center;flex:none}
+.ring .d i{width:104px;height:104px;border-radius:50%;background:#0b1440;display:flex;align-items:center;justify-content:center;font:800 30px Poppins;font-style:normal}
+.ring p{font:800 36px/1.2 Poppins}
+.ring p em{font-style:normal;color:#ffd600}
+.ok{margin-top:30px;display:flex;flex-direction:column;gap:14px}
+.ok div{display:flex;align-items:flex-start;gap:16px;font:800 32px/1.2 Poppins}
+.ok i{flex:none;width:40px;height:40px;border-radius:50%;background:#22c55e;position:relative;margin-top:2px}
+.ok i:after{content:"";position:absolute;left:14px;top:7px;width:9px;height:18px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}
+.prof{position:absolute;right:-10px;width:450px;-webkit-mask-image:linear-gradient(#000 80%,transparent);mask-image:linear-gradient(#000 80%,transparent)}
+.livros{position:absolute;right:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:470px}
+.livros img{width:100%;filter:drop-shadow(0 8px 10px rgba(0,0,0,.5))}
+.disc{position:absolute;left:60px;right:60px;font:600 20px/1.3 Inter;color:#9aa6d4;text-align:center}
+</style></head><body><div id="c"></div>
+<script>
+const st=new URLSearchParams(location.search).get('f')==='st', c=document.getElementById('c');
+if(st) c.classList.add('st');
+const H=st?1920:1350, top0=st?200:48;
+const livros=[1,2,3,4,5,6,7,8].map(n=>`<img src="../img/livro-${n}.webp">`).join('');
+c.innerHTML=`<div class="wrap" style="top:${top0}px">
+ <div class="tag"><b>CURSO PREPARATÓRIO INDEPENDENTE</b><span>PEDAGOGIA PARA CONCURSOS</span></div><br>
+ <div class="pill">CONCURSO PARA PROFESSOR</div>
+ <h1>Vale cada hora de estudo.<em>Barra do Garças - MT</em></h1>
+ <div class="sal"><div class="top"><b>SALÁRIO</b><span>30H SEMANAIS</span></div>
+  <div class="v">R$ 5.771,96</div><div class="c">Professor de Educação Infantil e de Anos Iniciais</div></div>
+ <div class="ring"><div class="d"><i>57%</i></div><p>40 dos 70 pontos<br><em>são de Específicos</em></p></div>
+ <div class="ok"><div><i></i>Cargo estatutário</div><div><i></i>Validade: 2 anos,<br>prorrogável por +2</div><div><i></i>Prova em 31/01/2027</div></div>
+</div>
+<img class="prof" src="../img/professor.webp" style="top:${st?1060:660}px">
+<div class="livros" style="top:${st?1500:1030}px">${livros}</div>
+<div class="disc" style="top:${H-(st?130:70)}px">Curso independente, sem vínculo com órgãos públicos ou bancas organizadoras. Não garante aprovação. Valores segundo o edital.</div>`;
+document.documentElement.style.height=H+'px';document.body.style.height=H+'px';
+</script></body></html>
