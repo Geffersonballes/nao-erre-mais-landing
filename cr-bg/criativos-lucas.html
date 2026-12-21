@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Criativos BG - Específicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;background:#060b24;overflow:hidden}
+body{font-family:'Inter',sans-serif;color:#eef1fb}
+#c{position:relative;width:1080px;height:1080px;overflow:hidden;
+  background:radial-gradient(ellipse 620px 620px at 62% 70%,rgba(38,70,180,.55),transparent 70%),#060b24}
+#c.st{height:1920px;background:radial-gradient(ellipse 800px 800px at 60% 62%,rgba(38,70,180,.55),transparent 70%),#060b24}
+#c:before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:54px 54px}
+.pad{position:absolute;left:80px;right:80px;top:0}
+.stamp{position:absolute;left:78px;top:52px;transform:rotate(-3deg);background:#fbf3e4;border:6px solid #c9462c;
+  border-radius:18px;padding:12px 30px;box-shadow:0 8px 0 rgba(0,0,0,.45)}
+.stamp b{font:900 44px 'Poppins';color:#c9462c;letter-spacing:-.5px;white-space:nowrap}
+.kick{position:absolute;left:80px;font:700 25px 'Inter';letter-spacing:7px;color:#9aa6d4;text-transform:uppercase}
+h1{position:absolute;left:80px;right:70px;font:800 84px/1.0 'Poppins';letter-spacing:-2.5px;color:#f1f3fb}
+h1 em{font-style:normal;color:#ffd600}
+.note{position:absolute;left:80px;right:80px;font:500 27px/1.35 'Inter';color:#c3cbea}
+.rainbow{position:absolute;left:80px;width:520px;height:10px;border-radius:5px;
+  background:linear-gradient(90deg,#ff6b2c 0 11%,#2fb36a 11% 22%,#7a3ff0 22% 33%,#ee3a8c 33% 44%,#ffb62e 44% 55%,#21a39a 55% 66%,#9be02c 66% 77%,#ff8a1f 77% 88%,#27b4f4 88%)}
+.foot{position:absolute;left:0;right:0;height:120px;background:#142066;border-top:6px solid #ffd600;
+  display:flex;align-items:center;justify-content:space-between;padding:0 64px}
+.foot .t b{display:block;font:800 34px 'Poppins';color:#fff;letter-spacing:-.5px}
+.foot .t span{font:500 24px 'Inter';color:#9aa6d4}
+.chip{display:flex;align-items:center;gap:14px;border:4px solid #ffd600;border-radius:50px;padding:14px 30px;
+  font:800 32px 'Poppins';color:#ffd600;letter-spacing:1px;white-space:nowrap}
+.chip i{display:inline-block;width:38px;height:38px;border-radius:50%;background:#ffd600;position:relative}
+.chip i:after{content:"";position:absolute;left:12px;top:6px;width:9px;height:18px;border:solid #142066;border-width:0 5px 5px 0;transform:rotate(45deg)}
+/* blocos de dados */
+.box{position:absolute;border-radius:22px;display:flex;align-items:center}
+.y{background:#ffd600;color:#0b1238}
+.b{background:#2a3a87;color:#fff}
+.big{font:900 var(--n,120px)/1 'Poppins'}
+.lbl{font:700 var(--l,34px)/1.15 'Inter'}
+.bar{position:absolute;border-radius:14px}
+</style></head><body><div id="c"></div>
+<style>
+.main{position:absolute;left:80px;right:80px;display:flex;flex-direction:column}
+.main h1{position:static;margin-top:18px}
+.main .note{position:static;margin-top:34px}
+.main .kick{position:static}
+.foot .t span{white-space:nowrap;font-size:22px}
+.chip{font-size:28px;padding:12px 26px}
+.chip i{width:34px;height:34px}
+.chip i:after{left:11px;top:5px;width:8px;height:16px;border-width:0 4px 4px 0}
+.row{position:relative}
+.bar{position:relative}
+</style><style>
+.cta{margin-top:auto;position:relative;top:0;border-radius:24px;background:linear-gradient(135deg,#1fd47a,#12b867);color:#04210f;padding:26px 40px 28px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 0 rgba(0,0,0,.35)}
+.ck{font:800 22px Inter;letter-spacing:5px;color:#05492a}
+.cb{font:900 56px/1.04 Poppins;letter-spacing:-1.2px;margin-top:6px}
+.cb u{text-decoration:none;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.cs{font:700 24px Inter;color:#05381f;margin-top:8px}
+.st .cb,#c.st .cb{font-size:66px;margin-top:8px}
+#c.st .ck{font-size:28px}#c.st .cs{font-size:30px;margin-top:14px}
+</style><script>
+const q=new URLSearchParams(location.search), V=q.get('v')||'1', F=q.get('f')||'sq';
+const st=F==='st', c=document.getElementById('c'); if(st) c.classList.add('st');
+const H=st?1920:1080, dy=st?170:0, footTop=st?H-220:H-120;
+const T={
+ '1':{h:'25 das 40 questões são de <em>Específicos</em>.',n:'Prova objetiva de professor, segundo o edital. Cada questão vale 2,0 pontos.'},
+ '2':{h:'Os <em>Específicos</em> valem 50 pontos. O mínimo da objetiva é 40.',n:'Prova objetiva de 80 pontos. Habilitado: mínimo de 50% (40 pontos). Professor de Pedagogia também faz Redação, que elimina, segundo o edital.'},
+ '3':{h:'5 de cada 8 pontos estão em <em>uma área só</em>.',n:'Prova objetiva de professor, segundo o edital.'},
+ '5':{h:'Estudar sem método é <em>chutar na prova</em>.',n:''},
+ '4':{h:'Não vá para a prova <em>sem se preparar</em>.',n:''}
+}[V];
+const hs=st?(V==='2'?72:76):(V==='2'?56:60);
+const mainTop=st?186+dy:112;     // topo do conteúdo
+let blk='';
+if(V==='1'){
+ const k=st?1.15:0.62;
+ blk=`<div class="box y" style="position:relative;height:${230*k}px;padding:0 ${st?48:36}px;gap:${st?36:28}px;--n:${140*k}px"><div class="big">50</div>
+   <div class="lbl" style="font-size:${34*k}px;line-height:1.1">pontos<br><span style="font-weight:800;font-size:${42*k}px">Conhecimentos Específicos</span><br><span style="font-weight:600;font-size:${27*k}px">25 questões · 2,0 cada</span></div></div>
+ <div class="box b" style="position:relative;height:${190*k}px;padding:0 ${st?48:36}px;gap:${st?36:28}px;margin-top:${st?24:14}px;--n:${110*k}px"><div class="big" style="color:#cfd8ff">30</div>
+   <div class="lbl" style="font-size:${30*k}px;line-height:1.1">pontos<br><span style="font-weight:700;font-size:${26*k}px;color:#cfd8ff">Português (10) e Legislação (5)<br>15 questões · 2,0 cada</span></div></div>`;
+}
+if(V==='2'){
+ const w=920, sc=w/80, bh=st?130:66, t0=st?70:44, fs=st?37:30;
+ blk=`<div style="position:relative;height:${t0+bh+(st?60:36)}px">
+  <div style="position:absolute;left:${40*sc-160}px;top:0;width:320px;text-align:center;font:800 ${st?36:26}px Poppins;color:#ff8a8a">nota mínima: 40</div>
+  <div style="position:absolute;left:${40*sc-3}px;top:${st?50:32}px;width:6px;height:${bh+(st?44:26)}px;background:#ff5d5d;z-index:3"></div>
+  <div style="position:absolute;left:0;top:${t0}px;width:${w}px;height:${bh}px;border-radius:14px;background:#2a3a87"></div>
+  <div style="position:absolute;left:0;top:${t0}px;width:${50*sc}px;height:${bh}px;border-radius:14px 0 0 14px;background:#ffd600;display:flex;align-items:center;padding-left:28px;font:900 ${fs}px Poppins;color:#0b1238;white-space:nowrap">50 pts Específicos</div>
+  <div style="position:absolute;left:${50*sc+16}px;top:${t0+bh/2-14}px;font:700 ${st?28:22}px Inter;color:#cfd8ff">demais: 30</div>
+  <div style="position:absolute;left:0;top:${t0+bh+8}px;font:700 ${st?24:20}px Inter;color:#9aa6d4">0</div>
+  <div style="position:absolute;right:0;top:${t0+bh+8}px;font:700 ${st?24:20}px Inter;color:#9aa6d4">80 pontos na objetiva</div></div>
+  <div style="margin-top:4px;font:800 ${st?34:26}px/1.2 Poppins;color:#ffd600">A Redação também elimina.</div>`;
+}
+if(V==='3'){
+ const w=920, bh=st?130:70, f=st?30:22;
+ blk=`<div style="font:700 ${st?32:24}px Inter;color:#c3cbea;margin-top:${st?30:10}px">Pontos da prova objetiva (80)</div>
+ <div style="display:flex;width:${w}px;height:${bh}px;margin-top:8px;border-radius:14px;overflow:hidden;font:900 ${st?40:30}px Poppins;white-space:nowrap">
+  <div style="width:${w*50/80}px;background:#ffd600;color:#0b1238;display:flex;align-items:center;padding-left:26px">50 Específicos</div>
+  <div style="width:${w*20/80}px;background:#2a3a87;color:#cfd8ff;display:flex;align-items:center;justify-content:center;border-left:4px solid #060b24">20</div>
+  <div style="width:${w*10/80}px;background:#4a5bb0;color:#fff;display:flex;align-items:center;justify-content:center;border-left:4px solid #060b24">10</div></div>
+ <div style="display:flex;width:${w}px;font:700 ${f}px Inter;color:#9aa6d4;margin-top:10px"><div style="width:${w*50/80}px">25 questões · 62,5% dos pontos</div><div style="width:${w*20/80}px;text-align:center">Português</div><div style="width:${w*10/80}px;text-align:center">Leg.</div></div>`;
+}
+const k4=V==='4'||V==='5'; if(k4){document.head.insertAdjacentHTML('beforeend','<style>.cta{margin-top:'+(st?44:34)+'px!important}.main{justify-content:'+(st?'center':'flex-start')+'}</style>')}
+const cta=`<div style="height:28px;flex:none"></div><div class="cta"><div class="ck">${k4?'BÔNUS GRÁTIS':'PRESENTE PARA VOCÊ'}</div>
+ <div class="cb">${k4?'CURSO DE <u>TENDÊNCIAS PEDAGÓGICAS</u>':'GARANTA O CURSO DE <u>TENDÊNCIAS PEDAGÓGICAS</u> GRÁTIS'}</div>
+ <div class="cs">${k4?'Apostila · Videoaulas · Mapas mentais · Simulado online<br><b style="color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)">Garantido no bônus</b>':'Aulas, PDF, simulado e clipe. Clique no link e garanta.'}</div></div>`;
+if(V==='4'||V==='5'){
+ blk=`<div class="box y" style="position:relative;flex-direction:column;align-items:flex-start;justify-content:center;padding:${st?52:34}px ${st?44:40}px;margin-top:${st?36:26}px"><div style="font:800 ${st?23:19}px/1.3 Inter;letter-spacing:${st?2:3}px;color:#5a4a00">CONHEÇA NOSSA METODOLOGIA, ATENDEMOS SUA PROVA</div><div style="font:900 ${st?72:56}px/1.05 Poppins;letter-spacing:-1.5px;margin-top:8px">Para Professor Pedagogo</div></div>`;
+}
+c.innerHTML=`<div class="stamp" style="top:${st?52+dy:28}px;${st?'':'transform:rotate(-3deg) scale(.72);transform-origin:left top'}"><b>MÉTODO NÃO ERRE MAIS!</b></div>
+<div class="main" style="top:${st?mainTop:112}px;bottom:${st?360:H-footTop+14}px"><div class="kick" style="${st?'':'font-size:20px;letter-spacing:6px'}">PEDAGOGIA · LUCAS DO RIO VERDE</div>
+<h1 style="font-size:${hs}px;${st?'':'margin-top:8px'}">${T.h}</h1><div style="margin-top:${st?44:16}px">${blk}</div>
+<div class="note" style="font-size:${st?28:20}px;margin-top:${st?26:10}px">${T.n}</div>${cta}</div>
+<div class="foot" style="top:${footTop}px"><div class="t"><b>Método Não Erre Mais!</b><span>Prof. Romário Costa · Pedagogia para concursos</span></div><div class="chip"><i></i>PROVA 14/02/2027</div></div>`;
+document.documentElement.style.height=H+'px'; document.body.style.height=H+'px';
+</script></body></html>
