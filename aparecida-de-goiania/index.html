@@ -155,6 +155,16 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .gratis{margin-top:28px;padding:24px 20px;border:2px dashed #E3B800;border-radius:14px;background:#FFF9DB;text-align:center}
 .gratis h3{font-size:1.25rem;color:var(--azul);margin-bottom:8px}
 .gratis p{margin-bottom:16px}
+/* 22/12/2026: livro da amostra como ilustração (recorte da arte do dono, sugestão do Fable), só nas cidades com Tendências Pedagógicas */
+.gratis.com-img{margin-top:96px}
+.gratis-img{display:block;width:150px;height:auto;margin:-96px auto 12px;transform:rotate(-5deg);filter:drop-shadow(0 14px 18px rgba(19,32,94,.28))}
+.gratis-selo{display:inline-block;background:#F26A1B;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.06em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
+@media(min-width:640px){
+  .gratis.com-img{display:grid;grid-template-columns:190px 1fr;column-gap:24px;align-items:center;text-align:left;margin-top:56px;padding:24px 28px}
+  .gratis.com-img .gratis-img{grid-row:1/6;width:190px;margin:-48px 0 -36px;transform:rotate(-6deg)}
+  .gratis.com-img .gratis-selo{justify-self:start}
+  .gratis.com-img .bt2{justify-self:start}
+}
 
 /* fim */
 .fim{text-align:center}
@@ -473,8 +483,15 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
   const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber ${MOD ? 'a amostra' : 'o material'} grátis de ${C[2]} da turma de ${C[1]} e tirar uma dúvida. NEM-MATERIAL-${C[0]}`);
   box.querySelector('[data-g-tit]').textContent = MOD ? `Amostra grátis: o tema ${C[2]}` : `Material grátis: ${C[2]} de ${C[1]}`;
   box.querySelector('[data-g-txt]').textContent = MOD
-    ? `É um dos 9 temas do curso, para você conhecer o método antes de comprar. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.`
+    ? `É um dos 9 temas do curso. Entre e veja por dentro: aulas em vídeo, mapa mental, apostila e o clipe musical. Acesso por 3 dias. Chega no seu WhatsApp, e por lá você também tira suas dúvidas.`
     : `É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.`;
+  if (MOD) {   /* livro ilustrado + selo, só onde a amostra é Tendências Pedagógicas (Barra nem baixa a imagem) */
+    box.classList.add('com-img');
+    const img = new Image(); img.src = '/img/amostra-livro.webp'; img.className = 'gratis-img'; img.width = 391; img.height = 617;
+    img.loading = 'lazy'; img.decoding = 'async'; img.alt = 'Apostila do tema Tendências Pedagógicas, do Método Não Erre Mais';
+    const selo = document.createElement('span'); selo.className = 'gratis-selo'; selo.textContent = 'AMOSTRA GRÁTIS · 3 DIAS';
+    box.prepend(img, selo);
+  }
   box.hidden = false;
   const d = document.querySelector('.duvida'); if (d) d.hidden = true;
   document.querySelectorAll('a.wa-link').forEach(a => { a.href = wa; });   /* esses já mandam Contact (bloco acima) */
