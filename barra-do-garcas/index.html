@@ -427,7 +427,6 @@ const CIDADES = {
   montesbelos: { url: "https://pay.hotmart.com/R108836375E?off=g0otayvu&checkoutMode=10", preco: 97 },   // turma São Luís de Montes Belos (21/12/2026, oferta "São Luís de Montes Belos · Lançamento R$ 97")
   tresarroios: { url: "https://pay.hotmart.com/R108836375E?off=p2lwmorn&checkoutMode=10", preco: 97 },   // turma Três Arroios (21/12/2026, oferta "Três Arroios · Lançamento R$ 97")
   meriti: { url: "https://pay.hotmart.com/R108836375E?off=qs79cfzm&checkoutMode=10", preco: 97 },   // turma São João de Meriti (21/12/2026, oferta "São João de Meriti · Lançamento R$ 97")
-  campoformoso: { url: "https://pay.hotmart.com/R108836375E?off=m96zbynn&checkoutMode=10", preco: 97 },   // turma Campo Formoso (21/12/2026, oferta "Campo Formoso · Lançamento R$ 97", concurso previsto)
 };
 const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida)
 const CID = CIDADES[window.NEM_CIDADE] || GERAL;
@@ -439,7 +438,7 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
 /* TEMPORÁRIO (20/12/2026, pedido do Gefferson): WhatsApp do Romário (556592478366) desconectado; todos os links wa.me apontam para o Gefferson (556596401269) até reconectar. Para voltar: trocar 556596401269 por 556592478366 nos links wa.me. */
 /* WhatsApp de dúvidas e suporte (pedido do Gefferson, 18/12/2026): a mensagem já vai com o código da turma (NEM-...), que o CRM usa para reconhecer o lead e a cidade */
 (() => {
-  const WA = { lucas: ['LUCAS', 'Lucas do Rio Verde'], campoverde: ['CAMPOVERDE', 'Campo Verde'], barradogarcas: ['BARRA', 'Barra do Garças'], aparecida: ['APARECIDA', 'Aparecida de Goiânia'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória'], praiagrande: ['PRAIAGRANDE', 'Praia Grande'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos'], tresarroios: ['TRESARROIOS', 'Três Arroios'], meriti: ['MERITI', 'São João de Meriti'], campoformoso: ['CAMPOFORMOSO', 'Campo Formoso'] }[window.NEM_CIDADE] || ['GERAL', ''];
+  const WA = { lucas: ['LUCAS', 'Lucas do Rio Verde'], campoverde: ['CAMPOVERDE', 'Campo Verde'], barradogarcas: ['BARRA', 'Barra do Garças'], aparecida: ['APARECIDA', 'Aparecida de Goiânia'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória'], praiagrande: ['PRAIAGRANDE', 'Praia Grande'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos'], tresarroios: ['TRESARROIOS', 'Três Arroios'], meriti: ['MERITI', 'São João de Meriti'] }[window.NEM_CIDADE] || ['GERAL', ''];
   const txt = `Olá! Vim pela página do Método Não Erre Mais e quero tirar uma dúvida${WA[1] ? ' da turma de ' + WA[1] : ''}. NEM-${WA[0]}`;
   document.querySelectorAll('a.wa-link').forEach(a => {
     a.href = 'https://wa.me/556596401269?text=' + encodeURIComponent(txt);
@@ -451,7 +450,7 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
    "Ficou com alguma dúvida?" (só nas páginas de cidade; a geral continua só com a dúvida). O botão e os links de WhatsApp abrem o WhatsApp com o
    código NEM-MATERIAL-<CIDADE>: o robô do CRM manda o curso grátis na hora e segue a conversa se a pessoa tiver dúvida (mesmo funil de antes). */
 (() => {
-  const C = { lucas: ['LUCAS', 'Lucas do Rio Verde', 'Tendências Pedagógicas'], barradogarcas: ['BARRA', 'Barra do Garças', 'História e Leis do Município'], aparecida: ['APARECIDA', 'Aparecida de Goiânia', 'Tendências Pedagógicas'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória', 'Tendências Pedagógicas'], praiagrande: ['PRAIAGRANDE', 'Praia Grande', 'Tendências Pedagógicas'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos', 'Tendências Pedagógicas'], tresarroios: ['TRESARROIOS', 'Três Arroios', 'Tendências Pedagógicas'], meriti: ['MERITI', 'São João de Meriti', 'Tendências Pedagógicas'], campoformoso: ['CAMPOFORMOSO', 'Campo Formoso', 'Tendências Pedagógicas'] }[window.NEM_CIDADE];
+  const C = { lucas: ['LUCAS', 'Lucas do Rio Verde', 'Tendências Pedagógicas'], barradogarcas: ['BARRA', 'Barra do Garças', 'História e Leis do Município'], aparecida: ['APARECIDA', 'Aparecida de Goiânia', 'Tendências Pedagógicas'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória', 'Tendências Pedagógicas'], praiagrande: ['PRAIAGRANDE', 'Praia Grande', 'Tendências Pedagógicas'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos', 'Tendências Pedagógicas'], tresarroios: ['TRESARROIOS', 'Três Arroios', 'Tendências Pedagógicas'], meriti: ['MERITI', 'São João de Meriti', 'Tendências Pedagógicas'] }[window.NEM_CIDADE];
   const box = document.getElementById('gratis');
   if (!box) return;
   if (!C) { box.remove(); return; }   /* página geral: sem bônus */

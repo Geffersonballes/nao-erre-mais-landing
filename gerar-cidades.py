@@ -28,10 +28,6 @@ CIDADES = {
     "montesbelos": {"pasta": "sao-luis-de-montes-belos", "nome": "São Luís de Montes Belos", "uf": "GO", "prova": "24/01/2027"},
     "tresarroios": {"pasta": "tres-arroios", "nome": "Três Arroios", "uf": "RS", "prova": "31/01/2027"},
     "meriti": {"pasta": "sao-joao-de-meriti", "nome": "São João de Meriti", "uf": "RJ", "prova": "24/01/2027"},
-    # concurso PREVISTO (21/12/2026, pedido do Gefferson): o Edital REDA 004/2026 de Campo Formoso diz que a Prefeitura "prevê a realização
-    # de concurso público para o provimento de cargos efetivos", mas ainda não há edital nem data. Sem "prova": a faixa diz que é previsto.
-    # Checkout próprio: off=m96zbynn, turma Campo Formoso na Hotmart (criadas em 21/12/2026).
-    "campoformoso": {"pasta": "campo-formoso", "nome": "Campo Formoso", "uf": "BA", "prova": None},
 }
 
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
@@ -64,18 +60,10 @@ def gerar():
             html = html.replace("[[EDITAL]]", "").replace("[[/EDITAL]]", "")
         else:
             html = re.sub(r"\[\[EDITAL\]\].*?\[\[/EDITAL\]\]\s*", "", html, flags=re.S)
-        if not c["prova"]:   # concurso previsto, sem data: faixa própria, sem contagem de dias
-            html, n = re.subn(r'<div class="faixa">Concurso de \{\{NOME\}\}.*?</div>',
-                              '<div class="faixa">Concurso de {{NOME}} - {{UF}} · previsto pela Prefeitura, edital ainda não publicado</div>',
-                              html, count=1, flags=re.S)
-            if n != 1:
-                raise SystemExit("não achei a faixa da cidade no index.html")
-            d, m, a = "", "", ""
-        else:
-            d, m, a = c["prova"].split("/")
+        d, m, a = c["prova"].split("/")
         extra = "\n    ".join(f"<p>{linha}</p>" for linha in c.get("edital", []))
         banca = f"a banca {c['banca']}" if c.get("banca") else "a banca organizadora do concurso"
-        for marca, valor in (("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"] or ""),
+        for marca, valor in (("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
                              ("{{PROVA_ISO}}", f"{a}-{m}-{d}"), ("{{BANCA}}", banca), ("{{EDITAL_EXTRA}}", extra)):
             html = html.replace(marca, valor)
         if "{{" in html.split("<script>/* visita interna")[0] or re.search(r"\{\{[A-Z_]+\}\}", html):
