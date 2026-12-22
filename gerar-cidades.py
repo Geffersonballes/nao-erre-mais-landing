@@ -30,7 +30,7 @@ CIDADES = {
     "meriti": {"pasta": "sao-joao-de-meriti", "nome": "São João de Meriti", "uf": "RJ", "prova": "24/01/2027"},
     # concurso PREVISTO (21/12/2026, pedido do Gefferson): o Edital REDA 004/2026 de Campo Formoso diz que a Prefeitura "prevê a realização
     # de concurso público para o provimento de cargos efetivos", mas ainda não há edital nem data. Sem "prova": a faixa diz que é previsto.
-    # Checkout: ainda sem oferta própria na Hotmart (usa o geral) até o Romário criar a turma.
+    # Checkout próprio: off=m96zbynn, turma Campo Formoso na Hotmart (criadas em 21/12/2026).
     "campoformoso": {"pasta": "campo-formoso", "nome": "Campo Formoso", "uf": "BA", "prova": None},
 }
 
