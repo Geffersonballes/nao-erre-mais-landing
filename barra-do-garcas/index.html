@@ -152,6 +152,7 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .duvida{margin-top:28px;text-align:center}
 .duvida p{margin-bottom:12px}
 /* material grátis no fim da página (só nas páginas de cidade) */
+.aviso-top{margin:0;padding:6px 14px;background:#EEF1F8;color:#4B5568;font-size:.85rem;line-height:1.35;text-align:center}
 .gratis{margin-top:28px;padding:24px 20px;border:2px dashed #E3B800;border-radius:14px;background:#FFF9DB;text-align:center}
 .gratis h3{font-size:1.25rem;color:var(--azul);margin-bottom:8px}
 .gratis p{margin-bottom:16px}
@@ -204,9 +205,9 @@ fbq('track','PageView');
 </script>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1954955822535842&ev=PageView&noscript=1"></noscript>
 <script>/* página fixa de Barra do Garças (gerada por gerar-cidades.py; não edite aqui, edite o index.html) */window.NEM_CIDADE='barradogarcas';</script>
-<!-- Google tag (gtag.js) do Google Ads, conta 762-936-1644 (Balles Tech) -->
-<script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18595396645';document.head.appendChild(gs)}</script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18595396645');gtag('config','AW-18645302783');/* conta nova 408-778-8899 (engajadamente) */</script>
+<!-- Google tag (gtag.js) do Google Ads: só a conta 408-778-8899 (engajadamente). 22/12/2026 (revisão anti-cloaking, Gefferson escolheu "Engajadamente 408"): saiu a tag da conta 762-936-1644 (Balles Tech, AW-18595396645) para a página ter uma conta só -->
+<script>if(!window.NEM_INTERNO){var gs=document.createElement('script');gs.async=1;gs.src='https://www.googletagmanager.com/gtag/js?id=AW-18645302783';document.head.appendChild(gs)}</script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18645302783');</script>
 <!-- Microsoft Clarity (projeto do painel Balles Sales; visitas separadas por domínio) -->
 <script>if(!window.NEM_INTERNO)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zo117d0cjj");</script>
 </head>
@@ -215,6 +216,7 @@ fbq('track','PageView');
 
 
 <div class="faixa">Concurso de Barra do Garças - MT · Prova em 31/01/2027 <span class="dias" data-prova="2027-01-31"></span></div>
+<p class="aviso-top">Curso independente, sem vínculo com a Prefeitura de Barra do Garças, com a banca organizadora do concurso ou com qualquer outro órgão público.</p>
 
 <main>
 <!-- PRIMEIRA DOBRA -->
@@ -395,12 +397,12 @@ fbq('track','PageView');
       <details><summary>Já comprei curso e não terminei. E agora?</summary><p>Aqui dá para estudar um tema de cada vez, e o simulado mostra o que falta revisar. Você tem 7 dias para ver se o formato serve para você.</p></details>
       <details><summary>Como funciona o simulado?</summary><p>Você entra com o seu e-mail e um PIN de 4 números. A cada rodada saem 10 questões, com explicação em cada uma. No fim, você pode treinar só os seus pontos fracos.</p></details>
     </div>
-    <div class="gratis" id="gratis" hidden>
-      <h3 data-g-tit>Amostra grátis: um tema do curso</h3>
-      <p data-g-txt>O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
-      <a class="bt2" data-g-bt href="https://wa.me/556596401269" target="_blank" rel="noopener">🎁 Quero a amostra grátis</a>
+    <div class="gratis" id="gratis">
+      <h3>Material grátis: História e Leis do Município de Barra do Garças</h3>
+      <p>É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
+      <a class="bt2" data-g-bt href="https://wa.me/556596401269?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA" target="_blank" rel="noopener">🎁 Quero o material grátis</a>
     </div>
-    <div class="duvida"><p>Ficou com alguma dúvida?</p><a class="bt2 wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Tirar dúvida no WhatsApp</a></div>
+    
   </div>
 </section>
 
@@ -421,6 +423,7 @@ fbq('track','PageView');
     
     <p class="leve">Curso independente, sem vínculo com a Prefeitura de Barra do Garças, com a banca organizadora do concurso ou com qualquer outro órgão público.</p>
     <p class="leve">Este produto não garante a aprovação em concursos. O resultado depende da dedicação de cada aluno.</p>
+    <p class="leve"><a href="/privacidade/" style="color:#fff">Política de privacidade</a></p>
   </div>
 </footer>
 
@@ -431,17 +434,7 @@ fbq('track','PageView');
 /* ===== TROQUE AQUI ===== */
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
 /* pagamento por cidade (decisão do professor, 11/12/2026). Cidade nova: acrescente aqui o nome do ?cidade= e o link da Hotmart */
-const CIDADES = {
-  aparecida: { url: "https://pay.hotmart.com/R108836375E?off=epu7z40q&checkoutMode=10", preco: 97 },   // turma Aparecida de Goiânia (21/12/2026, oferta "Aparecida de Goiânia · Lançamento R$ 97,00"; a antiga 7r9qk781 de R$ 67 foi apagada em 18/12)
-  lucas: { url: "https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10", preco: 97 },   // turma Lucas do Rio Verde (oferta "Lucas do Rio Verde · Lançamento R$ 97,00")
-  campoverde: { url: "https://pay.hotmart.com/R108836375E?off=391dbh4z&checkoutMode=10", preco: 97 },   // turma Campo Verde (18/12)
-  barradogarcas: { url: "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10", preco: 97 },   // turma Barra do Garças (18/12)
-  santamaria: { url: "https://pay.hotmart.com/R108836375E?off=dmtm7j9a&checkoutMode=10", preco: 97 },   // turma Santa Maria da Vitória (21/12/2026, oferta "Santa Maria da Vitória · Lançamento R$ 97,00")
-  praiagrande: { url: "https://pay.hotmart.com/R108836375E?off=gnbiu8os&checkoutMode=10", preco: 97 },   // turma Praia Grande (21/12/2026, oferta "Praia Grande · Lançamento R$ 97,00")
-  montesbelos: { url: "https://pay.hotmart.com/R108836375E?off=g0otayvu&checkoutMode=10", preco: 97 },   // turma São Luís de Montes Belos (21/12/2026, oferta "São Luís de Montes Belos · Lançamento R$ 97,00")
-  tresarroios: { url: "https://pay.hotmart.com/R108836375E?off=p2lwmorn&checkoutMode=10", preco: 97 },   // turma Três Arroios (21/12/2026, oferta "Três Arroios · Lançamento R$ 97,00")
-  meriti: { url: "https://pay.hotmart.com/R108836375E?off=qs79cfzm&checkoutMode=10", preco: 97 },   // turma São João de Meriti (21/12/2026, oferta "São João de Meriti · Lançamento R$ 97,00")
-};
+const CIDADES = { barradogarcas: { url: "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10", preco: 97 } };   /* 22/12/2026: cada página de cidade recebe só o próprio checkout (gerar-cidades.py, campo "checkout"); a geral não tem nenhum */
 const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida)
 const CID = CIDADES[window.NEM_CIDADE] || GERAL;
 const CHECKOUT_URL = CID.url;
@@ -460,35 +453,12 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
   });
 })();
 
-/* Material grátis de volta (pedido do Gefferson, 21/12/2026, mais tarde: "vamos voltar com este funil"), agora no FIM da página, no lugar do
-   "Ficou com alguma dúvida?" (só nas páginas de cidade; a geral continua só com a dúvida). O botão e os links de WhatsApp abrem o WhatsApp com o
-   código NEM-MATERIAL-<CIDADE>: o robô do CRM manda a amostra grátis na hora e segue a conversa se a pessoa tiver dúvida (mesmo funil de antes). */
+/* Amostra/material grátis (páginas de cidade): o bloco #gratis vem pronto no HTML, escrito por gerar-cidades.py (22/12/2026, revisão
+   anti-cloaking: nada de conteúdo montado por script). Aqui só os links de WhatsApp da página passam a usar a mensagem do bloco, e o clique é medido. */
 (() => {
-  const C = { lucas: ['LUCAS', 'Lucas do Rio Verde', 'Tendências Pedagógicas'], barradogarcas: ['BARRA', 'Barra do Garças', 'História e Leis do Município'], aparecida: ['APARECIDA', 'Aparecida de Goiânia', 'Tendências Pedagógicas'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória', 'Tendências Pedagógicas'], praiagrande: ['PRAIAGRANDE', 'Praia Grande', 'Tendências Pedagógicas'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos', 'Tendências Pedagógicas'], tresarroios: ['TRESARROIOS', 'Três Arroios', 'Tendências Pedagógicas'], meriti: ['MERITI', 'São João de Meriti', 'Tendências Pedagógicas'] }[window.NEM_CIDADE];
-  const box = document.getElementById('gratis');
-  if (!box) return;
-  if (!C) { box.remove(); return; }   /* página geral: sem bônus */
-  /* 22/12/2026 (pedido do Gefferson): deixa de ser "curso grátis/bônus" e vira AMOSTRA GRÁTIS de um módulo, para não confundir com o curso pago.
-     Tendências Pedagógicas é um dos 9 temas do curso; em Barra o material é História e Leis do Município (não é um dos 9 temas: o texto avisa que é material à parte, revisão do Fable 22/12). */
-  const MOD = C[2] === 'Tendências Pedagógicas';
-  const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber ${MOD ? 'a amostra' : 'o material'} grátis de ${C[2]} da turma de ${C[1]} e tirar uma dúvida. NEM-MATERIAL-${C[0]}`);
-  box.querySelector('[data-g-tit]').textContent = MOD ? `Amostra grátis: o tema ${C[2]}` : `Material grátis: ${C[2]} de ${C[1]}`;
-  box.querySelector('[data-g-txt]').textContent = MOD
-    ? `É um dos 9 temas do curso. Entre e veja por dentro: aulas em vídeo, mapa mental, apostila e o clipe musical. Acesso por 3 dias. Chega no seu WhatsApp, e por lá você também tira suas dúvidas.`
-    : `É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.`;
-  if (MOD) {   /* livro ilustrado + selo, só onde a amostra é Tendências Pedagógicas (Barra nem baixa a imagem) */
-    box.classList.add('com-img');
-    const img = new Image(); img.src = '/img/amostra-livro.webp'; img.className = 'gratis-img'; img.width = 391; img.height = 617;
-    img.loading = 'lazy'; img.decoding = 'async'; img.alt = 'Apostila do tema Tendências Pedagógicas, do Método Não Erre Mais';
-    const selo = document.createElement('span'); selo.className = 'gratis-selo'; selo.textContent = 'AMOSTRA GRÁTIS · 3 DIAS';
-    box.prepend(img, selo);
-  }
-  box.hidden = false;
-  const d = document.querySelector('.duvida'); if (d) d.hidden = true;
-  document.querySelectorAll('a.wa-link').forEach(a => { a.href = wa; });   /* esses já mandam Contact (bloco acima) */
-  const bt = box.querySelector('[data-g-bt]');
-  if (!MOD) bt.textContent = '🎁 Quero o material grátis';
-  bt.href = wa;
+  const box = document.getElementById('gratis'); if (!box) return;
+  const bt = box.querySelector('[data-g-bt]'); if (!bt) return;
+  document.querySelectorAll('a.wa-link').forEach(a => { a.href = bt.href; });
   bt.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
 })();
 
@@ -510,9 +480,7 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
     /* 21/12/2026: início de checkout conta só 1 vez por visita (antes cada clique contava de novo) */
     if (window.__nemIC) return; window.__nemIC = true;
     track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
-    /* Google Ads: conversão "NEM | Início de checkout (clique comprar)" */
-    try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18595396645/ng2ZCJSx0MwdEKX4_KJF', value: PRECO, currency: 'BRL' }); } catch (e) {}
-    /* Google Ads conta nova 408-778-8899: "Iniciar finalização de compra" */
+    /* Google Ads conta 408-778-8899 (engajadamente): "Iniciar finalização de compra" */
     try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL' }); } catch (e) {}
   });
 });
