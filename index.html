@@ -482,13 +482,20 @@ function checkoutComUtm() {
 }
 document.querySelectorAll('a.cta, a.buy').forEach(a => {
   if (!TEM_CHECKOUT) return;
-  a.href = checkoutComUtm(); a.target = '_blank'; a.rel = 'noopener';
-  a.addEventListener('click', () => {
+  /* 22/12/2026: checkout abre na MESMA aba (antes nova aba: no Chrome do celular a página ficava parada atrás e o Clarity contava clique morto) */
+  a.href = checkoutComUtm(); a.removeAttribute('target');
+  a.addEventListener('click', ev => {
     /* 21/12/2026: início de checkout conta só 1 vez por visita (antes cada clique contava de novo) */
     if (window.__nemIC) return; window.__nemIC = true;
     track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
-    /* Google Ads conta 408-778-8899 (engajadamente): "Iniciar finalização de compra" */
-    try { if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL' }); } catch (e) {}
+    /* Google Ads conta 408-778-8899 (engajadamente): "Iniciar finalização de compra".
+       Na mesma aba, segura a ida ao checkout até o Google confirmar o evento (no máximo 400 ms), para a conversão não se perder */
+    const novaAba = ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1;
+    let foi = false; const ir = () => { if (!foi) { foi = true; location.href = a.href; } };
+    try {
+      if (window.gtag && !novaAba) { ev.preventDefault(); gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL', event_callback: ir }); setTimeout(ir, 400); }
+      else if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL' });
+    } catch (e) { ir(); }
   });
 });
 /* tour em vídeo: troca a capa pelo player do YouTube só quando a pessoa toca */
