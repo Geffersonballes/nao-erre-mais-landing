@@ -133,6 +133,8 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 #oferta h3{margin-top:22px}
 .valor{margin-top:24px;padding-top:20px;border-top:1px solid var(--borda);text-align:center}
 .valor .rot{font-weight:700;color:var(--sec);font-size:1rem}
+.valor .de{color:var(--sec);font-size:1.05rem;margin-bottom:2px}
+.valor .de s{text-decoration-thickness:2px}
 .valor .preco{font-size:3rem;font-weight:800;color:var(--azul);line-height:1.1}
 .valor .preco small{font-size:1.1rem;font-weight:700}
 .valor .ou{color:var(--texto)}
@@ -359,7 +361,9 @@ fbq('track','PageView');
         </ul>
       </details>
       <div class="valor">
-        <p class="rot">Valor</p>
+        <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 é o preço de lançamento -->
+        <p class="de">De <s>R$ 197</s></p>
+        <p class="rot">Preço de lançamento</p>
         <p class="preco">R$ 97 <small>à vista</small></p>
         <p class="ou">ou parcelado no cartão pela Hotmart</p>
         <a class="bt cta" href="#oferta">Quero começar agora · R$ 97</a>
