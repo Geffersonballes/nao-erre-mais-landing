@@ -382,9 +382,9 @@ fbq('track','PageView');
       <details><summary>Como funciona o simulado?</summary><p>Você entra com o seu e-mail e um PIN de 4 números. A cada rodada saem 10 questões, com explicação em cada uma. No fim, você pode treinar só os seus pontos fracos.</p></details>
     </div>
     <div class="gratis" id="gratis" hidden>
-      <h3 data-g-tit>Ganhe grátis um curso para o seu concurso</h3>
-      <p data-g-txt>Ele chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
-      <a class="bt2" data-g-bt href="https://wa.me/556596401269" target="_blank" rel="noopener">🎁 Quero o curso grátis</a>
+      <h3 data-g-tit>Amostra grátis: um tema do curso</h3>
+      <p data-g-txt>O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
+      <a class="bt2" data-g-bt href="https://wa.me/556596401269" target="_blank" rel="noopener">🎁 Quero a amostra grátis</a>
     </div>
     <div class="duvida"><p>Ficou com alguma dúvida?</p><a class="bt2 wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.3-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 3.9 3.5 1.4.6 2 .7 2.7.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>Tirar dúvida no WhatsApp</a></div>
   </div>
@@ -448,19 +448,25 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
 
 /* Material grátis de volta (pedido do Gefferson, 21/12/2026, mais tarde: "vamos voltar com este funil"), agora no FIM da página, no lugar do
    "Ficou com alguma dúvida?" (só nas páginas de cidade; a geral continua só com a dúvida). O botão e os links de WhatsApp abrem o WhatsApp com o
-   código NEM-MATERIAL-<CIDADE>: o robô do CRM manda o curso grátis na hora e segue a conversa se a pessoa tiver dúvida (mesmo funil de antes). */
+   código NEM-MATERIAL-<CIDADE>: o robô do CRM manda a amostra grátis na hora e segue a conversa se a pessoa tiver dúvida (mesmo funil de antes). */
 (() => {
   const C = { lucas: ['LUCAS', 'Lucas do Rio Verde', 'Tendências Pedagógicas'], barradogarcas: ['BARRA', 'Barra do Garças', 'História e Leis do Município'], aparecida: ['APARECIDA', 'Aparecida de Goiânia', 'Tendências Pedagógicas'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória', 'Tendências Pedagógicas'], praiagrande: ['PRAIAGRANDE', 'Praia Grande', 'Tendências Pedagógicas'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos', 'Tendências Pedagógicas'], tresarroios: ['TRESARROIOS', 'Três Arroios', 'Tendências Pedagógicas'], meriti: ['MERITI', 'São João de Meriti', 'Tendências Pedagógicas'] }[window.NEM_CIDADE];
   const box = document.getElementById('gratis');
   if (!box) return;
   if (!C) { box.remove(); return; }   /* página geral: sem bônus */
-  const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber o bônus grátis da turma de ${C[1]} e tirar uma dúvida. NEM-MATERIAL-${C[0]}`);
-  box.querySelector('[data-g-tit]').textContent = `Ganhe grátis o curso de ${C[2]}`;
-  box.querySelector('[data-g-txt]').textContent = `Para o concurso de ${C[1]}. Ele chega no seu WhatsApp, e por lá você também tira suas dúvidas.`;
+  /* 22/12/2026 (pedido do Gefferson): deixa de ser "curso grátis/bônus" e vira AMOSTRA GRÁTIS de um módulo, para não confundir com o curso pago.
+     Tendências Pedagógicas é um dos 9 temas do curso; em Barra o material é História e Leis do Município (não é um dos 9 temas: o texto avisa que é material à parte, revisão do Fable 22/12). */
+  const MOD = C[2] === 'Tendências Pedagógicas';
+  const wa = 'https://wa.me/556596401269?text=' + encodeURIComponent(`Olá! Quero receber ${MOD ? 'a amostra' : 'o material'} grátis de ${C[2]} da turma de ${C[1]} e tirar uma dúvida. NEM-MATERIAL-${C[0]}`);
+  box.querySelector('[data-g-tit]').textContent = MOD ? `Amostra grátis: o tema ${C[2]}` : `Material grátis: ${C[2]} de ${C[1]}`;
+  box.querySelector('[data-g-txt]').textContent = MOD
+    ? `É um dos 9 temas do curso, para você conhecer o método antes de comprar. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.`
+    : `É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.`;
   box.hidden = false;
   const d = document.querySelector('.duvida'); if (d) d.hidden = true;
   document.querySelectorAll('a.wa-link').forEach(a => { a.href = wa; });   /* esses já mandam Contact (bloco acima) */
   const bt = box.querySelector('[data-g-bt]');
+  if (!MOD) bt.textContent = '🎁 Quero o material grátis';
   bt.href = wa;
   bt.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
 })();
