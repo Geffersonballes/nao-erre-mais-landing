@@ -19,7 +19,7 @@ SITE = "https://naoerremais.engajadamente.cloud"
 #   "banca":  nome da banca, usado só no aviso do rodapé ("sem vínculo com ... a banca X"). Sem ele: "a banca organizadora do concurso".
 #   "edital": lista de frases curtas para o bloco "Concurso de <cidade>" (cargo, peso da prova, número de questões, vagas...). Sem ele, o bloco não aparece.
 CIDADES = {
-    "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município"},
+    "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município", "livro": "historia-leis-barra.webp"},
     "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027", "checkout": "nkedhhm5", "wa": "LUCAS", "material": "Tendências Pedagógicas",
               "banca": "Selecon"},   # banca: já estava no rodapé publicado
     "aparecida": {"pasta": "aparecida-de-goiania", "nome": "Aparecida de Goiânia", "uf": "GO", "prova": "31/01/2027", "checkout": "epu7z40q", "wa": "APARECIDA", "material": "Tendências Pedagógicas",
@@ -52,11 +52,15 @@ def bloco_gratis(c):
         bt = "🎁 Quero a amostra grátis"
     else:
         topo = ""
+        if c.get("livro"):   # 22/12/2026: capa do próprio material à parte (Gefferson: "Livro de História e Leis")
+            topo = (f'<img class="gratis-img estreita" src="/img/{c["livro"]}" width="267" height="617" loading="lazy" decoding="async" '
+                    f'alt="Material grátis {escape(c["material"])} de {escape(c["nome"])}, do Método Não Erre Mais">\n      '
+                    '<span class="gratis-selo">MATERIAL GRÁTIS</span>\n      ')
         tit = f"Material grátis: {c['material']} de {c['nome']}"
         txt = ("É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. "
                "O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.")
         bt = "🎁 Quero o material grátis"
-    return (f'<div class="gratis{" com-img" if mod else ""}" id="gratis">\n      {topo}<h3>{escape(tit)}</h3>\n'
+    return (f'<div class="gratis{" com-img" if (mod or c.get("livro")) else ""}" id="gratis">\n      {topo}<h3>{escape(tit)}</h3>\n'
             f'      <p>{escape(txt)}</p>\n      <a class="bt2" data-g-bt href="{escape(wa)}" target="_blank" rel="noopener">{bt}</a>\n    </div>')
 
 

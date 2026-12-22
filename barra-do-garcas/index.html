@@ -159,11 +159,13 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 /* 22/12/2026: livro da amostra como ilustração (recorte da arte do dono, sugestão do Fable), só nas cidades com Tendências Pedagógicas */
 .gratis.com-img{margin-top:96px}
 .gratis-img{display:block;width:150px;height:auto;margin:-96px auto 12px;transform:rotate(-5deg);filter:drop-shadow(0 14px 18px rgba(19,32,94,.28))}
+.gratis-img.estreita{width:104px}
 .gratis-selo{display:inline-block;background:#F26A1B;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.06em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
 @media(min-width:640px){
   .gratis.com-img{display:grid;grid-template-columns:190px 1fr;column-gap:24px;align-items:center;text-align:left;margin-top:56px;padding:24px 28px}
   .gratis.com-img .gratis-img{grid-row:1/6;width:190px;margin:-48px 0 -36px;transform:rotate(-6deg)}
   .gratis.com-img .gratis-selo{justify-self:start}
+  .gratis.com-img .gratis-img.estreita{width:132px;justify-self:center}
   .gratis.com-img .bt2{justify-self:start}
 }
 
@@ -397,7 +399,9 @@ fbq('track','PageView');
       <details><summary>Já comprei curso e não terminei. E agora?</summary><p>Aqui dá para estudar um tema de cada vez, e o simulado mostra o que falta revisar. Você tem 7 dias para ver se o formato serve para você.</p></details>
       <details><summary>Como funciona o simulado?</summary><p>Você entra com o seu e-mail e um PIN de 4 números. A cada rodada saem 10 questões, com explicação em cada uma. No fim, você pode treinar só os seus pontos fracos.</p></details>
     </div>
-    <div class="gratis" id="gratis">
+    <div class="gratis com-img" id="gratis">
+      <img class="gratis-img estreita" src="/img/historia-leis-barra.webp" width="267" height="617" loading="lazy" decoding="async" alt="Material grátis História e Leis do Município de Barra do Garças, do Método Não Erre Mais">
+      <span class="gratis-selo">MATERIAL GRÁTIS</span>
       <h3>Material grátis: História e Leis do Município de Barra do Garças</h3>
       <p>É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
       <a class="bt2" data-g-bt href="https://wa.me/556596401269?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA" target="_blank" rel="noopener">🎁 Quero o material grátis</a>

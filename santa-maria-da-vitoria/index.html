@@ -159,11 +159,13 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 /* 22/12/2026: livro da amostra como ilustração (recorte da arte do dono, sugestão do Fable), só nas cidades com Tendências Pedagógicas */
 .gratis.com-img{margin-top:96px}
 .gratis-img{display:block;width:150px;height:auto;margin:-96px auto 12px;transform:rotate(-5deg);filter:drop-shadow(0 14px 18px rgba(19,32,94,.28))}
+.gratis-img.estreita{width:104px}
 .gratis-selo{display:inline-block;background:#F26A1B;color:#fff;font-weight:800;font-size:.75rem;letter-spacing:.06em;padding:5px 12px;border-radius:999px;margin-bottom:10px}
 @media(min-width:640px){
   .gratis.com-img{display:grid;grid-template-columns:190px 1fr;column-gap:24px;align-items:center;text-align:left;margin-top:56px;padding:24px 28px}
   .gratis.com-img .gratis-img{grid-row:1/6;width:190px;margin:-48px 0 -36px;transform:rotate(-6deg)}
   .gratis.com-img .gratis-selo{justify-self:start}
+  .gratis.com-img .gratis-img.estreita{width:132px;justify-self:center}
   .gratis.com-img .bt2{justify-self:start}
 }
 
