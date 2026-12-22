@@ -53,7 +53,7 @@ def bloco_gratis(c):
     else:
         topo = ""
         if c.get("livro"):   # 22/12/2026: capa do próprio material à parte (Gefferson: "Livro de História e Leis")
-            topo = (f'<img class="gratis-img estreita" src="/img/{c["livro"]}" width="267" height="617" loading="lazy" decoding="async" '
+            topo = (f'<img class="gratis-img" src="/img/{c["livro"]}" width="368" height="617" loading="lazy" decoding="async" '
                     f'alt="Material grátis {escape(c["material"])} de {escape(c["nome"])}, do Método Não Erre Mais">\n      '
                     '<span class="gratis-selo">MATERIAL GRÁTIS</span>\n      ')
         tit = f"Material grátis: {c['material']} de {c['nome']}"
