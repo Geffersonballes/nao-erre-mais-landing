@@ -158,7 +158,6 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .duvida{margin-top:28px;text-align:center}
 .duvida p{margin-bottom:12px}
 /* material grátis no fim da página (só nas páginas de cidade) */
-.aviso-top{margin:0;padding:6px 14px;background:#EEF1F8;color:#4B5568;font-size:.85rem;line-height:1.35;text-align:center}
 .gratis{margin-top:28px;padding:24px 20px;border:2px dashed #E3B800;border-radius:14px;background:#FFF9DB;text-align:center}
 .gratis h3{font-size:1.25rem;color:var(--azul);margin-bottom:8px}
 .gratis p{margin-bottom:16px}
@@ -220,10 +219,8 @@ fbq('track','PageView');
 <body>
 <!-- Revisão de 21/12/2026 (tema claro). Trechos que mudam por cidade: o que está entre os marcadores GERAL aparece só na página geral; o que está dentro do comentário que começa com CIDADE vira conteúdo nas páginas de cidade (gerar-cidades.py preenche nome, UF, data da prova, banca e dados extras do edital). Edite sempre aqui e rode o gerador. -->
 
-<!--GERAL--><div class="faixa">Método Não Erre Mais! · Pedagogia para Concursos</div>
-<p class="aviso-top">Curso independente, sem vínculo com prefeituras, bancas organizadoras ou outros órgãos públicos.</p><!--/GERAL-->
-<!--CIDADE<div class="faixa">Concurso de {{NOME}} - {{UF}} · Prova em {{PROVA}} <span class="dias" data-prova="{{PROVA_ISO}}"></span></div>
-<p class="aviso-top">Curso independente, sem vínculo com a Prefeitura de {{NOME}}, com {{BANCA}} ou com qualquer outro órgão público.</p>/CIDADE-->
+<!--GERAL--><div class="faixa">Método Não Erre Mais! · Pedagogia para Concursos</div><!--/GERAL-->
+<!--CIDADE<div class="faixa">Concurso de {{NOME}} - {{UF}} · Prova em {{PROVA}} <span class="dias" data-prova="{{PROVA_ISO}}"></span></div>/CIDADE-->
 
 <main>
 <!-- PRIMEIRA DOBRA -->
