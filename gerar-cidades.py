@@ -63,7 +63,7 @@ CIDADES = {
 }
 
 WHATS = "556596401269"   # TEMPORÁRIO (20/12/2026): WhatsApp do Gefferson no lugar do Romário, igual aos links wa.me do index.html
-HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10&split=1"   # split=1 (23/12/2026): checkout abre com R$ 97,00 à vista em destaque, e não com "12 x de R$ 10,03"
+HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10&split=1"   # split=1 (23/12/2026): checkout abre com R$ 47,97 à vista em destaque, e não com "12 x de R$ 4,96"
 
 
 def link_gratis(c):
@@ -149,7 +149,7 @@ def gerar():
         # checkout: só o da própria cidade (a página geral fica sem mapa e usa o GERAL)
         if html.count("/*CHECKOUT_CIDADE*/") != 1:
             raise SystemExit("não achei o marcador /*CHECKOUT_CIDADE*/ no index.html")
-        html = html.replace("/*CHECKOUT_CIDADE*/", f'{chave}: {{ url: "{HOTMART.format(c["checkout"])}", preco: 97 }}')
+        html = html.replace("/*CHECKOUT_CIDADE*/", f'{chave}: {{ url: "{HOTMART.format(c["checkout"])}", preco: 47.97 }}')
         titulo = c.get("titulo") or f"Conhecimentos Específicos e legislação educacional para o concurso de {c['nome']} com apostila, simulado online e vídeos curtos."
         for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{CONVITE}}", convite(c)), ("{{TITULO}}", escape(titulo, quote=False)),
                              ("{{SUB}}", escape(c.get("sub") or SUB_PADRAO, quote=False)), ("{{FAQ_SERVE}}", escape(c.get("faq") or FAQ_PADRAO, quote=False)),
