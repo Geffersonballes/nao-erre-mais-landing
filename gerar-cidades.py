@@ -18,10 +18,40 @@ SITE = "https://naoerremais.engajadamente.cloud"
 # Campos opcionais (revisão de 21/12/2026). Só preencha com dado conferido no edital; sem o dado, a página mostra o texto genérico:
 #   "banca":  nome da banca, usado só no aviso do rodapé ("sem vínculo com ... a banca X"). Sem ele: "a banca organizadora do concurso".
 #   "edital": lista de frases curtas para o bloco "Concurso de <cidade>" (cargo, peso da prova, número de questões, vagas...). Sem ele, o bloco não aparece.
+#   "titulo": título da primeira tela (23/12/2026). Só com fato conferido no edital oficial. Sem ele: o título padrão ("Conhecimentos Específicos e legislação educacional para o concurso de <cidade>...").
+#   "sub":    frase abaixo do título. Sem ela: SUB_PADRAO.
+#   "faq":    resposta da pergunta "Serve para o concurso de <cidade>?", dizendo o que o curso cobre e o que fica fora. Sem ela: FAQ_PADRAO.
+# 23/12/2026: fatos de Barra e de Lucas conferidos no edital oficial (Edital nº 01/2026 de cada prefeitura, com as retificações), fichas em
+# CLIENTES/06-NAO-ERRE-MAIS/raio-x-2026-12-23/edital-*.md. Não citar a banca nesses textos.
+SUB_PADRAO = "O professor mostra a troca de palavra que a banca usa. O simulado aponta onde você ainda erra."
+SUB_EDITAL = ("O Método Não Erre Mais! é para essa parte da prova: 9 temas de Pedagogia, com vídeos curtos que mostram a troca de palavra "
+              "que a banca usa e simulado que aponta onde você ainda erra.")
+FAQ_PADRAO = "O curso cobre os 9 temas de Conhecimentos Específicos de Pedagogia listados acima. Compare com o conteúdo programático do seu edital."
 CIDADES = {
-    "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município", "livro": "historia-leis-barra.webp"},
+    "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município", "livro": "historia-leis-barra.webp",
+                      "titulo": "Em Barra do Garças, 40 dos 70 pontos da prova objetiva de professor são de Conhecimentos Específicos.",
+                      "sub": SUB_EDITAL,
+                      "edital": ["Inscrições até <b>07/01/2027</b>.",
+                                 "<b>254 vagas</b> imediatas de professor: 82 na Educação Infantil e 172 nos Anos Iniciais.",
+                                 "Subsídio inicial de <b>R$ 5.771,96</b> para 30 horas semanais.",
+                                 "A prova objetiva tem 50 questões e vale 70 pontos. Conhecimentos Específicos são 20 questões de 2 pontos cada: <b>40 dos 70 pontos</b>.",
+                                 "O mínimo é 35 pontos, sem zerar Conhecimentos Básicos nem Específicos.",
+                                 '<span class="nota">Dados do Edital nº 01/2026, consolidado com as retificações 01 e 02. Confira sempre o edital oficial.</span>'],
+                      "faq": ("Serve para a parte de Conhecimentos Específicos, que vale 40 dos 70 pontos da prova objetiva. Os 9 temas tratam de Pedagogia e de legislação educacional. "
+                              "O curso não cobre Português, Raciocínio Lógico, História de Barra do Garças nem a redação, e parte do conteúdo de cada cargo também fica fora. "
+                              "Abra “Ver os assuntos de cada tema” e compare com o edital do seu cargo. Se não servir, você tem 7 dias para pedir o dinheiro de volta.")},
     "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027", "checkout": "nkedhhm5", "wa": "LUCAS", "material": "Tendências Pedagógicas",
-              "banca": "Selecon"},   # banca: já estava no rodapé publicado
+              "banca": "Selecon",   # banca: já estava no rodapé publicado
+              "titulo": "Em Lucas do Rio Verde, 50 dos 80 pontos da prova objetiva de Professor de Pedagogia são de Conhecimentos Específicos.",
+              "sub": SUB_EDITAL,
+              "edital": ["Inscrições até <b>20/01/2027</b>.",
+                         "<b>Cargo:</b> Professor de Pedagogia, 30 horas, vencimento base de <b>R$ 6.255,47</b>. O concurso é para <b>cadastro de reserva</b>.",
+                         "A prova objetiva tem 40 questões e vale 80 pontos. Conhecimentos Específicos são 25 questões de 2 pontos cada: <b>50 dos 80 pontos</b>.",
+                         "O mínimo é 40 pontos. Só as 500 melhores notas (com os empatados e as pessoas com deficiência habilitadas) têm a redação corrigida.",
+                         '<span class="nota">Dados do Edital nº 01/2026, consolidado com a retificação 01. Confira sempre o edital oficial.</span>'],
+              "faq": ("Serve para a parte de Conhecimentos Específicos, que vale 50 dos 80 pontos da prova objetiva. Os 9 temas tratam de Pedagogia e de legislação educacional. "
+                      "O curso não cobre Português, a Legislação da Administração Pública nem a redação, e parte do conteúdo do cargo também fica fora. "
+                      "Abra “Ver os assuntos de cada tema” e compare com o edital. Se não servir, você tem 7 dias para pedir o dinheiro de volta.")},
     "aparecida": {"pasta": "aparecida-de-goiania", "nome": "Aparecida de Goiânia", "uf": "GO", "prova": "31/01/2027", "checkout": "epu7z40q", "wa": "APARECIDA", "material": "Tendências Pedagógicas",
                   # do edital, registrado na skill em 09 e 10/12/2026 (50 questões; Conhecimentos Específicos: 30 questões com peso 2)
                   "edital": ["<b>Cargo:</b> PE-I Pedagogia", "Conhecimentos Específicos valem <b>60 dos 100 pontos</b> da prova objetiva."]},
@@ -33,7 +63,26 @@ CIDADES = {
 }
 
 WHATS = "556596401269"   # TEMPORÁRIO (20/12/2026): WhatsApp do Gefferson no lugar do Romário, igual aos links wa.me do index.html
-HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10"
+HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10&split=1"   # split=1 (23/12/2026): checkout abre com R$ 97,00 à vista em destaque, e não com "12 x de R$ 10,03"
+
+
+def link_gratis(c):
+    """Link de WhatsApp do pedido de amostra/material grátis da cidade (mesma mensagem no bloco #gratis e no convite da primeira tela)."""
+    mod = c["material"] == "Tendências Pedagógicas"
+    msg = (f"Olá! Quero receber {'a amostra' if mod else 'o material'} grátis de {c['material']} "
+           f"da turma de {c['nome']} e tirar uma dúvida. NEM-MATERIAL-{c['wa']}")
+    return f"https://wa.me/{WHATS}?text={quote(msg)}"
+
+
+def convite(c):
+    """Convite da amostra na primeira tela (23/12/2026): linha de texto com link, logo abaixo do botão. Não é um segundo botão verde."""
+    wa = escape(link_gratis(c))
+    if c["material"] == "Tendências Pedagógicas":
+        return ('<p class="convite">Quer ver antes de comprar? '
+                f'<a class="wa-amostra" href="{wa}" target="_blank" rel="noopener">Peça a amostra grátis: o tema Tendências Pedagógicas, por 3 dias, no WhatsApp.</a></p>')
+    curto = c["material"].replace(" do Município", "")   # "História e Leis de Barra do Garças": cabe em 3 linhas no celular
+    return ('<p class="convite">Quer ver antes de comprar? '
+            f'<a class="wa-amostra" href="{wa}" target="_blank" rel="noopener">Peça o material grátis de {escape(curto)} de {escape(c["nome"])}, no WhatsApp.</a></p>')
 
 
 def bloco_gratis(c):
@@ -41,7 +90,7 @@ def bloco_gratis(c):
     mod = c["material"] == "Tendências Pedagógicas"   # um dos 9 temas do curso; Barra tem material à parte
     msg = (f"Olá! Quero receber {'a amostra' if mod else 'o material'} grátis de {c['material']} "
            f"da turma de {c['nome']} e tirar uma dúvida. NEM-MATERIAL-{c['wa']}")
-    wa = f"https://wa.me/{WHATS}?text={quote(msg)}"
+    wa = link_gratis(c)   # mesma mensagem do convite da primeira tela
     if mod:
         topo = ('<img class="gratis-img" src="/img/amostra-livro.webp" width="391" height="617" loading="lazy" decoding="async" '
                 'alt="Apostila do tema Tendências Pedagógicas, do Método Não Erre Mais">\n      '
@@ -101,7 +150,10 @@ def gerar():
         if html.count("/*CHECKOUT_CIDADE*/") != 1:
             raise SystemExit("não achei o marcador /*CHECKOUT_CIDADE*/ no index.html")
         html = html.replace("/*CHECKOUT_CIDADE*/", f'{chave}: {{ url: "{HOTMART.format(c["checkout"])}", preco: 97 }}')
-        for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
+        titulo = c.get("titulo") or f"Conhecimentos Específicos e legislação educacional para o concurso de {c['nome']} com apostila, simulado online e vídeos curtos."
+        for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{CONVITE}}", convite(c)), ("{{TITULO}}", escape(titulo, quote=False)),
+                             ("{{SUB}}", escape(c.get("sub") or SUB_PADRAO, quote=False)), ("{{FAQ_SERVE}}", escape(c.get("faq") or FAQ_PADRAO, quote=False)),
+                             ("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
                              ("{{PROVA_ISO}}", f"{a}-{m}-{d}"), ("{{BANCA}}", banca), ("{{EDITAL_EXTRA}}", extra)):
             html = html.replace(marca, valor)
         if "{{" in html.split("<script>/* visita interna")[0] or re.search(r"\{\{[A-Z_]+\}\}", html):

@@ -138,6 +138,12 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .valor .preco{font-size:3rem;font-weight:800;color:var(--azul);line-height:1.1}
 .valor .preco small{font-size:1.1rem;font-weight:700}
 .valor .ou{color:var(--texto)}
+/* 23/12/2026: resumo acima do preço, parcelado com o total, e convite da amostra na primeira tela */
+#preco{scroll-margin-top:12px}
+.valor .resumo{margin-bottom:16px;font-size:1rem;line-height:1.45;color:var(--sec)}
+.valor .parc{margin-top:8px;font-size:1rem;line-height:1.45;color:var(--sec)}
+.convite{margin-top:14px;text-align:center;font-size:1rem;line-height:1.45}
+.convite a{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .valor .bt{margin-top:16px}
 .depois{margin-top:20px}
 
@@ -224,15 +230,17 @@ fbq('track','PageView');
   <div class="larga">
     <div>
       
-      <h1 id="h1">Conhecimentos Específicos e legislação educacional para o concurso de Barra do Garças com apostila, simulado online e vídeos curtos.</h1>
-      <p class="sub">O professor mostra a troca de palavra que a banca usa. O simulado aponta onde você ainda erra.</p>
+      <h1 id="h1">Em Barra do Garças, 40 dos 70 pontos da prova objetiva de professor são de Conhecimentos Específicos.</h1>
+      
+      <p class="sub">O Método Não Erre Mais! é para essa parte da prova: 9 temas de Pedagogia, com vídeos curtos que mostram a troca de palavra que a banca usa e simulado que aponta onde você ainda erra.</p>
       <div class="prof-mini">
         <img src="/img/professor-romario.webp?v=1" alt="" width="640" height="786" decoding="async">
         <div><b>Prof. Romário Costa</b></div>
       </div>
       <div class="compra">
-        <a class="bt" href="#oferta">Quero começar · R$ 97,00</a>
+        <a class="bt" href="#preco" data-ev="cta_topo">Quero começar · R$ 97,00</a>
         <p class="bt-nota">7 dias de garantia · acesso na hora pelo celular</p>
+        <p class="convite">Quer ver antes de comprar? <a class="wa-amostra" href="https://wa.me/556596401269?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA" target="_blank" rel="noopener">Peça o material grátis de História e Leis de Barra do Garças, no WhatsApp.</a></p>
       </div>
     </div>
     <!-- TOUR: vídeo "Método Não Erre Mais! por dentro" (YouTube ENGAJADAMENTE, 6uYbk7lEt1Q); o player só carrega no clique -->
@@ -283,8 +291,21 @@ fbq('track','PageView');
       <li><b>Faça o simulado.</b> Ele explica cada resposta e mostra onde você ainda erra.</li>
     </ol>
     <div class="compra">
-      <a class="bt" href="#oferta">Quero começar · R$ 97,00</a>
+      <a class="bt" href="#preco" data-ev="cta_meio">Quero começar · R$ 97,00</a>
     </div>
+  </div>
+</section>
+
+<section id="edital">
+  <div class="col">
+    <h2>Concurso de Barra do Garças - MT</h2>
+    <p class="edital-data"><b>Data da prova:</b> 31/01/2027 <span class="dias-txt" data-prova="2027-01-31" data-par="1"></span></p>
+    <p>Inscrições até <b>07/01/2027</b>.</p>
+    <p><b>254 vagas</b> imediatas de professor: 82 na Educação Infantil e 172 nos Anos Iniciais.</p>
+    <p>Subsídio inicial de <b>R$ 5.771,96</b> para 30 horas semanais.</p>
+    <p>A prova objetiva tem 50 questões e vale 70 pontos. Conhecimentos Específicos são 20 questões de 2 pontos cada: <b>40 dos 70 pontos</b>.</p>
+    <p>O mínimo é 35 pontos, sem zerar Conhecimentos Básicos nem Específicos.</p>
+    <p><span class="nota">Dados do Edital nº 01/2026, consolidado com as retificações 01 e 02. Confira sempre o edital oficial.</span></p>
   </div>
 </section>
 
@@ -320,7 +341,7 @@ fbq('track','PageView');
       </figure>
     </div>
     <div class="compra">
-      <a class="bt" href="#oferta">Quero começar · R$ 97,00</a>
+      <a class="bt" href="#preco" data-ev="cta_relatos">Quero começar · R$ 97,00</a>
     </div>
   </div>
 </section>
@@ -361,24 +382,28 @@ fbq('track','PageView');
           <li><b>Legislação Educacional</b><span>CF/88 (arts. 205 a 214), financiamento e Fundeb, LDB, etapas e modalidades, novo PNE 2026–2036</span></li>
         </ul>
       </details>
-      <div class="valor">
+      <div class="valor" id="preco">
         <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 é o preço de lançamento; centavos ",00" pedidos em 22/12 -->
+        <!-- 23/12/2026: os botões da página descem até aqui (#preco), com o botão de compra na mesma tela; preço escrito como o checkout mostra (R$ 97,00 à vista; 12 x de R$ 10,03 = R$ 120,36, conferido nos checkouts de Barra e de Lucas em 23/12). Se a Hotmart mudar os juros, mude aqui. -->
+        <p class="resumo">9 temas · apostila em PDF de cada tema · vídeos curtos · simulado com mais de 800 questões comentadas · 6 meses de acesso</p>
         <p class="de">De <s>R$ 197,00</s></p>
         <p class="rot">Preço de lançamento</p>
         <p class="preco">R$ 97,00 <small>à vista</small></p>
-        <p class="ou">ou parcelado no cartão pela Hotmart</p>
-        <a class="bt cta" href="#oferta">Quero começar agora · R$ 97,00</a>
+        <p class="ou">no Pix ou no cartão em 1 vez</p>
+        <p class="parc">Se preferir parcelar: até 12 vezes de R$ 10,03 no cartão. Com os juros da Hotmart, o total fica em R$ 120,36.</p>
+        <a class="bt cta" href="#preco">Quero começar agora · R$ 97,00</a>
         <p class="bt-nota">7 dias de garantia: não gostou, a Hotmart devolve 100%.</p>
       </div>
     </div>
 
     <div class="depois">
       <div class="cartao">
-        <h3>Como chega</h3>
+        <h3>Como é a compra</h3>
         <ol class="passos" style="margin-top:14px">
-          <li>Você paga na Hotmart, a plataforma onde o curso fica guardado.</li>
-          <li>O acesso chega no seu e-mail.</li>
-          <li>Você assiste no aplicativo ou no site da Hotmart.</li>
+          <li>Você toca no botão e vai para a Hotmart, a plataforma de pagamento.</li>
+          <li>Preenche e-mail, nome, CPF e celular.</li>
+          <li>Paga com Pix ou cartão.</li>
+          <li>O acesso chega no seu e-mail. Você assiste no aplicativo ou no site da Hotmart.</li>
         </ol>
         <p style="margin-top:16px">Travou? <a class="wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>
       </div>
@@ -391,7 +416,8 @@ fbq('track','PageView');
   <div class="col">
     <h2>Perguntas frequentes</h2>
     <div class="faq">
-      <details open><summary>Serve para o concurso da minha cidade?</summary><p>O curso cobre os 9 temas de Conhecimentos Específicos de Pedagogia listados acima. Compare com o conteúdo programático do seu edital.</p></details>
+      
+      <details open><summary>Serve para o concurso de Barra do Garças?</summary><p>Serve para a parte de Conhecimentos Específicos, que vale 40 dos 70 pontos da prova objetiva. Os 9 temas tratam de Pedagogia e de legislação educacional. O curso não cobre Português, Raciocínio Lógico, História de Barra do Garças nem a redação, e parte do conteúdo de cada cargo também fica fora. Abra “Ver os assuntos de cada tema” e compare com o edital do seu cargo. Se não servir, você tem 7 dias para pedir o dinheiro de volta.</p></details>
       <details open><summary>Não sou boa com tecnologia, vou conseguir?</summary><p>Se você usa o WhatsApp e assiste a vídeos no celular, consegue.</p></details>
       <details><summary>Como recebo o acesso?</summary><p>Ele chega no e-mail que você informar na compra.</p></details>
       <details><summary>Já comprei curso e não terminei. E agora?</summary><p>Aqui dá para estudar um tema de cada vez, e o simulado mostra o que falta revisar. Você tem 7 dias para ver se o formato serve para você.</p></details>
@@ -413,7 +439,7 @@ fbq('track','PageView');
   <div class="col">
     <h2>Estude certo. Pare de errar.</h2>
     <div class="compra">
-      <a class="bt" href="#oferta">Quero começar · R$ 97,00</a>
+      <a class="bt" href="#preco" data-ev="cta_fim">Quero começar · R$ 97,00</a>
     </div>
   </div>
 </section>
@@ -430,14 +456,14 @@ fbq('track','PageView');
 </footer>
 
 <!-- barra fixa de preço: só no celular, só depois dos relatos; o botão desce até a oferta -->
-<div class="barra" id="sticky"><div class="p">R$ 97,00<small>à vista ou parcelado</small></div><a class="bt" href="#oferta">Quero começar</a></div>
+<div class="barra" id="sticky"><div class="p">R$ 97,00<small>à vista · ou 12x de R$ 10,03</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero começar</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
 /* pagamento por cidade (decisão do professor, 11/12/2026). Cidade nova: acrescente aqui o nome do ?cidade= e o link da Hotmart */
-const CIDADES = { barradogarcas: { url: "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10", preco: 97 } };   /* 22/12/2026: cada página de cidade recebe só o próprio checkout (gerar-cidades.py, campo "checkout"); a geral não tem nenhum */
-const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida)
+const CIDADES = { barradogarcas: { url: "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10&split=1", preco: 97 } };   /* 22/12/2026: cada página de cidade recebe só o próprio checkout (gerar-cidades.py, campo "checkout"); a geral não tem nenhum */
+const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10&split=1", preco: 97 };   // Turma A (sem cidade ou cidade desconhecida). split=1 (23/12/2026): o checkout abre com R$ 97,00 à vista em destaque, e não com "12 x de R$ 10,03"
 const CID = CIDADES[window.NEM_CIDADE] || GERAL;
 const CHECKOUT_URL = CID.url;
 const PRECO = CID.preco;
@@ -462,7 +488,11 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
   const bt = box.querySelector('[data-g-bt]'); if (!bt) return;
   document.querySelectorAll('a.wa-link').forEach(a => { a.href = bt.href; });
   bt.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
+  /* 23/12/2026: convite da amostra na primeira tela (link de texto escrito pelo gerador, com a mesma mensagem do bloco). Evento próprio no Clarity para saber de onde veio o pedido */
+  document.querySelectorAll('a.wa-amostra').forEach(a => a.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'amostra_topo'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} }));
 })();
+/* 23/12/2026: mede no Clarity qual botão que desce até o preço foi tocado (topo, fim ou barra fixa) */
+document.querySelectorAll('a[data-ev]').forEach(a => a.addEventListener('click', () => { try { if (window.clarity) clarity('event', a.dataset.ev); } catch (e) {} }));
 
 /* links de compra */
 const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
@@ -470,7 +500,8 @@ const TEM_CHECKOUT = CHECKOUT_URL && CHECKOUT_URL !== '#oferta';
 function checkoutComUtm() {
   /* repassa as UTMs da visita para o link da Hotmart (e o gclid/gbraid/wbraid do Google Ads, para a Hotmart atribuir a venda ao clique do anúncio) */
   const u = new URL(CHECKOUT_URL, location.href), q = new URLSearchParams(location.search);
-  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck', 'gclid', 'gbraid', 'wbraid'].forEach(k => { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
+  /* 23/12/2026: fbclid também segue para o checkout (identificador do clique do Meta) */
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'sck', 'gclid', 'gbraid', 'wbraid', 'fbclid'].forEach(k => { if (q.get(k) && !u.searchParams.has(k)) u.searchParams.set(k, q.get(k)); });
   /* sck = código do anúncio na Hotmart (mostra na venda de qual anúncio ela veio) */
   if (!u.searchParams.has('sck') && q.get('utm_content')) u.searchParams.set('sck', q.get('utm_content'));
   return u.toString();
@@ -482,14 +513,16 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
   a.addEventListener('click', ev => {
     /* 21/12/2026: início de checkout conta só 1 vez por visita (antes cada clique contava de novo) */
     if (window.__nemIC) return; window.__nemIC = true;
-    track('InitiateCheckout', { content_name: 'Método Não Erre Mais!', currency: 'BRL', value: PRECO });
+    try { if (window.clarity) clarity('event', 'checkout_clique'); } catch (e) {}
+    /* 23/12/2026: o início de checkout não leva mais o valor de R$ 97,00 (era somado como se fosse venda nos relatórios); o valor fica só na compra, enviada pela Hotmart */
+    track('InitiateCheckout', { content_name: 'Método Não Erre Mais!' });
     /* Google Ads conta 408-778-8899 (engajadamente): "Iniciar finalização de compra".
        Na mesma aba, segura a ida ao checkout até o Google confirmar o evento (no máximo 400 ms), para a conversão não se perder */
     const novaAba = ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button === 1;
     let foi = false; const ir = () => { if (!foi) { foi = true; location.href = a.href; } };
     try {
-      if (window.gtag && !novaAba) { ev.preventDefault(); gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL', event_callback: ir }); setTimeout(ir, 400); }
-      else if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', value: PRECO, currency: 'BRL' });
+      if (window.gtag && !novaAba) { ev.preventDefault(); gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF', event_callback: ir }); setTimeout(ir, 400); }
+      else if (window.gtag) gtag('event', 'conversion', { send_to: 'AW-18645302783/i-3TCMuop9AdEP_74rpF' });
     } catch (e) { ir(); }
   });
 });
