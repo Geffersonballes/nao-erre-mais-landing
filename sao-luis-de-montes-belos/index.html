@@ -138,12 +138,10 @@ main > section:nth-of-type(even) :is(.exemplo,.cartao,.relato,.faq details){back
 .valor .preco{font-size:3rem;font-weight:800;color:var(--azul);line-height:1.1}
 .valor .preco small{font-size:1.1rem;font-weight:700}
 .valor .ou{color:var(--texto)}
-/* 23/12/2026: resumo acima do preço, parcelado com o total, e convite da amostra na primeira tela */
+/* 23/12/2026: resumo acima do preço, parcelado com o total */
 #preco{scroll-margin-top:12px}
 .valor .resumo{margin-bottom:16px;font-size:1rem;line-height:1.45;color:var(--sec)}
 .valor .parc{margin-top:8px;font-size:1rem;line-height:1.45;color:var(--sec)}
-.convite{margin-top:14px;text-align:center;font-size:1rem;line-height:1.45}
-.convite a{color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .valor .bt{margin-top:16px}
 .depois{margin-top:20px}
 
@@ -184,7 +182,7 @@ footer .leve{color:#DDE2F2}
 /* barra fixa de preço (só no celular, só depois dos relatos; some quando a oferta está na tela) */
 .barra{position:fixed;left:0;right:0;bottom:0;z-index:50;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:var(--azul);color:#fff;border-top:3px solid var(--amarelo)}
 .barra .p{font-weight:800;font-size:1.25rem;line-height:1.15}
-.barra .p small{display:block;font-weight:500;font-size:.95rem}
+.barra .p small{display:block;font-weight:500;font-size:.95rem;white-space:nowrap}
 .barra .bt{width:auto;min-height:48px;padding:10px 18px;font-size:1.05rem;white-space:nowrap}
 @media (max-width:759px){.barra.show{display:flex}body.com-barra footer{padding-bottom:104px}}
 
@@ -236,9 +234,8 @@ fbq('track','PageView');
         <div><b>Prof. Romário Costa</b></div>
       </div>
       <div class="compra">
-        <a class="bt" href="#preco" data-ev="cta_topo">Quero começar · R$ 47,97</a>
+        <a class="bt" href="#preco" data-ev="cta_topo">Quero ser aprovado</a>
         <p class="bt-nota">7 dias de garantia · acesso na hora pelo celular</p>
-        <p class="convite">Quer ver antes de comprar? <a class="wa-amostra" href="https://wa.me/556596401269?text=Ol%C3%A1%21%20Quero%20receber%20a%20amostra%20gr%C3%A1tis%20de%20Tend%C3%AAncias%20Pedag%C3%B3gicas%20da%20turma%20de%20S%C3%A3o%20Lu%C3%ADs%20de%20Montes%20Belos%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-MONTESBELOS" target="_blank" rel="noopener">Peça a amostra grátis: o tema Tendências Pedagógicas, por 3 dias, no WhatsApp.</a></p>
       </div>
     </div>
     <!-- TOUR: vídeo "Método Não Erre Mais! por dentro" (YouTube ENGAJADAMENTE, 6uYbk7lEt1Q); o player só carrega no clique -->
@@ -289,7 +286,7 @@ fbq('track','PageView');
       <li><b>Faça o simulado.</b> Ele explica cada resposta e mostra onde você ainda erra.</li>
     </ol>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_meio">Quero começar · R$ 47,97</a>
+      <a class="bt" href="#preco" data-ev="cta_meio">Quero ser aprovado</a>
     </div>
   </div>
 </section>
@@ -326,7 +323,7 @@ fbq('track','PageView');
       </figure>
     </div>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_relatos">Quero começar · R$ 47,97</a>
+      <a class="bt" href="#preco" data-ev="cta_relatos">Quero ser aprovado</a>
     </div>
   </div>
 </section>
@@ -424,7 +421,7 @@ fbq('track','PageView');
   <div class="col">
     <h2>Estude certo. Pare de errar.</h2>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_fim">Quero começar · R$ 47,97</a>
+      <a class="bt" href="#preco" data-ev="cta_fim">Quero ser aprovado</a>
     </div>
   </div>
 </section>
@@ -441,7 +438,7 @@ fbq('track','PageView');
 </footer>
 
 <!-- barra fixa de preço: só no celular, só depois dos relatos; o botão desce até a oferta -->
-<div class="barra" id="sticky"><div class="p">R$ 47,97<small>à vista · ou 12x de R$ 4,96</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero começar</a></div>
+<div class="barra" id="sticky"><div class="p">R$ 47,97<small>à vista ou<br>12x de R$&nbsp;4,96</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero ser aprovado</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
@@ -473,8 +470,6 @@ try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (windo
   const bt = box.querySelector('[data-g-bt]'); if (!bt) return;
   document.querySelectorAll('a.wa-link').forEach(a => { a.href = bt.href; });
   bt.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'bonus_whatsapp'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
-  /* 23/12/2026: convite da amostra na primeira tela (link de texto escrito pelo gerador, com a mesma mensagem do bloco). Evento próprio no Clarity para saber de onde veio o pedido */
-  document.querySelectorAll('a.wa-amostra').forEach(a => a.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'amostra_topo'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} }));
 })();
 /* 23/12/2026: mede no Clarity qual botão que desce até o preço foi tocado (topo, fim ou barra fixa) */
 document.querySelectorAll('a[data-ev]').forEach(a => a.addEventListener('click', () => { try { if (window.clarity) clarity('event', a.dataset.ev); } catch (e) {} }));

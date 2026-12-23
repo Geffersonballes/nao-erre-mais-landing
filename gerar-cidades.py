@@ -67,22 +67,11 @@ HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10&split=1"  
 
 
 def link_gratis(c):
-    """Link de WhatsApp do pedido de amostra/material grátis da cidade (mesma mensagem no bloco #gratis e no convite da primeira tela)."""
+    """Link de WhatsApp do pedido de amostra/material grátis da cidade (bloco #gratis, depois da oferta)."""
     mod = c["material"] == "Tendências Pedagógicas"
     msg = (f"Olá! Quero receber {'a amostra' if mod else 'o material'} grátis de {c['material']} "
            f"da turma de {c['nome']} e tirar uma dúvida. NEM-MATERIAL-{c['wa']}")
     return f"https://wa.me/{WHATS}?text={quote(msg)}"
-
-
-def convite(c):
-    """Convite da amostra na primeira tela (23/12/2026): linha de texto com link, logo abaixo do botão. Não é um segundo botão verde."""
-    wa = escape(link_gratis(c))
-    if c["material"] == "Tendências Pedagógicas":
-        return ('<p class="convite">Quer ver antes de comprar? '
-                f'<a class="wa-amostra" href="{wa}" target="_blank" rel="noopener">Peça a amostra grátis: o tema Tendências Pedagógicas, por 3 dias, no WhatsApp.</a></p>')
-    curto = c["material"].replace(" do Município", "")   # "História e Leis de Barra do Garças": cabe em 3 linhas no celular
-    return ('<p class="convite">Quer ver antes de comprar? '
-            f'<a class="wa-amostra" href="{wa}" target="_blank" rel="noopener">Peça o material grátis de {escape(curto)} de {escape(c["nome"])}, no WhatsApp.</a></p>')
 
 
 def bloco_gratis(c):
@@ -90,7 +79,7 @@ def bloco_gratis(c):
     mod = c["material"] == "Tendências Pedagógicas"   # um dos 9 temas do curso; Barra tem material à parte
     msg = (f"Olá! Quero receber {'a amostra' if mod else 'o material'} grátis de {c['material']} "
            f"da turma de {c['nome']} e tirar uma dúvida. NEM-MATERIAL-{c['wa']}")
-    wa = link_gratis(c)   # mesma mensagem do convite da primeira tela
+    wa = link_gratis(c)
     if mod:
         topo = ('<img class="gratis-img" src="/img/amostra-livro.webp" width="391" height="617" loading="lazy" decoding="async" '
                 'alt="Apostila do tema Tendências Pedagógicas, do Método Não Erre Mais">\n      '
@@ -151,7 +140,7 @@ def gerar():
             raise SystemExit("não achei o marcador /*CHECKOUT_CIDADE*/ no index.html")
         html = html.replace("/*CHECKOUT_CIDADE*/", f'{chave}: {{ url: "{HOTMART.format(c["checkout"])}", preco: 47.97 }}')
         titulo = c.get("titulo") or f"Conhecimentos Específicos e legislação educacional para o concurso de {c['nome']} com apostila, simulado online e vídeos curtos."
-        for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{CONVITE}}", convite(c)), ("{{TITULO}}", escape(titulo, quote=False)),
+        for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{TITULO}}", escape(titulo, quote=False)),
                              ("{{SUB}}", escape(c.get("sub") or SUB_PADRAO, quote=False)), ("{{FAQ_SERVE}}", escape(c.get("faq") or FAQ_PADRAO, quote=False)),
                              ("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
                              ("{{PROVA_ISO}}", f"{a}-{m}-{d}"), ("{{BANCA}}", banca), ("{{EDITAL_EXTRA}}", extra)):
