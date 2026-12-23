@@ -400,7 +400,7 @@ fbq('track','PageView');
           <li>Paga com Pix ou cartão.</li>
           <li>O acesso chega no seu e-mail. Você assiste no aplicativo ou no site da Hotmart.</li>
         </ol>
-        <p style="margin-top:16px">Travou? <a class="wa-link" href="https://wa.me/556596401269" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>
+        <p style="margin-top:16px">Travou? <a class="wa-link" href="https://wa.me/556592478366" target="_blank" rel="noopener">Chame no WhatsApp</a>.</p>
       </div>
     </div>
   </div>
@@ -423,7 +423,7 @@ fbq('track','PageView');
       <span class="gratis-selo">MATERIAL GRÁTIS</span>
       <h3>Material grátis: História e Leis do Município de Barra do Garças</h3>
       <p>É um material à parte, que não faz parte dos 9 temas do curso. Serve para você ver como o professor ensina. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
-      <a class="bt2" data-g-bt href="https://wa.me/556596401269?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA" target="_blank" rel="noopener">🎁 Quero o material grátis</a>
+      <a class="bt2" data-g-bt href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA" target="_blank" rel="noopener">🎁 Quero o material grátis</a>
     </div>
     
   </div>
@@ -465,13 +465,13 @@ const PRECO = CID.preco;
 try { if (AP && window.clarity) clarity('set', 'versao', 'aparecida'); if (window.clarity) clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); } catch (e) {}
 /* ======================= */
 
-/* TEMPORÁRIO (20/12/2026, pedido do Gefferson): WhatsApp do Romário (556592478366) desconectado; todos os links wa.me apontam para o Gefferson (556596401269) até reconectar. Para voltar: trocar 556596401269 por 556592478366 nos links wa.me. */
+/* 23/12/2026 (pedido do Gefferson): os links wa.me voltaram para o WhatsApp do Romário (556592478366). Se ele cair, os pedidos ficam na fila do robô e saem quando reconectar. Para voltar ao Gefferson: trocar 556592478366 por 556596401269 nos links wa.me e em gerar-cidades.py. */
 /* WhatsApp de dúvidas e suporte (pedido do Gefferson, 18/12/2026): a mensagem já vai com o código da turma (NEM-...), que o CRM usa para reconhecer o lead e a cidade */
 (() => {
   const WA = { lucas: ['LUCAS', 'Lucas do Rio Verde'], campoverde: ['CAMPOVERDE', 'Campo Verde'], barradogarcas: ['BARRA', 'Barra do Garças'], aparecida: ['APARECIDA', 'Aparecida de Goiânia'], santamaria: ['SANTAMARIA', 'Santa Maria da Vitória'], praiagrande: ['PRAIAGRANDE', 'Praia Grande'], montesbelos: ['MONTESBELOS', 'São Luís de Montes Belos'], tresarroios: ['TRESARROIOS', 'Três Arroios'], meriti: ['MERITI', 'São João de Meriti'] }[window.NEM_CIDADE] || ['GERAL', ''];
   const txt = `Olá! Vim pela página do Método Não Erre Mais e quero tirar uma dúvida${WA[1] ? ' da turma de ' + WA[1] : ''}. NEM-${WA[0]}`;
   document.querySelectorAll('a.wa-link').forEach(a => {
-    a.href = 'https://wa.me/556596401269?text=' + encodeURIComponent(txt);
+    a.href = 'https://wa.me/556592478366?text=' + encodeURIComponent(txt);
     a.addEventListener('click', () => { try { if (window.clarity) clarity('event', 'whatsapp_duvida'); if (window.fbq) fbq('track', 'Contact'); } catch (e) {} });
   });
 })();

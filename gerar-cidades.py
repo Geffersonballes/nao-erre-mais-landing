@@ -62,7 +62,7 @@ CIDADES = {
     "meriti": {"pasta": "sao-joao-de-meriti", "nome": "São João de Meriti", "uf": "RJ", "prova": "24/01/2027", "checkout": "qs79cfzm", "wa": "MERITI", "material": "Tendências Pedagógicas"},
 }
 
-WHATS = "556596401269"   # TEMPORÁRIO (20/12/2026): WhatsApp do Gefferson no lugar do Romário, igual aos links wa.me do index.html
+WHATS = "556592478366"   # 23/12/2026: WhatsApp do Romário de novo (com fila se cair), igual aos links wa.me do index.html
 HOTMART = "https://pay.hotmart.com/R108836375E?off={}&checkoutMode=10&split=1"   # split=1 (23/12/2026): checkout abre com R$ 47,00 à vista em destaque, e não com "12 x de R$ 4,86"
 
 
