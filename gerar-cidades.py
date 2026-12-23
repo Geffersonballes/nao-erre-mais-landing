@@ -24,8 +24,8 @@ SITE = "https://naoerremais.engajadamente.cloud"
 # 23/12/2026: fatos de Barra e de Lucas conferidos no edital oficial (Edital nº 01/2026 de cada prefeitura, com as retificações), fichas em
 # CLIENTES/06-NAO-ERRE-MAIS/raio-x-2026-12-23/edital-*.md. Não citar a banca nesses textos.
 SUB_PADRAO = "O professor mostra a troca de palavra que a banca usa. O simulado aponta onde você ainda erra."
-SUB_EDITAL = ("O Método Não Erre Mais! é para essa parte da prova: 9 temas de Pedagogia, com vídeos curtos que mostram a troca de palavra "
-              "que a banca usa e simulado que aponta onde você ainda erra.")
+SUB_EDITAL = ("Com o Método Não Erre Mais!, você se prepara para essa parte da prova: são 9 temas de Pedagogia e legislação educacional, "
+              "em vídeos com menos de 5 minutos que mostram a troca de palavra que a banca usa, e simulado que aponta onde você ainda erra.")
 FAQ_PADRAO = "O curso cobre os 9 temas de Conhecimentos Específicos de Pedagogia listados acima. Compare com o conteúdo programático do seu edital."
 CIDADES = {
     "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município", "livro": "historia-leis-barra.webp",
