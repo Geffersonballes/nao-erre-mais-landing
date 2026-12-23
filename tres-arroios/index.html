@@ -332,7 +332,7 @@ fbq('track','PageView');
 <section id="oferta-sec">
   <div class="col">
     <div id="oferta">
-      <h2>O que você recebe por R$ 47,97</h2>
+      <h2>O que você recebe por R$ 47,00</h2>
       <ul class="lista">
         <li><b>Método apostilado e revisado:</b> apostila em PDF de cada tema</li>
         <li><b>Simulado inteligente:</b> mais de 800 questões comentadas, que mostram onde você ainda erra</li>
@@ -365,15 +365,15 @@ fbq('track','PageView');
         </ul>
       </details>
       <div class="valor" id="preco">
-        <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 foi o preço de lançamento até 23/12/2026, quando o Romário mudou para R$ 47,97 na Hotmart; centavos pedidos em 22/12. 23/12, 18h42: o riscado passou de R$ 197 para R$ 97 (Gefferson: "e o preço é de 97 por 47"), que foi o preço cobrado de verdade até 23/12 -->
-        <!-- 23/12/2026: os botões da página descem até aqui (#preco), com o botão de compra na mesma tela; preço escrito como o checkout mostra (R$ 47,97 à vista; 12 x de R$ 4,96 = R$ 59,52, conferido nos checkouts de Barra e de Lucas em 23/12). Se a Hotmart mudar os juros, mude aqui. -->
+        <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 foi o preço de lançamento até 23/12/2026, quando o Romário mudou para R$ 47,97 na Hotmart; centavos pedidos em 22/12. 23/12, 18h42: o riscado passou de R$ 197 para R$ 97 (Gefferson: "e o preço é de 97 por 47"), que foi o preço cobrado de verdade até 23/12. 23/12 à noite: R$ 47,00 na Hotmart (Gefferson: "mude voce na hotmart") -->
+        <!-- 23/12/2026: os botões da página descem até aqui (#preco), com o botão de compra na mesma tela; preço escrito como o checkout mostra (R$ 47,00 à vista; 12 x de R$ 4,86 = R$ 58,32, conferido nos checkouts de Barra e de Lucas em 23/12). Se a Hotmart mudar os juros, mude aqui. -->
         <p class="resumo">9 temas · apostila em PDF de cada tema · vídeos curtos · simulado com mais de 800 questões comentadas · 6 meses de acesso</p>
         <p class="de">De <s>R$ 97,00</s></p>
         <p class="rot">Preço de lançamento</p>
-        <p class="preco">R$ 47,97 <small>à vista</small></p>
+        <p class="preco">R$ 47,00 <small>à vista</small></p>
         <p class="ou">no Pix ou no cartão em 1 vez</p>
-        <p class="parc">Se preferir parcelar: até 12 vezes de R$ 4,96 no cartão. Com os juros da Hotmart, o total fica em R$ 59,52.</p>
-        <a class="bt cta" href="#preco"><span>Quero começar agora · <span style="white-space:nowrap">R$ 47,97</span></span></a>
+        <p class="parc">Se preferir parcelar: até 12 vezes de R$ 4,86 no cartão. Com os juros da Hotmart, o total fica em R$ 58,32.</p>
+        <a class="bt cta" href="#preco"><span>Quero começar agora · <span style="white-space:nowrap">R$ 47,00</span></span></a>
         <p class="bt-nota">7 dias de garantia: não gostou, a Hotmart devolve 100%.</p>
       </div>
     </div>
@@ -438,14 +438,14 @@ fbq('track','PageView');
 </footer>
 
 <!-- barra fixa de preço: só no celular, só depois dos relatos; o botão desce até a oferta -->
-<div class="barra" id="sticky"><div class="p">R$ 47,97<small>à vista ou<br>12x de R$ 4,96</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero ser aprovado</a></div>
+<div class="barra" id="sticky"><div class="p">R$ 47,00<small>à vista ou<br>12x de R$ 4,86</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero ser aprovado</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
 const AP = document.documentElement.classList.contains('ap');   // visita de Aparecida de Goiânia (link com "aparecida")
 /* pagamento por cidade (decisão do professor, 11/12/2026). Cidade nova: acrescente aqui o nome do ?cidade= e o link da Hotmart */
-const CIDADES = { tresarroios: { url: "https://pay.hotmart.com/R108836375E?off=p2lwmorn&checkoutMode=10&split=1", preco: 47.97 } };   /* 22/12/2026: cada página de cidade recebe só o próprio checkout (gerar-cidades.py, campo "checkout"); a geral não tem nenhum */
-const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10&split=1", preco: 47.97 };   // Turma A (sem cidade ou cidade desconhecida). split=1 (23/12/2026): o checkout abre com R$ 47,97 à vista em destaque, e não com "12 x de R$ 4,96"
+const CIDADES = { tresarroios: { url: "https://pay.hotmart.com/R108836375E?off=p2lwmorn&checkoutMode=10&split=1", preco: 47 } };   /* 22/12/2026: cada página de cidade recebe só o próprio checkout (gerar-cidades.py, campo "checkout"); a geral não tem nenhum */
+const GERAL = { url: "https://pay.hotmart.com/R108836375E?off=tezm9qv8&checkoutMode=10&split=1", preco: 47 };   // Turma A (sem cidade ou cidade desconhecida). split=1 (23/12/2026): o checkout abre com R$ 47,00 à vista em destaque, e não com "12 x de R$ 4,86"
 const CID = CIDADES[window.NEM_CIDADE] || GERAL;
 const CHECKOUT_URL = CID.url;
 const PRECO = CID.preco;
