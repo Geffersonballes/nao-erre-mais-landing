@@ -102,6 +102,21 @@ def bloco_gratis(c):
             f'      <p>{escape(txt)}</p>\n      <a class="bt2" data-g-bt href="{escape(wa)}" target="_blank" rel="noopener">{bt}</a>\n    </div>')
 
 
+# Letra do Google sem segurar a tela (24/12/2026): a página aparece com a letra do celular e troca quando a Figtree chega.
+# Só nas cidades com anúncio no ar; para valer nas outras, acrescente a chave aqui.
+LETRA_SEM_ESPERA = {"barradogarcas", "lucas"}
+LINK_LETRA = re.compile(r'<link href="(https://fonts\.googleapis\.com/css2\?family=Figtree[^"]*)" rel="stylesheet">')
+
+
+def letra_sem_espera(html):
+    html, n = LINK_LETRA.subn(
+        r"""<link rel="stylesheet" href="\1" media="print" onload="this.onload=null;this.media='all'">\n"""
+        r"""<noscript><link rel="stylesheet" href="\1"></noscript>""", html)
+    if n != 1:
+        raise SystemExit("não achei (ou achei mais de um) link da letra Figtree no index.html")
+    return html
+
+
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
 
 
@@ -147,6 +162,8 @@ def gerar():
             html = html.replace(marca, valor)
         if "{{" in html.split("<script>/* visita interna")[0] or re.search(r"\{\{[A-Z_]+\}\}", html):
             raise SystemExit("sobrou marcador {{...}} sem preencher na página de " + c["nome"])
+        if chave in LETRA_SEM_ESPERA:
+            html = letra_sem_espera(html)
         destino = RAIZ / c["pasta"] / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8", newline="\n")
