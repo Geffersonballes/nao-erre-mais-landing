@@ -29,7 +29,7 @@ SUB_EDITAL = ("Com o Método Não Erre Mais!, você se prepara para essa parte d
 FAQ_PADRAO = "O curso cobre os 9 temas de Conhecimentos Específicos de Pedagogia listados acima. Compare com o conteúdo programático do seu edital."
 CIDADES = {
     "barradogarcas": {"pasta": "barra-do-garcas", "nome": "Barra do Garças", "uf": "MT", "prova": "31/01/2027", "checkout": "iiafweaf", "wa": "BARRA", "material": "História e Leis do Município", "livro": "historia-leis-barra.webp",
-                      "titulo": "Em Barra do Garças, 40 dos 70 pontos da prova objetiva de professor são de Conhecimentos Específicos.",
+                      "titulo": "Professor(a) Pedagogo(a) em Barra do Garças: Específicos valem 40 dos 70 pontos da prova objetiva",
                       "sub": SUB_EDITAL,
                       "edital": ["Inscrições até <b>07/01/2027</b>.",
                                  "<b>254 vagas</b> imediatas de professor: 82 na Educação Infantil e 172 nos Anos Iniciais.",
@@ -42,7 +42,7 @@ CIDADES = {
                               "Abra “Ver os assuntos de cada tema” e compare com o edital do seu cargo. Se não servir, você tem 7 dias para pedir o dinheiro de volta.")},
     "lucas": {"pasta": "lucas-do-rio-verde", "nome": "Lucas do Rio Verde", "uf": "MT", "prova": "14/02/2027", "checkout": "nkedhhm5", "wa": "LUCAS", "material": "Tendências Pedagógicas",
               "banca": "Selecon",   # banca: já estava no rodapé publicado
-              "titulo": "Em Lucas do Rio Verde, 50 dos 80 pontos da prova objetiva de Professor de Pedagogia são de Conhecimentos Específicos.",
+              "titulo": "Professor(a) de Pedagogia em Lucas do Rio Verde: Específicos valem 50 dos 80 pontos da prova objetiva",
               "sub": SUB_EDITAL,
               "edital": ["Inscrições até <b>20/01/2027</b>.",
                          "<b>Cargo:</b> Professor de Pedagogia, 30 horas, vencimento base de <b>R$ 6.255,47</b>. O concurso é para <b>cadastro de reserva</b>.",
