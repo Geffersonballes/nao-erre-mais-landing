@@ -291,3 +291,4 @@ Definidos em `.claude/agents/` e orquestrados pela sessão principal (regras no 
 | 2026-12-24 | Pedido do Romário: vídeo da seção "Como é por dentro do curso" trocado nas 9 páginas: sai 6uYbk7lEt1Q, entra j41GggM1keU ("Sem falar de Tendências", não listado). Hospedados para o Meta: cr-ap7x/Video_LUBA_v2_9x16.mp4 e Capa_LUBA_v2_9x16.jpg (podem sair depois que o Meta importar). |
 | 2026-12-24 | Pedido do Romário: título da seção do vídeo passa de "Como é por dentro do curso" para "Conheça o curso" nas 9 páginas. |
 | 2026-12-24 | Com OK do Romário: Video_LUBA_v2_9x16.mp4 e Capa_LUBA_v2_9x16.jpg saíram de cr-ap7x/ (o Meta já importou; originais em NaoErreMais/meta_ads/video_luba/). |
+| 2026-12-24 | Pedido do Romário: capa do vídeo (tour_capa.jpg) passa a ser a foto do próprio vídeo j41GggM1keU (quadro aos 35 s), no lugar da capa com cara de IA; src com ?v=20261224 nas 9 páginas. Antiga guardada em NaoErreMais/meta_ads/capa_video_landing/tour_capa_antiga.jpg. |
