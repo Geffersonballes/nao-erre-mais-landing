@@ -238,7 +238,7 @@ fbq('track','PageView');
         <p class="bt-nota">7 dias de garantia · acesso na hora pelo celular</p>
       </div>
     </div>
-    <!-- TOUR: vídeo "Método Não Erre Mais! por dentro" (YouTube ENGAJADAMENTE, 6uYbk7lEt1Q); o player só carrega no clique -->
+    <!-- TOUR: vídeo "Sem falar de Tendências" (YouTube ENGAJADAMENTE, j41GggM1keU; trocado em 24/12/2026); o player só carrega no clique -->
     <div id="tour">
       <p class="tour-tit">Como é por dentro do curso</p>
       <button class="tour-v" id="tourV" type="button" aria-label="Assistir: Método Não Erre Mais! por dentro (1 minuto)">
@@ -521,7 +521,7 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
   b.addEventListener('click', () => {
     if (b.querySelector('iframe')) return;
     const f = document.createElement('iframe');
-    f.src = 'https://www.youtube-nocookie.com/embed/6uYbk7lEt1Q?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+    f.src = 'https://www.youtube-nocookie.com/embed/j41GggM1keU?autoplay=1&rel=0&modestbranding=1&playsinline=1';
     f.title = 'Método Não Erre Mais! por dentro'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     b.innerHTML = ''; b.appendChild(f); b.style.cursor = 'default';
     try { if (window.clarity) clarity('event', 'tour_play'); } catch (e) {}
