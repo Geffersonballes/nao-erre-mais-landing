@@ -117,8 +117,9 @@ def letra_sem_espera(html):
     return html
 
 
-# Pagamento da Hotmart dentro da página (26/12/2026): só nas cidades com anúncio. Para desligar, tire a chave daqui e rode de novo.
-PAGAR_NA_PAGINA = {"barradogarcas", "lucas"}
+# Pagamento da Hotmart dentro da página: DESLIGADO em 26/12/2026. O modo embutido da Hotmart esconde o order bump.
+# Não religar cidade aqui sem o order bump aparecer (conferir-order-bump.py, na pasta do cliente).
+PAGAR_NA_PAGINA = set()
 
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
 
