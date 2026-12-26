@@ -117,6 +117,9 @@ def letra_sem_espera(html):
     return html
 
 
+# Pagamento da Hotmart dentro da página (26/12/2026): só nas cidades com anúncio. Para desligar, tire a chave daqui e rode de novo.
+PAGAR_NA_PAGINA = {"barradogarcas", "lucas"}
+
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
 
 
@@ -147,6 +150,12 @@ def gerar():
             html = html.replace("[[EDITAL]]", "").replace("[[/EDITAL]]", "")
         else:
             html = re.sub(r"\[\[EDITAL\]\].*?\[\[/EDITAL\]\]\s*", "", html, flags=re.S)
+        if chave in PAGAR_NA_PAGINA:
+            html = html.replace("[[PAGAR]]", "").replace("[[/PAGAR]]", "")
+            passo = "<li>Você toca no botão e o pagamento da Hotmart abre aqui mesmo, nesta página.</li>"
+        else:
+            html = re.sub(r"\[\[PAGAR\]\].*?\[\[/PAGAR\]\]\s*", "", html, flags=re.S)
+            passo = "<li>Você toca no botão e vai para a Hotmart, a plataforma de pagamento.</li>"
         d, m, a = c["prova"].split("/")
         extra = "\n    ".join(f"<p>{linha}</p>" for linha in c.get("edital", []))
         banca = f"a banca {c['banca']}" if c.get("banca") else "a banca organizadora do concurso"
@@ -155,7 +164,7 @@ def gerar():
             raise SystemExit("não achei o marcador /*CHECKOUT_CIDADE*/ no index.html")
         html = html.replace("/*CHECKOUT_CIDADE*/", f'{chave}: {{ url: "{HOTMART.format(c["checkout"])}", preco: 47 }}')
         titulo = c.get("titulo") or f"Conhecimentos Específicos e legislação educacional para o concurso de {c['nome']} com apostila, simulado online e vídeos curtos."
-        for marca, valor in (("{{GRATIS}}", bloco_gratis(c)), ("{{TITULO}}", escape(titulo, quote=False)),
+        for marca, valor in (("{{PASSO_1}}", passo), ("{{GRATIS}}", bloco_gratis(c)), ("{{TITULO}}", escape(titulo, quote=False)),
                              ("{{SUB}}", escape(c.get("sub") or SUB_PADRAO, quote=False)), ("{{FAQ_SERVE}}", escape(c.get("faq") or FAQ_PADRAO, quote=False)),
                              ("{{NOME}}", c["nome"]), ("{{UF}}", c["uf"]), ("{{PROVA}}", c["prova"]),
                              ("{{PROVA_ISO}}", f"{a}-{m}-{d}"), ("{{BANCA}}", banca), ("{{EDITAL_EXTRA}}", extra)):
