@@ -203,6 +203,43 @@ footer .leve{color:#DDE2F2}
   #oferta{padding:36px 40px}
   #oferta h2{font-size:1.9rem}
 }
+/*[[DENTRO]]
+.compra .bt-nota b{white-space:nowrap}
+.dentro h2{font-size:1.45rem;margin-bottom:14px}
+.dentro-grade{display:grid;gap:22px}
+.dentro-rot{font-weight:700;color:var(--azul);margin-bottom:8px;line-height:1.35}
+.dentro figure{margin:0}
+.dentro figure img{width:100%;border:1px solid var(--borda);border-radius:12px}
+.dentro figcaption{margin-top:8px;font-size:1rem;line-height:1.45;color:var(--sec)}
+.questao{border:2px solid var(--azul);border-radius:14px;background:var(--branco);padding:16px}
+.questao .enun{line-height:1.5}
+.questao .enun + .enun{margin-top:10px;font-weight:600}
+.questao fieldset{border:0;margin-top:12px;min-width:0}
+.questao input{position:absolute;opacity:0;width:1px;height:1px}
+.questao label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid #CFC7B4;border-radius:12px;background:var(--branco);line-height:1.3;cursor:pointer}
+.questao label + input + label{margin-top:8px}
+.questao label i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F3EBDD;color:var(--azul);font-style:normal;font-weight:800;font-size:1rem}
+.questao input:focus-visible + label{outline:3px solid var(--link);outline-offset:2px}
+.questao input:checked + label{background:#FBE3E1;border-color:#C2352B}
+.questao input:checked + label i{background:#C2352B;color:#fff}
+.questao fieldset:has(input:checked) label.certa{background:#E3F2E8;border-color:var(--verde)}
+.questao fieldset:has(input:checked) label.certa i{background:var(--verde);color:#fff}
+.questao .retorno{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#F3F5FB;border-left:5px solid var(--azul);line-height:1.5}
+.questao input:checked ~ .retorno{display:block}
+.questao .retorno b{color:var(--azul)}
+.questao .acertou,.questao .errou{display:none}
+.questao #q-c:checked ~ .retorno .acertou{display:inline}
+.questao input:not(#q-c):checked ~ .retorno .errou{display:inline}
+.questao .pag{display:block;margin-top:8px;font-size:1rem;color:var(--sec)}
+.nao-cobre{margin-top:20px;padding:14px 16px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo);line-height:1.5}
+.nao-cobre b{color:var(--azul)}
+.valor .extra{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--azul);border-radius:10px;line-height:1.45}
+@media (min-width:900px){
+  .dentro{grid-column:1/-1;grid-row:2}
+  .dentro + #tour{grid-column:2;grid-row:1}
+  .dentro-grade{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+}
+[[/DENTRO]]*/
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>/* visita interna (dono, professor, equipe): abrir uma vez com ?interno=1 marca o aparelho e a página deixa de contar a visita no Clarity, no Google Ads e nos Pixels da Meta; ?interno=0 desmarca */
@@ -248,6 +285,33 @@ fbq('track','PageView');
         <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>7 dias de garantia · acesso na hora pelo celular</p>
       </div>
     </div>
+    <!--CIDADE[[DENTRO]]<div class="dentro" id="por-dentro">
+      <h2>Veja o curso por dentro</h2>
+      <div class="dentro-grade">
+        <div>
+          <p class="dentro-rot">Uma questão do simulado. Mais de uma alternativa parece certa. Qual você marca?</p>
+          <div class="questao" id="questao">
+            <p class="enun" id="q-enun">Um professor aplica uma prova no fim do bimestre, lança as notas no boletim e, na semana seguinte, usa os erros mais frequentes para retomar o conteúdo com a turma.</p>
+            <p class="enun">Sobre essa situação, é correto afirmar que:</p>
+            <fieldset aria-describedby="q-enun">
+              <input type="radio" name="q" id="q-a"><label for="q-a"><i>A</i>a prova foi exclusivamente somativa, por ter sido aplicada no fim do bimestre</label>
+              <input type="radio" name="q" id="q-b"><label for="q-b"><i>B</i>não houve avaliação, apenas verificação</label>
+              <input type="radio" name="q" id="q-c"><label for="q-c" class="certa"><i>C</i>a prova cumpriu também função formativa, pois seus resultados orientaram a retomada do ensino</label>
+              <input type="radio" name="q" id="q-d"><label for="q-d"><i>D</i>a prova foi diagnóstica, por ter gerado nota</label>
+              <div class="retorno" aria-live="polite">
+                <p><b class="acertou">Acertou! </b><b class="errou">Não foi dessa vez! A resposta é a C. </b>A prova gerou nota (somativa), mas ao orientar a retomada do conteúdo também cumpriu função formativa. Quem define é o uso do resultado.</p>
+                <span class="pag">No curso, o simulado explica cada resposta, como aqui.</span>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <figure>
+          <p class="dentro-rot">Um trecho da apostila:</p>
+          <img src="img/curso/apostila-tendencias.webp" width="1000" height="565" decoding="async" alt="Trecho da apostila de Tendências Pedagógicas, capítulo 1, Liberais x Progressistas. Pegadinha clássica: aluno ativo não é sinônimo de progressista. A Escola Nova e a Não-Diretiva centram-se no aluno e continuam sendo liberais. O que define o grupo é a crítica social, não o protagonismo do aluno.">
+          <figcaption>Tema Tendências Pedagógicas. Cada um dos 9 temas tem a sua apostila em PDF.</figcaption>
+        </figure>
+      </div>
+    </div>[[/DENTRO]]/CIDADE-->
     <!-- TOUR: vídeo do professor sem a promoção de Natal e com cenas da área de membros (26/12/2026). Fica no próprio site (video/curso-720.mp4 no celular, curso-1080.mp4 na tela grande); só carrega no toque. Antes: YouTube j41GggM1keU, que fala em Natal. -->
     <div id="tour">
       <p class="tour-tit">Antes de pagar um cursinho, assista a este vídeo</p>
@@ -385,6 +449,7 @@ fbq('track','PageView');
           <li><b>Legislação Educacional</b><span>CF/88 (arts. 205 a 214), financiamento e Fundeb, LDB, etapas e modalidades, novo PNE 2026–2036</span></li>
         </ul>
       </details>
+      <!--CIDADE{{NAO_COBRE}}/CIDADE-->
       <div class="valor" id="preco">
         <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 foi o preço de lançamento até 23/12/2026, quando o Romário mudou para R$ 47,97 na Hotmart; centavos pedidos em 22/12. 23/12, 18h42: o riscado passou de R$ 197 para R$ 97 (Gefferson: "e o preço é de 97 por 47"), que foi o preço cobrado de verdade até 23/12. 23/12 à noite: R$ 47,00 na Hotmart (Gefferson: "mude voce na hotmart") -->
         <!-- 23/12/2026: os botões da página descem até aqui (#preco), com o botão de compra na mesma tela; preço escrito como o checkout mostra (R$ 47,00 à vista; 12 x de R$ 4,86 = R$ 58,32, conferido nos checkouts de Barra e de Lucas em 23/12). Se a Hotmart mudar os juros, mude aqui. -->
@@ -394,6 +459,7 @@ fbq('track','PageView');
         <p class="preco">R$ 47,00 <small>à vista</small></p>
         <p class="ou">no Pix ou no cartão em 1 vez</p>
         <p class="parc">Se preferir parcelar: até 12 vezes de R$ 4,86 no cartão. Com os juros da Hotmart, o total fica em R$ 58,32.</p>
+        <!--CIDADE{{EXTRA}}/CIDADE-->
         <a class="bt cta" href="#preco">Quero ser aprovado</a>
         <p class="bt-nota">7 dias de garantia: não gostou, a Hotmart devolve 100%.</p>
       </div>
@@ -552,6 +618,9 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
     } catch (e) { ir(); }
   });
 });
+/*[[DENTRO]]
+document.querySelectorAll('#questao input').forEach(i => i.addEventListener('change', () => { if (window.__nemQ) return; window.__nemQ = true; try { if (window.clarity) clarity('event', i.id === 'q-c' ? 'questao_certa' : 'questao_errada'); } catch (e) {} }));
+[[/DENTRO]]*/
 /* tour em vídeo: troca a capa pelo vídeo só quando a pessoa toca */
 (() => {
   const b = document.getElementById('tourV'); if (!b) return;

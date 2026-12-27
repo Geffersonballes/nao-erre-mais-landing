@@ -204,6 +204,41 @@ footer .leve{color:#DDE2F2}
   #oferta{padding:36px 40px}
   #oferta h2{font-size:1.9rem}
 }
+.compra .bt-nota b{white-space:nowrap}
+.dentro h2{font-size:1.45rem;margin-bottom:14px}
+.dentro-grade{display:grid;gap:22px}
+.dentro-rot{font-weight:700;color:var(--azul);margin-bottom:8px;line-height:1.35}
+.dentro figure{margin:0}
+.dentro figure img{width:100%;border:1px solid var(--borda);border-radius:12px}
+.dentro figcaption{margin-top:8px;font-size:1rem;line-height:1.45;color:var(--sec)}
+.questao{border:2px solid var(--azul);border-radius:14px;background:var(--branco);padding:16px}
+.questao .enun{line-height:1.5}
+.questao .enun + .enun{margin-top:10px;font-weight:600}
+.questao fieldset{border:0;margin-top:12px;min-width:0}
+.questao input{position:absolute;opacity:0;width:1px;height:1px}
+.questao label{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border:1px solid #CFC7B4;border-radius:12px;background:var(--branco);line-height:1.3;cursor:pointer}
+.questao label + input + label{margin-top:8px}
+.questao label i{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#F3EBDD;color:var(--azul);font-style:normal;font-weight:800;font-size:1rem}
+.questao input:focus-visible + label{outline:3px solid var(--link);outline-offset:2px}
+.questao input:checked + label{background:#FBE3E1;border-color:#C2352B}
+.questao input:checked + label i{background:#C2352B;color:#fff}
+.questao fieldset:has(input:checked) label.certa{background:#E3F2E8;border-color:var(--verde)}
+.questao fieldset:has(input:checked) label.certa i{background:var(--verde);color:#fff}
+.questao .retorno{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:#F3F5FB;border-left:5px solid var(--azul);line-height:1.5}
+.questao input:checked ~ .retorno{display:block}
+.questao .retorno b{color:var(--azul)}
+.questao .acertou,.questao .errou{display:none}
+.questao #q-c:checked ~ .retorno .acertou{display:inline}
+.questao input:not(#q-c):checked ~ .retorno .errou{display:inline}
+.questao .pag{display:block;margin-top:8px;font-size:1rem;color:var(--sec)}
+.nao-cobre{margin-top:20px;padding:14px 16px;border:1px solid var(--borda);border-radius:12px;background:var(--fundo);line-height:1.5}
+.nao-cobre b{color:var(--azul)}
+.valor .extra{margin:16px 0 0;padding:10px 14px;border:1px dashed var(--azul);border-radius:10px;line-height:1.45}
+@media (min-width:900px){
+  .dentro{grid-column:1/-1;grid-row:2}
+  .dentro + #tour{grid-column:2;grid-row:1}
+  .dentro-grade{grid-template-columns:1.05fr .95fr;gap:48px;align-items:start}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 <script>/* visita interna (dono, professor, equipe): abrir uma vez com ?interno=1 marca o aparelho e a página deixa de contar a visita no Clarity, no Google Ads e nos Pixels da Meta; ?interno=0 desmarca */
@@ -229,7 +264,7 @@ fbq('track','PageView');
 <!-- Revisão de 21/12/2026 (tema claro). Trechos que mudam por cidade: o que está entre os marcadores GERAL aparece só na página geral; o que está dentro do comentário que começa com CIDADE vira conteúdo nas páginas de cidade (gerar-cidades.py preenche nome, UF, data da prova, banca e dados extras do edital). Edite sempre aqui e rode o gerador. -->
 
 
-<div class="faixa">Concurso de Lucas do Rio Verde - MT · Prova em 14/02/2027 <span class="dias" data-prova="2027-02-14"></span></div>
+<div class="faixa">Concurso de Lucas do Rio Verde - MT · Prova prevista para 14/02/2027 <span class="dias" data-prova="2027-02-14"></span></div>
 
 <main>
 <!-- PRIMEIRA DOBRA -->
@@ -242,11 +277,38 @@ fbq('track','PageView');
       <p class="sub">Com o Método Não Erre Mais!, você se prepara para essa parte da prova: são 9 temas de Pedagogia e legislação educacional, em vídeos com menos de 5 minutos que mostram a troca de palavra que a banca usa, e simulado que aponta onde você ainda erra.</p>
       <div class="prof-mini">
         <img src="/img/professor-romario.webp?v=1" alt="" width="640" height="786" decoding="async">
-        <div><b>Prof. Romário Costa</b></div>
+        <div><b>Prof. Romário Costa</b><span>Formador de professores na rede municipal de Sapezal (MT)</span></div>
       </div>
       <div class="compra">
-        <a class="bt" href="#preco" data-ev="cta_topo">Quero ser aprovado</a>
-        <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>7 dias de garantia · acesso na hora pelo celular</p>
+        <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_topo">Quero ser aprovado</a>
+        <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart<br>7 dias de garantia · acesso na hora pelo celular</p>
+      </div>
+    </div>
+    <div class="dentro" id="por-dentro">
+      <h2>Veja o curso por dentro</h2>
+      <div class="dentro-grade">
+        <div>
+          <p class="dentro-rot">Uma questão do simulado. Mais de uma alternativa parece certa. Qual você marca?</p>
+          <div class="questao" id="questao">
+            <p class="enun" id="q-enun">Um professor aplica uma prova no fim do bimestre, lança as notas no boletim e, na semana seguinte, usa os erros mais frequentes para retomar o conteúdo com a turma.</p>
+            <p class="enun">Sobre essa situação, é correto afirmar que:</p>
+            <fieldset aria-describedby="q-enun">
+              <input type="radio" name="q" id="q-a"><label for="q-a"><i>A</i>a prova foi exclusivamente somativa, por ter sido aplicada no fim do bimestre</label>
+              <input type="radio" name="q" id="q-b"><label for="q-b"><i>B</i>não houve avaliação, apenas verificação</label>
+              <input type="radio" name="q" id="q-c"><label for="q-c" class="certa"><i>C</i>a prova cumpriu também função formativa, pois seus resultados orientaram a retomada do ensino</label>
+              <input type="radio" name="q" id="q-d"><label for="q-d"><i>D</i>a prova foi diagnóstica, por ter gerado nota</label>
+              <div class="retorno" aria-live="polite">
+                <p><b class="acertou">Acertou! </b><b class="errou">Não foi dessa vez! A resposta é a C. </b>A prova gerou nota (somativa), mas ao orientar a retomada do conteúdo também cumpriu função formativa. Quem define é o uso do resultado.</p>
+                <span class="pag">No curso, o simulado explica cada resposta, como aqui.</span>
+              </div>
+            </fieldset>
+          </div>
+        </div>
+        <figure>
+          <p class="dentro-rot">Um trecho da apostila:</p>
+          <img src="/img/curso/apostila-tendencias.webp" width="1000" height="565" decoding="async" alt="Trecho da apostila de Tendências Pedagógicas, capítulo 1, Liberais x Progressistas. Pegadinha clássica: aluno ativo não é sinônimo de progressista. A Escola Nova e a Não-Diretiva centram-se no aluno e continuam sendo liberais. O que define o grupo é a crítica social, não o protagonismo do aluno.">
+          <figcaption>Tema Tendências Pedagógicas. Cada um dos 9 temas tem a sua apostila em PDF.</figcaption>
+        </figure>
       </div>
     </div>
     <!-- TOUR: vídeo do professor sem a promoção de Natal e com cenas da área de membros (26/12/2026). Fica no próprio site (video/curso-720.mp4 no celular, curso-1080.mp4 na tela grande); só carrega no toque. Antes: YouTube j41GggM1keU, que fala em Natal. -->
@@ -293,12 +355,13 @@ fbq('track','PageView');
   <div class="col">
     <h2>Como você estuda cada tema</h2>
     <ol class="passos">
-      <li><b>Assista aos vídeos.</b> Cada um mostra uma troca de palavra da banca.</li>
+      <li><b>Assista aos vídeos.</b> Eles mostram as pegadinhas e as trocas de palavra que confundem na hora da questão.</li>
       <li><b>Leia a apostila do tema,</b> em PDF.</li>
       <li><b>Faça o simulado.</b> Ele explica cada resposta e mostra onde você ainda erra.</li>
     </ol>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_meio">Quero ser aprovado</a>
+      <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_meio">Quero ser aprovado</a>
+      <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart, com Pix ou cartão<br>7 dias de garantia</p>
     </div>
   </div>
 </section>
@@ -306,7 +369,7 @@ fbq('track','PageView');
 <section id="edital">
   <div class="col">
     <h2>Concurso de Lucas do Rio Verde - MT</h2>
-    <p class="edital-data"><b>Data da prova:</b> 14/02/2027 <span class="dias-txt" data-prova="2027-02-14" data-par="1"></span></p>
+    <p class="edital-data"><b>Data prevista da prova:</b> 14/02/2027 <span class="dias-txt" data-prova="2027-02-14" data-par="1"></span></p>
     <p>Inscrições até <b>20/01/2027</b>.</p>
     <p><b>Cargo:</b> Professor de Pedagogia, 30 horas, vencimento base de <b>R$ 6.255,47</b>. O concurso é para <b>cadastro de reserva</b>.</p>
     <p>A prova objetiva tem 40 questões e vale 80 pontos. Conhecimentos Específicos são 25 questões de 2 pontos cada: <b>50 dos 80 pontos</b>.</p>
@@ -343,16 +406,17 @@ fbq('track','PageView');
         <img class="relato-print" src="/img/relatos/hotmart-jholiana-1.webp" alt="Print do comentário na aula Hardware, Software e Windows, na Hotmart" width="668" height="92" loading="lazy" decoding="async">
         <blockquote style="margin-top:16px">“Os exemplos ajudaram a fixar o conteúdo.”</blockquote>
         <img class="relato-print" src="/img/relatos/hotmart-jholiana-2.webp" alt="Print do comentário na aula Interpretação de Texto, na Hotmart" width="668" height="92" loading="lazy" decoding="async">
-        <figcaption>Jholiana S., aluna, em aulas de Informática e de Português do método (Hotmart).</figcaption>
+        <figcaption>Jholiana S., aluna, em aulas de Informática e de Português do professor (Hotmart). Essas matérias não fazem parte deste curso.</figcaption>
       </figure>
     </div>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_relatos">Quero ser aprovado</a>
+      <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_relatos">Quero ser aprovado</a>
+      <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart, com Pix ou cartão<br>7 dias de garantia</p>
     </div>
   </div>
 </section>
 
-<!-- OFERTA: só o botão daqui (a.cta) vai ao checkout da Hotmart; os outros botões da página descem até aqui -->
+<!-- OFERTA: todos os botões verdes (a.cta) abrem o checkout da Hotmart desde 27/12/2026 -->
 <section id="oferta-sec">
   <div class="col">
     <div id="oferta">
@@ -388,6 +452,7 @@ fbq('track','PageView');
           <li><b>Legislação Educacional</b><span>CF/88 (arts. 205 a 214), financiamento e Fundeb, LDB, etapas e modalidades, novo PNE 2026–2036</span></li>
         </ul>
       </details>
+      <p class="nao-cobre"><b>O que este curso não cobre:</b> Português (é um curso à parte, veja abaixo do preço), Legislação da Administração Pública e redação. Dos Conhecimentos Específicos, entram os 9 temas acima. Não têm tema próprio: gestão da sala de aula e mediação de conflitos.</p>
       <div class="valor" id="preco">
         <!-- 22/12/2026: preço de antes R$ 197 (Gefferson confirmou: "Já vendemos a 197"); R$ 97 foi o preço de lançamento até 23/12/2026, quando o Romário mudou para R$ 47,97 na Hotmart; centavos pedidos em 22/12. 23/12, 18h42: o riscado passou de R$ 197 para R$ 97 (Gefferson: "e o preço é de 97 por 47"), que foi o preço cobrado de verdade até 23/12. 23/12 à noite: R$ 47,00 na Hotmart (Gefferson: "mude voce na hotmart") -->
         <!-- 23/12/2026: os botões da página descem até aqui (#preco), com o botão de compra na mesma tela; preço escrito como o checkout mostra (R$ 47,00 à vista; 12 x de R$ 4,86 = R$ 58,32, conferido nos checkouts de Barra e de Lucas em 23/12). Se a Hotmart mudar os juros, mude aqui. -->
@@ -396,8 +461,9 @@ fbq('track','PageView');
         <p class="rot">Preço de lançamento</p>
         <p class="preco">R$ 47,00 <small>à vista</small></p>
         <p class="ou">no Pix ou no cartão em 1 vez</p>
-        <p class="parc">Se preferir parcelar: até 12 vezes de R$ 4,86 no cartão. Com os juros da Hotmart, o total fica em R$ 58,32.</p>
-        <a class="bt cta" href="#preco">Quero ser aprovado</a>
+        <p class="parc">Se preferir parcelar: até 12 vezes de R$&nbsp;4,86 no cartão. Com os juros da Hotmart, o total fica em R$ 58,32.</p>
+        <p class="extra"><b>Precisa de Português?</b> É um curso à parte: + R$ 27,97. Na tela de pagamento, desça até “Aproveite e compre junto” e, no quadro “Língua Portuguesa”, toque em “Adicionar produto”.</p>
+        <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1">Quero ser aprovado</a>
         <p class="bt-nota">7 dias de garantia: não gostou, a Hotmart devolve 100%.</p>
       </div>
       </div>
@@ -424,7 +490,7 @@ fbq('track','PageView');
     <h2>Perguntas frequentes</h2>
     <div class="faq">
       
-      <details open><summary>Serve para o concurso de Lucas do Rio Verde?</summary><p>Serve para a parte de Conhecimentos Específicos, que vale 50 dos 80 pontos da prova objetiva. Os 9 temas tratam de Pedagogia e de legislação educacional. O curso não cobre Português, a Legislação da Administração Pública nem a redação, e parte do conteúdo do cargo também fica fora. Abra “Ver os assuntos de cada tema” e compare com o edital. Se não servir, você tem 7 dias para pedir o dinheiro de volta.</p></details>
+      <details open><summary>Serve para o concurso de Lucas do Rio Verde?</summary><p>Serve para a parte de Conhecimentos Específicos, que vale 50 dos 80 pontos da prova objetiva. Os 9 temas tratam de Pedagogia e de legislação educacional. O curso não cobre Português, a Legislação da Administração Pública nem a redação. Gestão da sala de aula e mediação de conflitos não têm tema próprio no curso. Abra “Ver os assuntos de cada tema” e compare com o edital. Se não servir, você tem 7 dias para pedir o dinheiro de volta.</p></details>
       <details open><summary>Não sou boa com tecnologia, vou conseguir?</summary><p>Se você usa o WhatsApp e assiste a vídeos no celular, consegue.</p></details>
       <details><summary>Como recebo o acesso?</summary><p>Ele chega no e-mail que você informar na compra.</p></details>
       <details><summary>Já comprei curso e não terminei. E agora?</summary><p>Aqui dá para estudar um tema de cada vez, e o simulado mostra o que falta revisar. Você tem 7 dias para ver se o formato serve para você.</p></details>
@@ -432,9 +498,9 @@ fbq('track','PageView');
     </div>
     <div class="gratis com-img" id="gratis">
       <img class="gratis-img" src="/img/amostra-livro.webp" width="391" height="617" loading="lazy" decoding="async" alt="Apostila do tema Tendências Pedagógicas, do Método Não Erre Mais">
-      <span class="gratis-selo">AMOSTRA GRÁTIS · 3 DIAS</span>
+      <span class="gratis-selo">AMOSTRA GRÁTIS</span>
       <h3>Amostra grátis: o tema Tendências Pedagógicas</h3>
-      <p>É um dos 9 temas do curso. Entre e veja por dentro: aulas em vídeo, mapa mental, apostila e o clipe musical. Acesso por 3 dias. Chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
+      <p>É um dos 9 temas do curso. Entre e veja por dentro: aulas em vídeo, mapa mental, apostila e o clipe musical. O acesso chega no seu WhatsApp, e por lá você também tira suas dúvidas.</p>
       <a class="bt2" data-g-bt href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20a%20amostra%20gr%C3%A1tis%20de%20Tend%C3%AAncias%20Pedag%C3%B3gicas%20da%20turma%20de%20Lucas%20do%20Rio%20Verde%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-LUCAS" target="_blank" rel="noopener">🎁 Quero a amostra grátis</a>
     </div>
     
@@ -446,7 +512,8 @@ fbq('track','PageView');
   <div class="col">
     <h2>Estude certo. Pare de errar.</h2>
     <div class="compra">
-      <a class="bt" href="#preco" data-ev="cta_fim">Quero ser aprovado</a>
+      <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_fim">Quero ser aprovado</a>
+      <p class="bt-nota"><b>R$ 47,00 à vista</b> ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart, com Pix ou cartão<br>7 dias de garantia</p>
     </div>
   </div>
 </section>
@@ -463,7 +530,7 @@ fbq('track','PageView');
 </footer>
 
 <!-- barra fixa de preço: só no celular, só depois dos relatos; o botão desce até a oferta -->
-<div class="barra" id="sticky"><div class="p">R$ 47,00<small>à vista ou<br>12x de R$ 4,86</small></div><a class="bt" href="#preco" data-ev="cta_barra">Quero ser aprovado</a></div>
+<div class="barra" id="sticky"><div class="p">R$ 47,00<small>à vista ou<br>12x de R$ 4,86</small></div><a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_barra">Quero ser aprovado</a></div>
 
 <script>
 /* ===== TROQUE AQUI ===== */
@@ -555,6 +622,7 @@ document.querySelectorAll('a.cta, a.buy').forEach(a => {
     } catch (e) { ir(); }
   });
 });
+document.querySelectorAll('#questao input').forEach(i => i.addEventListener('change', () => { if (window.__nemQ) return; window.__nemQ = true; try { if (window.clarity) clarity('event', i.id === 'q-c' ? 'questao_certa' : 'questao_errada'); } catch (e) {} }));
 /* tour em vídeo: troca a capa pelo vídeo só quando a pessoa toca */
 (() => {
   const b = document.getElementById('tourV'); if (!b) return;
