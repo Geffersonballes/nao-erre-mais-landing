@@ -14,7 +14,7 @@ from urllib.parse import quote
 
 RAIZ = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(RAIZ / "pagina-duvida"))
-import montar  # página "cara de dúvida": Barra e Lucas (27/12/2026)
+import montar  # página "cara de dúvida" (27/12/2026)
 SITE = "https://naoerremais.engajadamente.cloud"
 
 # chave = valor de window.NEM_CIDADE usado pelo script do index.html (checkout, WhatsApp, presente grátis)
@@ -128,6 +128,9 @@ def letra_sem_espera(html):
 # Não religar cidade aqui sem o order bump aparecer (conferir-order-bump.py, na pasta do cliente).
 PAGAR_NA_PAGINA = set()
 
+# Página "cara de dúvida". Para voltar à página anterior: deixe set() aqui e rode o gerador.
+PAGINA_DUVIDA = {"barradogarcas", "lucas"}
+
 # Correções de 27/12/2026 (Gefferson: "faça as correções na página"), só nas cidades com anúncio. Cidade nova: conferir o edital e acrescentar a chave.
 # Todo botão verde abre a página de pagamento da Hotmart (antes, 5 dos 6 só desciam até o preço: em 251 visitas, 21 tocaram e cerca de 5 abriram o pagamento),
 # bloco "Veja o curso por dentro" (questão 3007 do simulado, tema Avaliação, texto igual ao do banco em /teste/; trecho da apostila de Tendências), quem é o professor na primeira tela, o que o curso não cobre e a linha do Português perto do preço, amostra sem o prazo de 3 dias.
@@ -238,8 +241,11 @@ def gerar():
             raise SystemExit("sobrou marcador {{...}} sem preencher na página de " + c["nome"])
         if chave in LETRA_SEM_ESPERA:
             html = letra_sem_espera(html)
-        if chave in montar.CIDADES:
-            html = montar.pagina(html, montar.CIDADES[chave])
+        if chave in PAGINA_DUVIDA:
+            d = montar.CIDADES[chave]
+            if (d["off"], d["prova"], montar.WA, d["cod"]) != (c["checkout"], c["prova"], WHATS, c["wa"]):
+                raise SystemExit(f"{c['nome']}: checkout, data da prova ou WhatsApp diferente entre gerar-cidades.py e pagina-duvida/montar.py")
+            html = montar.pagina(html, d)
         destino = RAIZ / c["pasta"] / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8", newline="\n")

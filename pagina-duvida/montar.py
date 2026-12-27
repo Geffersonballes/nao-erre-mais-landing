@@ -9,6 +9,7 @@ from urllib.parse import quote
 D = "https://naoerremais.engajadamente.cloud"
 PRECO, PARC, TOTAL, DE, EXTRA = "R$ 47,00", "R$ 4,86", "R$ 58,32", "R$ 97,00", "R$ 27,97"
 WA = "556592478366"
+VALOR = PRECO.replace("R$ ", "").replace(",", ".")   # o mesmo preço, no formato do Google e do Meta
 TEMAS = ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática",
          "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"]
 CIDADES = {
@@ -18,7 +19,7 @@ CIDADES = {
         serve="Sim, nos Anos Iniciais: serve para boa parte de Conhecimentos Específicos, matéria que vale",
         cobre=["<b>Ficam de fora em Específicos:</b> as Diretrizes do Ensino Fundamental de 9 anos, tecnologias digitais e convivência escolar.",
                "<b>Também ficam de fora:</b> Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação."],
-        infantil="<p>Só em parte. Entram a BNCC da Educação Infantil, as teorias da aprendizagem, a inclusão e parte das leis da educação. <b>Ficam de fora as Diretrizes da Educação Infantil e a maior parte do conteúdo de creche e pré-escola</b>, como acolhimento, organização dos espaços e cuidados. E nem todos os 9 temas caem para esse cargo. <a class=\"wa\" data-ev=\"duvida_infantil\" href=\"ZAPINFANTIL\">Pergunte no WhatsApp antes de comprar</a>.</p>",
+        infantil="<p>Só em parte. Entram a BNCC da Educação Infantil, as teorias da aprendizagem, a inclusão e parte das leis da educação. <b>Ficam de fora as Diretrizes da Educação Infantil e a maior parte do conteúdo de creche e pré-escola</b>, como acolhimento, organização dos espaços e cuidados. E nem todos os 9 temas caem para esse cargo. <a class=\"wa\" data-ev=\"whatsapp_infantil\" target=\"_blank\" rel=\"noopener\" href=\"ZAPINFANTIL\">Pergunte no WhatsApp antes de comprar</a>.</p>",
         extras="dois cursos à parte, de Português e de Matemática, por " + EXTRA + " cada", perg="E Português e Matemática?", avulso="Português e Matemática são à parte, " + EXTRA + " cada.",
         gratis="material grátis de História e Leis do Município", gratis_art="o", gratis_txt="Não faz parte dos 9 temas, mas mostra como o professor ensina."),
     "lucas": dict(pasta="lucas-do-rio-verde", nome="Lucas do Rio Verde", curto="Lucas do Rio Verde MT", prova="14/02/2027", iso="2027-02-14", off="nkedhhm5", cod="LUCAS",
@@ -39,7 +40,7 @@ def pagina(atual, c):
     link = f"https://pay.hotmart.com/R108836375E?off={c['off']}&checkoutMode=10&split=1"
     url = f"{D}/{c['pasta']}/"
     bt = lambda ev, txt=f"Quero ser aprovado · {PRECO}": f'<a class="bt cta" href="{link}" data-ev="{ev}">{txt}</a>'
-    zap = lambda ev: (f'<a class="bt2 wa" data-ev="{ev}" href="https://wa.me/{WA}?text=' + quote(
+    zap = lambda ev: (f'<a class="bt2 wa" target="_blank" rel="noopener" data-ev="{ev}" href="https://wa.me/{WA}?text=' + quote(
         f"Olá! Vim pela página do Método Não Erre Mais e quero tirar uma dúvida da turma de {c['nome']}. NEM-{c['cod']}") + f'">{ZAP}Tirar dúvida no WhatsApp</a>')
     pede = f"https://wa.me/{WA}?text=" + quote(f"Olá! Quero receber {c['gratis_art']} {c['gratis']} da turma de {c['nome']} e tirar uma dúvida. NEM-MATERIAL-{c['cod']}")
 
@@ -53,7 +54,7 @@ def pagina(atual, c):
         ("gratis", "Isso não tem de graça na internet?",
          "<p>Aula solta tem. Mas mais uma aula não mostra onde você ainda erra. Aqui os 9 temas estão num lugar só, e o simulado explica cada questão.</p>"),
         ("antes", "Posso ver como ele ensina antes de pagar?",
-         f'<p>Pode. <a class="pede" data-ev="bonus_whatsapp" href="{pede}">Peça no WhatsApp {c["gratis_art"]} {c["gratis"]}</a>. Abre na Hotmart, com um cadastro grátis, sem cartão. {c["gratis_txt"]}</p>'),
+         f'<p>Pode. <a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="{pede}">Peça no WhatsApp {c["gratis_art"]} {c["gratis"]}</a>. Abre na Hotmart, com um cadastro grátis, sem cartão. {c["gratis_txt"]}</p>'),
         ("seguro", "É seguro? Por que pede CPF?",
          "<p>Quem recebe o pagamento é a Hotmart, uma empresa que vende cursos pela internet. É ela que pede nome, e-mail, CPF e celular. No WhatsApp, nunca mande senha nem número de cartão: a gente não precisa deles.</p>"),
         ("recebo", "Como eu recebo? E se eu não conseguir entrar?",
@@ -69,14 +70,14 @@ def pagina(atual, c):
          "image": D + "/tour_capa.jpg", "teaches": TEMAS,
          "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": D + "/"},
          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}},
-         "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": url}},
+         "offers": {"@type": "Offer", "price": VALOR, "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": url}},
         {"@type": "VideoObject", "@id": url + "#video", "name": "Prof. Romário Costa fala do Método Não Erre Mais!", "description": "O professor fala do curso e mostra por dentro os temas, as aulas em vídeo, a apostila em PDF e o simulado.",
          "thumbnailUrl": D + "/tour_capa.jpg", "contentUrl": D + "/video/duvida-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"},
         {"@type": "FAQPage", "@id": url + "#duvidas", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": limpo(r)}} for _, q, r in faq]}]}
 
     titulo = f"Concurso {c['curto']}: Pedagogia | Método Não Erre Mais!"
     desc = f"Vai fazer o concurso de professor de {c['nome']} - MT? Curso online de Pedagogia e leis da educação: vídeos curtos, apostila em PDF e simulado. {PRECO}."
-    cab = atual[:atual.index("</head>")]
+    cab = atual[:atual.index("</head>")].replace("edite o index.html) */", "edite pagina-duvida/montar.py) */")
     cab = re.sub(r"<style>[\s\S]*?</style>", lambda m: "<style>\n" + (AQUI / "estilo.css").read_text(encoding="utf-8") + "</style>", cab, count=1)
     cab = re.sub(r"<title>[^<]*</title>", f"<title>{escape(titulo)}</title>", cab)
     cab = re.sub(r'<meta name="description"[^>]*>', f'<meta name="description" content="{escape(desc)}">', cab)
@@ -136,7 +137,7 @@ def pagina(atual, c):
 <!-- 4. O QUE VOCÊ RECEBE -->
 <section id="recebe" class="alt"><div class="col">
   <h2>O que você recebe?</h2>
-  <video class="dentro" src="/video/por-dentro.mp4" poster="/img/por-dentro.jpg" width="960" height="540" muted loop playsinline preload="none" aria-label="Cenas do curso, sem som: os temas, uma aula em vídeo, a apostila em PDF e o simulado"></video>
+  <video class="dentro" src="/video/por-dentro.mp4" poster="/img/por-dentro.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="0" aria-label="Cenas do curso, sem som: os temas, uma aula em vídeo, a apostila em PDF e o simulado"></video>
   <ul class="lista">
     <li><b>9 temas</b> em vídeos curtos, com <b>uma apostila em PDF</b> para cada um</li>
     <li><b>Simulado</b> com mais de 800 questões comentadas</li>
@@ -154,7 +155,7 @@ def pagina(atual, c):
     <span class="tour-play" aria-hidden="true"></span><span class="tour-dur">Ouça o professor · 1 min</span>
   </button>
   <p>É ele quem grava os vídeos do curso. Formado em Tecnologia Educacional pela UFMT.</p>
-  <p class="antes"><a class="pede" data-ev="bonus_whatsapp" href="{pede}">Quer ver antes como ele ensina? Peça {c['gratis_art']} {c['gratis']}</a></p>
+  <p class="antes"><a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="{pede}">Quer ver antes como ele ensina? Peça {c['gratis_art']} {c['gratis']}</a></p>
 </div></section>
 
 <!-- 6. FICOU ALGUMA DÚVIDA? -->
@@ -173,7 +174,7 @@ def pagina(atual, c):
     <p class="de">Custava <s>{DE}</s> até 23/12/2026</p>
     <p class="preco">{PRECO} <small>à vista</small></p>
     <p class="n">No Pix ou no cartão em 1 vez. Em 12x de {PARC} no cartão, o total fica em {TOTAL}, com os juros da Hotmart.</p>
-    <a class="bt cta" href="{link}">Quero ser aprovado · {PRECO}</a>
+    {bt('cta_fim')}
     <p class="n">7 dias para pedir o dinheiro de volta. Se travar para entrar, a gente ajuda no WhatsApp.</p>
     <p class="n">{c['avulso']} Só leva quem quiser.</p>
     {zap('duvida_fim')}
@@ -182,7 +183,7 @@ def pagina(atual, c):
 </main>
 """
     rod = atual[atual.index("<footer>"):atual.index("</footer>") + 9]
-    js = (AQUI / "pagina.js").read_text(encoding="utf-8").replace("{{LINK}}", link)
+    js = (AQUI / "pagina.js").read_text(encoding="utf-8").replace("{{LINK}}", link).replace("{{PRECO}}", f"{float(VALOR):g}")
     fim = f"""{rod}
 <div class="barra" id="sticky"><div class="p">{PRECO}<small>à vista</small></div><a class="bt cta" href="{link}" data-ev="cta_barra">Quero ser aprovado</a></div>
 <script>
@@ -190,5 +191,6 @@ def pagina(atual, c):
 </body>
 </html>
 """
+    corpo = re.sub(r"<!--.*?-->\n?", "", corpo, flags=re.S)   # anotações ficam só aqui, não na página
     corpo, fim = (re.sub(r"R\$ (?=\d)", "R$&nbsp;", x) for x in (corpo, fim))  # o preço nunca quebra de linha
     return cab + corpo + fim

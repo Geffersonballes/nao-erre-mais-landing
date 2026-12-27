@@ -1,5 +1,5 @@
 /* Medição igual à da página atual (mesmos eventos do Meta, Google e Clarity). Nada do conteúdo muda por script. */
-const CHECKOUT_URL = "{{LINK}}", PRECO = 47;
+const CHECKOUT_URL = "{{LINK}}", PRECO = {{PRECO}};
 const marca = ev => { try { if (window.clarity) clarity('event', ev); } catch (e) {} };
 const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
 try { if (window.clarity) { clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); clarity('set', 'pagina', 'cara-de-duvida'); } } catch (e) {}
@@ -36,7 +36,7 @@ document.getElementById('tourV').addEventListener('click', ev => {
   const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
   v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
   v.src = '/video/duvida-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
-  d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d);
+  d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
   v.addEventListener('timeupdate', () => { while (marcos.length && v.duration && v.currentTime / v.duration >= marcos[0][0]) marca(marcos.shift()[1]); });
@@ -46,7 +46,9 @@ document.getElementById('tourV').addEventListener('click', ev => {
 const dentro = document.querySelector('.dentro');
 let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const toca = () => { const p = dentro.play(); if (p && p.catch) p.catch(() => {}); };
-dentro.addEventListener('click', () => { parado = !dentro.paused; parado ? dentro.pause() : toca(); });
+const alterna = () => { parado = !dentro.paused; parado ? dentro.pause() : toca(); };
+dentro.addEventListener('click', alterna);
+dentro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } });
 
 if ('IntersectionObserver' in window) {
   new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !parado ? toca() : dentro.pause()), { threshold: .5 }).observe(dentro);

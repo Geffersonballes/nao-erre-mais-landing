@@ -139,6 +139,8 @@ As duas cidades têm página própria, diferente da raiz e das outras. O `gerar-
 - A página confirma a dor e mostra o curso como a resposta. **Nunca ensina:** sem dica, resposta, lista de conteúdo explicado nem foto legível de aula, apostila ou questão.
 - Botão "Quero ser aprovado · R$ 47,00", sempre para a página da Hotmart, na mesma aba. A frase do Paulo Freire é a terceira da lista.
 - Vídeos `video/duvida-*.mp4` e `video/por-dentro.mp4`: as cenas de aula, apostila e questão ficam desfocadas.
+- **Mudou o preço:** constantes do topo do `montar.py`; o cartão final dos vídeos `duvida-*.mp4` tem R$ 47,00 gravado e precisa ser refeito. **Mudou checkout, data ou WhatsApp:** troque no `gerar-cidades.py` e no `montar.py`; se ficarem diferentes, o gerador para.
+- **Voltar atrás** (pagamento não abre no celular ou os adicionais somem): deixe `PAGINA_DUVIDA = set()` no `gerar-cidades.py`, rode o gerador e publique. Isso traz de volta a página anterior das duas cidades. A orientação antiga, de tirar as cidades de `MELHORIAS_27_12`, sozinha não basta mais.
 - `robots.txt` e `sitemap.xml` na raiz do site; cidade nova anunciada entra no `sitemap.xml`.
 
 ### Páginas fixas por cidade (21/12/2026)
