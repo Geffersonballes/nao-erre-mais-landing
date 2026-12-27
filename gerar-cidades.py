@@ -141,6 +141,10 @@ def um(html, antigo, novo, n=1):
     return html.replace(antigo, novo)
 
 
+AVISO_INFANTIL = ('\n        <p class="bt-nota">Vai para Educação Infantil? '
+                  '<a class="ver-antes" href="#nao-cobre" data-ev="ver_nao_cobre">Veja antes o que o curso não cobre</a></p>')
+
+
 def melhorias(html, chave, c):
     """Liga (Barra e Lucas) ou apaga (outras cidades) as correções de 27/12/2026."""
     marca = re.compile(r"/\*\[\[DENTRO\]\]\n(.*?)\[\[/DENTRO\]\]\*/\n", re.S)   # CSS e script
@@ -154,7 +158,7 @@ def melhorias(html, chave, c):
               "<!-- OFERTA: todos os botões verdes (a.cta) abrem o checkout da Hotmart desde 27/12/2026 -->")
     html = marca.sub(lambda m: m.group(1), html)
     html = bloco.sub(lambda m: "    " + m.group(1) + "\n", html)
-    html = um(html, "{{NAO_COBRE}}", f'<p class="nao-cobre"><b>O que este curso não cobre:</b> {escape(c["nao_cobre"], quote=False)}</p>')
+    html = um(html, "{{NAO_COBRE}}", f'<p class="nao-cobre" id="nao-cobre"><b>O que este curso não cobre:</b> {escape(c["nao_cobre"], quote=False)}</p>')
     html = um(html, "{{EXTRA}}", EXTRA)
     html = um(html, "<div><b>Prof. Romário Costa</b></div>", f"<div><b>Prof. Romário Costa</b><span>{PROF_LINHA}</span></div>")
     pagar = HOTMART.format(c["checkout"])
@@ -171,8 +175,10 @@ def melhorias(html, chave, c):
     html = um(html, "Jholiana S., aluna, em aulas de Informática e de Português do método (Hotmart).",
               "Jholiana S., aluna, em aulas de Informática e de Português do professor (Hotmart). Essas matérias não fazem parte deste curso.")
     html = um(html, "até 12 vezes de R$ 4,86 no cartão", "até 12 vezes de R$&nbsp;4,86 no cartão")   # o valor não quebra no meio
+    # Barra: o botão do topo pula o quadro do que não cobre, e na Educação Infantil falta boa parte do edital
+    aviso = AVISO_INFANTIL if chave == "barradogarcas" else ""
     return um(html, "ou 12x de R$ 4,86<br>7 dias de garantia · acesso na hora pelo celular</p>",
-              "ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart<br>7 dias de garantia · acesso na hora pelo celular</p>")
+              "ou 12x de R$ 4,86<br>O botão abre o pagamento na Hotmart<br>7 dias de garantia · acesso na hora pelo celular</p>" + aviso)
 
 
 BLOCO_CIDADE = re.compile(r"<script>/\* cidade da visita.*?</script>", re.S)
