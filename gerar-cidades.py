@@ -8,10 +8,13 @@ Cidade nova: acrescente em CIDADES abaixo (com checkout, código do WhatsApp e m
 """
 import pathlib
 import re
+import sys
 from html import escape
 from urllib.parse import quote
 
 RAIZ = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(RAIZ / "pagina-duvida"))
+import montar  # página "cara de dúvida": Barra e Lucas (27/12/2026)
 SITE = "https://naoerremais.engajadamente.cloud"
 
 # chave = valor de window.NEM_CIDADE usado pelo script do index.html (checkout, WhatsApp, presente grátis)
@@ -235,6 +238,8 @@ def gerar():
             raise SystemExit("sobrou marcador {{...}} sem preencher na página de " + c["nome"])
         if chave in LETRA_SEM_ESPERA:
             html = letra_sem_espera(html)
+        if chave in montar.CIDADES:
+            html = montar.pagina(html, montar.CIDADES[chave])
         destino = RAIZ / c["pasta"] / "index.html"
         destino.parent.mkdir(exist_ok=True)
         destino.write_text(html, encoding="utf-8", newline="\n")
