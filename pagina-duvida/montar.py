@@ -30,9 +30,9 @@ CIDADES = {
         gratis="amostra grátis de Tendências Pedagógicas", gratis_art="a", convite="Amostra grátis no WhatsApp: Tendências Pedagógicas"),
 }
 FOTOS = [   # telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
-    ("1-apostilas", "9 apostilas em PDF, uma por tema", "Capas das 9 apostilas do curso: " + "; ".join(TEMAS)),
-    ("2-por-dentro", "Por dentro da apostila", "Duas páginas da apostila de Tendências Pedagógicas e a explicação: caixas vermelhas mostram as confusões que mais derrubam candidatos"),
+    ("2-por-dentro", "Por dentro da apostila", "Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)"),
     ("3-questao", "Qual você marcaria?", "Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas"),
+    ("1-apostilas", "9 apostilas em PDF, uma por tema", "Capas das 9 apostilas do curso: " + "; ".join(TEMAS)),
     ("4-aula", "Vídeos de cerca de 3 minutos", "Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?"),
     ("5-simuladao", "Simuladão de 30 questões", "Tela da questão 1 de 30 do Simuladão"),
 ]
@@ -70,7 +70,7 @@ def pagina(atual, c):
          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}},
          "offers": {"@type": "Offer", "price": VALOR, "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": url}},
         {"@type": "VideoObject", "@id": url + "#video", "name": "Prof. Romário Costa fala do Método Não Erre Mais!", "description": "O professor fala do curso e mostra por dentro os temas, as aulas em vídeo, a apostila em PDF e o simulado.",
-         "thumbnailUrl": D + "/tour_capa.jpg", "contentUrl": D + "/video/curso-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"},
+         "thumbnailUrl": D + "/tour_capa.jpg", "contentUrl": D + "/video/curso2-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"},
         {"@type": "FAQPage", "@id": url + "#duvidas", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": limpo(r)}} for _, q, r in faq]}]}
 
     titulo = f"Concurso {c['curto']}: Pedagogia | Método Não Erre Mais!"
@@ -100,6 +100,7 @@ def pagina(atual, c):
   </div>
   <div class="compra">
     {bt('cta_topo')}
+    <img class="capas" src="/img/material/capas-fila.webp" width="1056" height="156" alt="As 9 apostilas do curso" decoding="async">
     <p class="oque"><b>Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
     <p class="gar">7 dias para pedir o dinheiro de volta.</p>
   </div>

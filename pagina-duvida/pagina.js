@@ -33,7 +33,7 @@ document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggl
 document.getElementById('tourV').addEventListener('click', ev => {
   const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
   v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
-  v.src = '/video/curso-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
+  v.src = '/video/curso2-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
   d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
