@@ -95,12 +95,12 @@ def pagina(atual, c):
 <section class="topo"><div class="col">
   <h1>Professor(a) Pedagogo(a), você estuda e, na prova, mistura tudo?</h1>
   <div class="dupla">
-    <p class="sub">Às vezes, só um detalhe separa a certa da errada. O Método Não Erre Mais! mostra qual é.</p>
+    <div class="diz"><p class="sub">Às vezes, só um detalhe separa a certa da errada. O Método Não Erre Mais! mostra qual é.</p>
+    <img class="capas" src="/img/material/capas-topo.webp" width="546" height="203" alt="Capas de 3 das 9 apostilas do curso" decoding="async"></div>
     <figure><img src="/img/professor-romario.webp?v=1" width="640" height="786" alt="Prof. Romário Costa" fetchpriority="high" decoding="async"><figcaption>Prof. Romário</figcaption></figure>
   </div>
   <div class="compra">
     {bt('cta_topo')}
-    <img class="capas" src="/img/material/capas-fila.webp" width="1056" height="156" alt="As 9 apostilas do curso" decoding="async">
     <p class="oque"><b>Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
     <p class="gar">7 dias para pedir o dinheiro de volta.</p>
   </div>
