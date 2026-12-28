@@ -27,31 +27,39 @@ document.querySelectorAll('a.cta').forEach(a => {
     } catch (e) { ir(); }
   });
 });
-/* os links do topo ("Anos Iniciais", "Educação Infantil", "Veja o que entra…") abrem a pergunta certa */
-document.querySelectorAll('a.abre').forEach(a => a.addEventListener('click', () => { document.querySelector(a.getAttribute('href')).open = true; marca('ver_nao_cobre'); }));
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
 /* vídeo do professor: só carrega quando a pessoa toca; mede até onde ela assiste */
 document.getElementById('tourV').addEventListener('click', ev => {
   const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
   v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
-  v.src = '/video/duvida-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
+  v.src = '/video/curso-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
   d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
   v.addEventListener('timeupdate', () => { while (marcos.length && v.duration && v.currentTime / v.duration >= marcos[0][0]) marca(marcos.shift()[1]); });
   marca('tour_play');
 });
-/* cenas do curso: sem som, tocam só quando aparecem; um toque para ou continua */
-const dentro = document.querySelector('.dentro');
-let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const toca = () => { const p = dentro.play(); if (p && p.catch) p.catch(() => {}); };
-const alterna = () => { parado = !dentro.paused; parado ? dentro.pause() : toca(); };
-dentro.addEventListener('click', alterna);
-dentro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } });
+/* fotos do material: dedo, setas da tela ou do teclado; mede se a pessoa passou as fotos */
+(() => {
+  const f = document.getElementById('fotos'), fig = [...f.children], bs = document.querySelectorAll('.passa button'), conta = document.getElementById('conta');
+  let i = 0, medido = false;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mostra = () => { conta.textContent = (i + 1) + ' de ' + fig.length; bs[0].disabled = i === 0; bs[1].disabled = i === fig.length - 1; };
+  f.addEventListener('scroll', () => {
+    const fim = f.scrollLeft + f.clientWidth >= f.scrollWidth - 4;
+    i = fim ? fig.length - 1 : Math.min(fig.length - 1, Math.round(f.scrollLeft / (fig[1].offsetLeft - fig[0].offsetLeft)));
+    mostra();
+    if (i && !medido) { medido = true; marca('fotos_passou'); }
+  }, { passive: true });
+  bs.forEach(b => b.addEventListener('click', () => { const n = i + Number(b.dataset.p); if (fig[n]) f.scrollTo({ left: fig[n].offsetLeft - fig[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth' }); }));
+  mostra();
+})();
 
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !parado ? toca() : dentro.pause()), { threshold: .5 }).observe(dentro);
+  /* as fotos seguintes já chegam prontas quando a pessoa está perto delas */
+  const fo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fo.disconnect(); document.querySelectorAll('#fotos img').forEach(i => i.loading = 'eager'); } }, { rootMargin: '300px' });
+  fo.observe(document.getElementById('fotos'));
   /* ViewContent: o preço do fechamento apareceu, uma vez por visita */
   const v = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { v.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: PRECO }); } }, { threshold: .35 });
   v.observe(document.getElementById('preco'));

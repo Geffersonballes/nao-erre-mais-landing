@@ -41,7 +41,7 @@ h2{font-size:1.6rem;margin-bottom:18px}
 .col{width:min(680px,100% - 40px);margin-inline:auto}
 section{padding:40px 0;scroll-margin-top:8px}
 .alt{background:var(--branco)}
-.n{font-size:1rem;color:var(--sec);line-height:1.45}
+.n{font-size:1rem;color:var(--sec);line-height:1.45;text-wrap:balance}
 
 .faixa{background:var(--azul);color:#fff;text-align:center;font-weight:700;font-size:1rem;line-height:1.4;padding:9px 14px}
 .faixa .dias{display:inline-block;background:var(--amarelo);color:var(--azul);font-weight:800;padding:0 8px;border-radius:4px;margin-left:4px;white-space:nowrap}
@@ -63,24 +63,34 @@ section{padding:40px 0;scroll-margin-top:8px}
 .dupla img{width:100%}
 .dupla figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--azul);color:#fff;font-weight:700;font-size:1rem;line-height:1.3;text-align:center;padding:3px 4px;border-radius:8px 8px 0 0}
 .topo .compra{margin-top:0;max-width:none;display:grid;gap:8px;text-align:center}
-.topo .oque{font-size:1.03rem;line-height:1.4}
+.topo .oque{font-size:1.03rem;line-height:1.4;text-wrap:balance}
 .topo .oque b,.topo .gar{color:var(--azul)}
 .topo .gar{font-weight:700;font-size:1.03rem;line-height:1.3}
 .topo .oque{padding-top:4px}
-.topo .n a{display:inline-block;padding:5px 0;font-weight:600}
-#preco .n a{display:inline-block;padding:6px 0;font-weight:600}
+.edital{list-style:none;display:grid;grid-template-columns:1.35fr 1fr;gap:8px;margin-top:16px;text-align:center}
+.edital li{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:10px 8px;font-size:1rem;line-height:1.3;text-wrap:balance}
+.edital b{display:block;font-size:1.6rem;font-weight:800;color:var(--azul);line-height:1.2}
+.edital .largo,.edital li:first-child:nth-last-child(2){grid-column:1/-1}
 
 /* 2. dúvidas */
-.per{list-style:none;display:grid;gap:10px}
-.per li{background:var(--fundo);border:1px solid var(--borda);border-left:5px solid var(--amarelo);border-radius:10px;padding:14px 16px;font-weight:700;line-height:1.35;color:var(--azul)}
-.vira{margin-top:20px;font-size:1.15rem}
+.per{list-style:none;display:grid;gap:18px}
+.per li{border-left:5px solid var(--amarelo);padding:2px 0 2px 14px;font-weight:700;line-height:1.35;color:var(--azul)}
+.vira{margin-top:20px;font-size:1.3rem;font-weight:800;line-height:1.3;color:var(--azul);text-align:center;text-wrap:balance}
 
 .lista{list-style:none;display:grid;gap:14px}
 .lista li{position:relative;padding-left:34px;line-height:1.4}
 .lista li::before{content:"";position:absolute;left:4px;top:.32em;width:15px;height:8px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
 
-/* 4. cenas do curso; 5. vídeo do professor */
-.dentro{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:12px;background:var(--azul);margin-bottom:22px}
+/* 3. fotos do material: deslizam para o lado, a próxima sempre aparece um pedaço */
+.fotos{display:flex;gap:12px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.fotos::-webkit-scrollbar{display:none}
+.fotos figure{flex:0 0 94%;scroll-snap-align:start;background:var(--branco);border:1px solid var(--borda);border-radius:12px;overflow:hidden}
+.fotos img{width:100%;aspect-ratio:6/5;object-fit:cover}
+.fotos figcaption{padding:10px 12px;font-weight:700;color:var(--azul);text-align:center;line-height:1.3}
+.passa{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 22px;font-weight:700;color:var(--sec);font-size:1rem}
+.passa button{width:48px;height:48px;border-radius:50%;border:2px solid var(--azul);background:var(--branco);color:var(--azul);font:800 1.7rem/1 var(--f);cursor:pointer;padding-bottom:4px}
+.passa button:disabled{opacity:.35;cursor:default}
+/* 4. vídeo do professor */
 #quem h2{margin-bottom:10px}
 #quem .nome{font-weight:800;font-size:1.25rem;color:var(--azul);line-height:1.25}
 #quem .cargo{font-weight:600;line-height:1.35}
@@ -93,17 +103,18 @@ section{padding:40px 0;scroll-margin-top:8px}
 .tour-dur{position:absolute;left:10px;bottom:10px;background:var(--azul);color:#fff;font-weight:700;font-size:1rem;line-height:1.3;padding:4px 10px;border-radius:6px}
 
 .faq{display:grid;gap:10px}
-.faq details{border:1px solid var(--borda);border-radius:12px;background:var(--fundo);scroll-margin-top:14px}
+.faq details{border:1px solid var(--borda);border-radius:12px;background:var(--branco);scroll-margin-top:14px}
 .faq summary{list-style:none;cursor:pointer;position:relative;padding:15px 46px 15px 16px;font-weight:700;color:var(--azul);line-height:1.35}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.6rem;line-height:1}
 .faq details[open] summary::after{content:"−"}
 .faq details p{padding:0 16px 14px}
 
-/* 7. fechamento */
-#oferta{text-align:center}
-#oferta h2{margin-bottom:10px}
-#preco{margin:22px auto 0;max-width:460px;border:2px solid var(--azul);border-radius:14px;background:var(--branco);padding:22px 18px;display:grid;gap:12px;scroll-margin-top:12px}
+/* 3. caixa do preço; 6. fechamento */
+#fim{text-align:center}
+#fim h2{margin-bottom:10px}
+#fim .compra{display:grid;gap:12px}
+#preco{text-align:center;margin:26px auto 0;max-width:460px;border:2px solid var(--azul);border-radius:14px;background:var(--branco);padding:22px 18px;display:grid;gap:12px;scroll-margin-top:12px}
 .de{color:var(--sec);font-weight:700;font-size:1.15rem}
 .preco{font-size:2.9rem;font-weight:800;color:var(--azul);line-height:1.05}
 .preco small{font-size:1.1rem}
@@ -123,6 +134,8 @@ footer .leve{color:#DDE2F2}
   .dupla{grid-template-columns:1fr 230px;gap:28px}
   .dupla .sub{font-size:1.25rem}
   .topo .compra{max-width:none}
+  .fotos{margin-inline:0;padding-inline:0;scroll-padding-inline:0}
+  .fotos figure{flex-basis:78%}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -144,7 +157,7 @@ fbq('track','PageView');
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18645302783');</script>
 <!-- Microsoft Clarity (projeto próprio "Nao Erre Mais", zxa20ssbu3, desde 22/12/2026) -->
 <script>if(!window.NEM_INTERNO)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxa20ssbu3");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#curso", "name": "Método Não Erre Mais! Pedagogia para o concurso de Lucas do Rio Verde - MT", "url": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/", "inLanguage": "pt-BR", "description": "Curso online de Pedagogia e leis da educação para quem vai fazer o concurso de professor de Lucas do Rio Verde - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.", "image": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "teaches": ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática", "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"], "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": "https://naoerremais.engajadamente.cloud/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/"}}, {"@type": "VideoObject", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#video", "name": "Prof. Romário Costa fala do Método Não Erre Mais!", "description": "O professor fala do curso e mostra por dentro os temas, as aulas em vídeo, a apostila em PDF e o simulado.", "thumbnailUrl": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "contentUrl": "https://naoerremais.engajadamente.cloud/video/duvida-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"}, {"@type": "FAQPage", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#duvidas", "mainEntity": [{"@type": "Question", "name": "Serve para o concurso de Lucas do Rio Verde?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. Serve para boa parte de Conhecimentos Específicos, matéria que vale 50 dos 80 pontos da prova objetiva. Os 9 temas: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional. Também tem aula de: gestão da sala de aula e mediação de conflitos. Ficam de fora: Português, Legislação da Administração Pública e redação."}}, {"@type": "Question", "name": "Ainda dá tempo até a prova?", "acceptedAnswer": {"@type": "Answer", "text": "Dá para começar hoje. Os vídeos são curtos, e o simulado mostra o que rever primeiro, para você usar os dias que faltam no que ainda erra. Ver tudo até a prova depende da sua rotina."}}, {"@type": "Question", "name": "Isso não tem de graça na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Aula solta tem. Mas mais uma aula não mostra onde você ainda erra. Aqui os 9 temas estão num lugar só, e o simulado explica cada questão."}}, {"@type": "Question", "name": "Posso ver como ele ensina antes de pagar?", "acceptedAnswer": {"@type": "Answer", "text": "Pode. Peça no WhatsApp a amostra grátis de Tendências Pedagógicas. Abre na Hotmart, com um cadastro grátis, sem cartão. É um dos 9 temas do curso."}}, {"@type": "Question", "name": "É seguro? Por que pede CPF?", "acceptedAnswer": {"@type": "Answer", "text": "Quem recebe o pagamento é a Hotmart, uma empresa que vende cursos pela internet. É ela que pede nome, e-mail, CPF e celular. No WhatsApp, nunca mande senha nem número de cartão: a gente não precisa deles."}}, {"@type": "Question", "name": "Como eu recebo? E se eu não conseguir entrar?", "acceptedAnswer": {"@type": "Answer", "text": "O acesso chega no e-mail que você colocar na compra. Você assiste no aplicativo ou no site da Hotmart, no celular ou no computador. No simulado, você entra com seu e-mail e uma senha de 4 números que você cria. Travou? A gente ajuda no WhatsApp."}}, {"@type": "Question", "name": "E Português?", "acceptedAnswer": {"@type": "Answer", "text": "É um curso à parte, por R$ 27,97. Aparece na tela de pagamento e só entra se você tocar em “Adicionar produto”. O curso de Pedagogia funciona sem ele."}}, {"@type": "Question", "name": "Como peço o dinheiro de volta?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias da compra, na página de reembolso da Hotmart (refund.hotmart.com). Tenha em mãos o e-mail da compra e o código da compra, que chega nesse e-mail. A Hotmart devolve 100%. Travou? A gente ajuda no WhatsApp."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#curso", "name": "Método Não Erre Mais! Pedagogia para o concurso de Lucas do Rio Verde - MT", "url": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/", "inLanguage": "pt-BR", "description": "Curso online de Pedagogia e leis da educação para quem vai fazer o concurso de professor de Lucas do Rio Verde - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.", "image": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "teaches": ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática", "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"], "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": "https://naoerremais.engajadamente.cloud/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/"}}, {"@type": "VideoObject", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#video", "name": "Prof. Romário Costa fala do Método Não Erre Mais!", "description": "O professor fala do curso e mostra por dentro os temas, as aulas em vídeo, a apostila em PDF e o simulado.", "thumbnailUrl": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "contentUrl": "https://naoerremais.engajadamente.cloud/video/curso-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"}, {"@type": "FAQPage", "@id": "https://naoerremais.engajadamente.cloud/lucas-do-rio-verde/#duvidas", "mainEntity": [{"@type": "Question", "name": "Quais são os 9 temas? Servem para esta prova?", "acceptedAnswer": {"@type": "Answer", "text": "Os 9 temas: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional. Servem para boa parte de Conhecimentos Específicos. Outras partes da prova ficam de fora: Português, Legislação da Administração Pública e redação."}}, {"@type": "Question", "name": "Ainda dá tempo até a prova?", "acceptedAnswer": {"@type": "Answer", "text": "Dá para começar hoje. São menos de 6 horas de vídeo ao todo, em aulas de cerca de 3 minutos, e o simulado mostra o que rever primeiro."}}, {"@type": "Question", "name": "Isso não tem de graça na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada."}}, {"@type": "Question", "name": "É seguro? Como eu recebo?", "acceptedAnswer": {"@type": "Answer", "text": "O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail, e você assiste no celular ou no computador. Travou? A gente ajuda no WhatsApp."}}, {"@type": "Question", "name": "Como peço o dinheiro de volta?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias da compra, em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%."}}]}]}</script>
 </head>
 <body>
 <div class="faixa">Concurso de Lucas do Rio Verde - MT · Prova prevista para 14/02/2027 <span class="dias" data-prova="2027-02-14"></span></div>
@@ -152,54 +165,57 @@ fbq('track','PageView');
 <section class="topo"><div class="col">
   <h1>Professor(a) Pedagogo(a), você estuda e, na prova, mistura tudo?</h1>
   <div class="dupla">
-    <p class="sub">O Método Não Erre Mais! ajuda você a separar um autor do outro e uma lei da outra. Específicos valem <b>50 dos 80 pontos</b> da prova objetiva.</p>
+    <p class="sub">Às vezes, só um detalhe separa a certa da errada. O Método Não Erre Mais! mostra qual é.</p>
     <figure><img src="/img/professor-romario.webp?v=1" width="640" height="786" alt="Prof. Romário Costa" fetchpriority="high" decoding="async"><figcaption>Prof. Romário</figcaption></figure>
   </div>
   <div class="compra">
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_topo">Quero ser aprovado · R$&nbsp;47,00</a>
-    <p class="oque"><b>Curso online de Pedagogia e leis da educação: vídeos curtos, apostilas em PDF e mais de 800 questões comentadas.</b> Não inclui Português nem as outras matérias.</p>
+    <p class="oque"><b>Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
     <p class="gar">7 dias para pedir o dinheiro de volta.</p>
-    <p class="n"><a href="#serve" class="abre">Veja o que entra e o que fica de fora</a></p>
-    <a class="bt2 wa" target="_blank" rel="noopener" data-ev="duvida_topo" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20do%20M%C3%A9todo%20N%C3%A3o%20Erre%20Mais%20e%20quero%20tirar%20uma%20d%C3%BAvida%20da%20turma%20de%20Lucas%20do%20Rio%20Verde.%20NEM-LUCAS"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.700-6.100c-.3-.1-1.500-.7-1.800-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.700-1 2.300 0 1.300 1 2.600 1.100 2.800.1.2 1.900 3 4.700 4.200 1.700.7 2.400.8 3.300.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.3z"/></svg>Tirar dúvida no WhatsApp</a>
   </div>
+  <ul class="edital" aria-label="Dados do edital">
+    <li><b>R$&nbsp;6.255,47</b> vencimento base do cargo, 30 horas semanais, para cadastro de reserva</li><li class="largo"><b>50 dos 80 pontos</b> da prova objetiva são de Específicos</li>
+  </ul>
 </div></section>
 
 <section id="duvidas" class="alt"><div class="col">
   <h2>Você tem essa dúvida?</h2>
   <ul class="per">
-    <li>Duas alternativas parecem certas e você marca a errada?</li>
-    <li>Piaget, Vygotsky, Wallon: na prova, vira uma salada?</li>
+    <li>Duas alternativas parecem certas. Qual marcar?</li>
+    <li>Piaget, Vygotsky, Wallon: quem disse o quê?</li>
     <li>Já leu Paulo Freire, a LDB e a BNCC, e mesmo assim erra a questão?</li>
-    <li>Estuda por conta própria e não sabe em que assunto ainda erra?</li>
-    <li>A prova está chegando e não dá para rever tudo?</li>
+    <li>Qual assunto está tirando os seus pontos?</li>
   </ul>
-  <p class="vira"><b>Chega de misturar.</b> O curso mostra a diferença, e o simulado mostra onde você ainda erra.</p>
-  <div class="compra"><a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_duvidas">Quero ser aprovado · R$&nbsp;47,00</a></div>
+  <p class="vira">As respostas estão dentro do curso.</p>
 </div></section>
 
-<section id="descobrir"><div class="col">
-  <h2>O que o curso ajuda você a descobrir?</h2>
+<section id="recebe"><div class="col" id="oferta">
+  <h2>O que você recebe</h2>
+  <div class="fotos" id="fotos" tabindex="0" role="group" aria-label="Fotos do material: deslize para o lado">
+    <figure><img src="/img/material/1-apostilas.webp?v=1" width="1200" height="1000" alt="Capas das 9 apostilas do curso: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional" loading="lazy" decoding="async"><figcaption>9 apostilas em PDF, uma por tema</figcaption></figure>
+    <figure><img src="/img/material/2-por-dentro.webp?v=1" width="1200" height="1000" alt="Começo dos quadros Pegadinhas, Como cai na prova e Resumo em 1 minuto, da apostila de Tendências Pedagógicas" loading="lazy" decoding="async"><figcaption>Por dentro da apostila</figcaption></figure>
+    <figure><img src="/img/material/3-simulado.webp?v=1" width="1200" height="1000" alt="Questão do simulado: um estudo de caso e quatro alternativas" loading="lazy" decoding="async"><figcaption>Simulado: qual você marcaria?</figcaption></figure>
+    <figure><img src="/img/material/4-aula.webp?v=1" width="1200" height="1000" alt="Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?" loading="lazy" decoding="async"><figcaption>Vídeos de cerca de 3 minutos</figcaption></figure>
+    <figure><img src="/img/material/5-simuladao.webp?v=1" width="1200" height="1000" alt="Tela da questão 1 de 30 do Simuladão" loading="lazy" decoding="async"><figcaption>Simuladão de 30 questões</figcaption></figure>
+  </div>
+  <div class="passa"><button type="button" data-p="-1" aria-label="Foto anterior">‹</button><span id="conta">1 de 5</span><button type="button" data-p="1" aria-label="Próxima foto">›</button></div>
   <ul class="lista">
-    <li>O que separa a alternativa certa da que só parece certa</li>
-    <li>Quem defendeu o quê: Piaget, Vygotsky, Wallon, Paulo Freire e outros autores</li>
-    <li>O que é da LDB, o que é da BNCC e o que é da Constituição</li>
-    <li>Em quais assuntos você ainda erra e o que rever primeiro</li>
+    <li><b>9 apostilas</b> em PDF</li>
+    <li><b>Simulado que mostra onde você erra</b>: mais de 800 questões comentadas</li>
+    <li><b>Mais de 100 vídeos</b> curtos</li>
+    <li><b>6 meses</b> de acesso, no celular ou no computador</li>
   </ul>
-  <div class="compra"><a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_descobrir">Quero ser aprovado · R$&nbsp;47,00</a></div>
+  <div id="preco">
+    <p class="de">Custava <s>R$&nbsp;97,00</s> até 23/12/2026</p>
+    <p class="preco">R$&nbsp;47,00 <small>à vista</small></p>
+    <p class="n">no Pix, no cartão ou em 12x de R$&nbsp;4,86 (total R$&nbsp;58,32)</p>
+    <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_oferta">Quero ser aprovado</a>
+    <p class="n">7 dias para pedir o dinheiro de volta.</p>
+    <p class="n">Português é à parte: R$&nbsp;27,97, só se você adicionar.</p>
+  </div>
 </div></section>
 
-<section id="recebe" class="alt"><div class="col">
-  <h2>O que você recebe?</h2>
-  <video class="dentro" src="/video/por-dentro.mp4" poster="/img/por-dentro.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="0" aria-label="Cenas do curso, sem som: os temas, uma aula em vídeo, a apostila em PDF e o simulado"></video>
-  <ul class="lista">
-    <li><b>9 temas em mais de 100 vídeos curtos</b>, de cerca de 3 minutos cada</li>
-    <li><b>Uma apostila em PDF</b> para cada tema</li>
-    <li><b>Simulado</b> com mais de 800 questões comentadas</li>
-    <li><b>6 meses de acesso</b>, no celular ou no computador</li>
-  </ul>
-</div></section>
-
-<section id="quem"><div class="col">
+<section id="quem" class="alt"><div class="col">
   <h2>Quem fez o curso?</h2>
   <p class="nome">Prof. Romário Costa</p>
   <p class="cargo">Forma professores na rede municipal de Sapezal (MT)</p>
@@ -207,34 +223,24 @@ fbq('track','PageView');
     <img src="/tour_capa.jpg?v=20261224" width="1280" height="720" alt="Prof. Romário Costa fala do curso" loading="lazy" decoding="async">
     <span class="tour-play" aria-hidden="true"></span><span class="tour-dur">Ouça o professor · 1 min</span>
   </button>
-  <p>É ele quem grava os vídeos do curso. Formado em Tecnologia Educacional pela UFMT.</p>
-  <p class="antes"><a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20a%20amostra%20gr%C3%A1tis%20de%20Tend%C3%AAncias%20Pedag%C3%B3gicas%20da%20turma%20de%20Lucas%20do%20Rio%20Verde%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-LUCAS">Quer ver antes como ele ensina? Peça a amostra grátis de Tendências Pedagógicas</a></p>
+  <p class="antes"><a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20a%20amostra%20gr%C3%A1tis%20de%20Tend%C3%AAncias%20Pedag%C3%B3gicas%20da%20turma%20de%20Lucas%20do%20Rio%20Verde%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-LUCAS">Amostra grátis no WhatsApp: Tendências Pedagógicas</a></p>
 </div></section>
 
-<section id="faq" class="alt"><div class="col">
+<section id="faq"><div class="col">
   <h2>Ficou alguma dúvida?</h2>
   <div class="faq">
-    <details id="serve"><summary>Serve para o concurso de Lucas do Rio Verde?</summary><p>Sim. Serve para boa parte de Conhecimentos Específicos, matéria que vale 50 dos 80 pontos da prova objetiva.</p><p><b>Os 9 temas:</b> Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional.</p><p><b>Também tem aula de:</b> gestão da sala de aula e mediação de conflitos.</p><p><b>Ficam de fora:</b> Português, Legislação da Administração Pública e redação.</p></details>
-    <details id="tempo"><summary>Ainda dá tempo até a prova?</summary><p>Dá para começar hoje. Os vídeos são curtos, e o simulado mostra o que rever primeiro, para você usar os dias que faltam no que ainda erra. Ver tudo até a prova depende da sua rotina.</p></details>
-    <details id="gratis"><summary>Isso não tem de graça na internet?</summary><p>Aula solta tem. Mas mais uma aula não mostra onde você ainda erra. Aqui os 9 temas estão num lugar só, e o simulado explica cada questão.</p></details>
-    <details id="antes"><summary>Posso ver como ele ensina antes de pagar?</summary><p>Pode. <a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20a%20amostra%20gr%C3%A1tis%20de%20Tend%C3%AAncias%20Pedag%C3%B3gicas%20da%20turma%20de%20Lucas%20do%20Rio%20Verde%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-LUCAS">Peça no WhatsApp a amostra grátis de Tendências Pedagógicas</a>. Abre na Hotmart, com um cadastro grátis, sem cartão. É um dos 9 temas do curso.</p></details>
-    <details id="seguro"><summary>É seguro? Por que pede CPF?</summary><p>Quem recebe o pagamento é a Hotmart, uma empresa que vende cursos pela internet. É ela que pede nome, e-mail, CPF e celular. No WhatsApp, nunca mande senha nem número de cartão: a gente não precisa deles.</p></details>
-    <details id="recebo"><summary>Como eu recebo? E se eu não conseguir entrar?</summary><p>O acesso chega no e-mail que você colocar na compra. Você assiste no aplicativo ou no site da Hotmart, no celular ou no computador. No simulado, você entra com seu e-mail e uma senha de 4 números que você cria. Travou? A gente ajuda no WhatsApp.</p></details>
-    <details id="extras"><summary>E Português?</summary><p>É um curso à parte, por R$&nbsp;27,97. Aparece na tela de pagamento e só entra se você tocar em “Adicionar produto”. O curso de Pedagogia funciona sem ele.</p></details>
-    <details id="volta"><summary>Como peço o dinheiro de volta?</summary><p>Em até 7 dias da compra, na página de reembolso da Hotmart (refund.hotmart.com). Tenha em mãos o e-mail da compra e o código da compra, que chega nesse e-mail. A Hotmart devolve 100%. Travou? A gente ajuda no WhatsApp.</p></details>
+    <details id="serve"><summary>Quais são os 9 temas? Servem para esta prova?</summary><p><b>Os 9 temas:</b> Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional.</p><p>Servem para boa parte de Conhecimentos Específicos.</p><p><b>Outras partes da prova ficam de fora:</b> Português, Legislação da Administração Pública e redação.</p></details>
+    <details id="tempo"><summary>Ainda dá tempo até a prova?</summary><p>Dá para começar hoje. São menos de 6 horas de vídeo ao todo, em aulas de cerca de 3 minutos, e o simulado mostra o que rever primeiro.</p></details>
+    <details id="gratis"><summary>Isso não tem de graça na internet?</summary><p>Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada.</p></details>
+    <details id="seguro"><summary>É seguro? Como eu recebo?</summary><p>O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail, e você assiste no celular ou no computador. Travou? A gente ajuda no WhatsApp.</p></details>
+    <details id="volta"><summary>Como peço o dinheiro de volta?</summary><p>Em até 7 dias da compra, em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%.</p></details>
   </div>
 </div></section>
 
-<section id="oferta-sec"><div class="col" id="oferta">
+<section id="fim" class="alt"><div class="col">
   <h2>Cansou de misturar tudo na prova?</h2>
-  <p>9 temas de Pedagogia e leis da educação, com vídeos curtos, apostilas e simulado.</p>
-  <div id="preco">
-    <p class="de">Custava <s>R$&nbsp;97,00</s> até 23/12/2026</p>
-    <p class="preco">R$&nbsp;47,00 <small>à vista</small></p>
-    <p class="n">No Pix ou no cartão em 1 vez. Em 12x de R$&nbsp;4,86 no cartão, o total fica em R$&nbsp;58,32, com os juros da Hotmart.</p>
+  <div class="compra">
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_fim">Quero ser aprovado · R$&nbsp;47,00</a>
-    <p class="n">7 dias para pedir o dinheiro de volta. Se travar para entrar, a gente ajuda no WhatsApp.</p>
-    <p class="n">Português é à parte, R$&nbsp;27,97. Só leva quem quiser.</p>
     <a class="bt2 wa" target="_blank" rel="noopener" data-ev="duvida_fim" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20do%20M%C3%A9todo%20N%C3%A3o%20Erre%20Mais%20e%20quero%20tirar%20uma%20d%C3%BAvida%20da%20turma%20de%20Lucas%20do%20Rio%20Verde.%20NEM-LUCAS"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.700-6.100c-.3-.1-1.500-.7-1.800-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.700-1 2.300 0 1.300 1 2.600 1.100 2.800.1.2 1.900 3 4.700 4.200 1.700.7 2.400.8 3.300.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.3z"/></svg>Tirar dúvida no WhatsApp</a>
   </div>
 </div></section>
@@ -279,31 +285,39 @@ document.querySelectorAll('a.cta').forEach(a => {
     } catch (e) { ir(); }
   });
 });
-/* os links do topo ("Anos Iniciais", "Educação Infantil", "Veja o que entra…") abrem a pergunta certa */
-document.querySelectorAll('a.abre').forEach(a => a.addEventListener('click', () => { document.querySelector(a.getAttribute('href')).open = true; marca('ver_nao_cobre'); }));
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
 /* vídeo do professor: só carrega quando a pessoa toca; mede até onde ela assiste */
 document.getElementById('tourV').addEventListener('click', ev => {
   const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
   v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
-  v.src = '/video/duvida-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
+  v.src = '/video/curso-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
   d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
   const p = v.play(); if (p && p.catch) p.catch(() => {});
   const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
   v.addEventListener('timeupdate', () => { while (marcos.length && v.duration && v.currentTime / v.duration >= marcos[0][0]) marca(marcos.shift()[1]); });
   marca('tour_play');
 });
-/* cenas do curso: sem som, tocam só quando aparecem; um toque para ou continua */
-const dentro = document.querySelector('.dentro');
-let parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const toca = () => { const p = dentro.play(); if (p && p.catch) p.catch(() => {}); };
-const alterna = () => { parado = !dentro.paused; parado ? dentro.pause() : toca(); };
-dentro.addEventListener('click', alterna);
-dentro.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alterna(); } });
+/* fotos do material: dedo, setas da tela ou do teclado; mede se a pessoa passou as fotos */
+(() => {
+  const f = document.getElementById('fotos'), fig = [...f.children], bs = document.querySelectorAll('.passa button'), conta = document.getElementById('conta');
+  let i = 0, medido = false;
+  const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mostra = () => { conta.textContent = (i + 1) + ' de ' + fig.length; bs[0].disabled = i === 0; bs[1].disabled = i === fig.length - 1; };
+  f.addEventListener('scroll', () => {
+    const fim = f.scrollLeft + f.clientWidth >= f.scrollWidth - 4;
+    i = fim ? fig.length - 1 : Math.min(fig.length - 1, Math.round(f.scrollLeft / (fig[1].offsetLeft - fig[0].offsetLeft)));
+    mostra();
+    if (i && !medido) { medido = true; marca('fotos_passou'); }
+  }, { passive: true });
+  bs.forEach(b => b.addEventListener('click', () => { const n = i + Number(b.dataset.p); if (fig[n]) f.scrollTo({ left: fig[n].offsetLeft - fig[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth' }); }));
+  mostra();
+})();
 
 if ('IntersectionObserver' in window) {
-  new IntersectionObserver(es => es.forEach(e => e.isIntersecting && !parado ? toca() : dentro.pause()), { threshold: .5 }).observe(dentro);
+  /* as fotos seguintes já chegam prontas quando a pessoa está perto delas */
+  const fo = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fo.disconnect(); document.querySelectorAll('#fotos img').forEach(i => i.loading = 'eager'); } }, { rootMargin: '300px' });
+  fo.observe(document.getElementById('fotos'));
   /* ViewContent: o preço do fechamento apareceu, uma vez por visita */
   const v = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { v.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: PRECO }); } }, { threshold: .35 });
   v.observe(document.getElementById('preco'));
