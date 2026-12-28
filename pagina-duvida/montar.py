@@ -14,10 +14,10 @@ TEMAS = ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da E
          "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"]
 CIDADES = {
     "barradogarcas": dict(pasta="barra-do-garcas", nome="Barra do Garças", curto="Barra do Garças MT", prova="31/01/2027", iso="2027-01-31", off="iiafweaf", cod="BARRA",
-        pontos="40 dos 70", edital=["<b>R$ 5.771,96</b> salário inicial do cargo, 30 horas semanais", "<b>254</b> vagas imediatas"], banca="com a banca organizadora do concurso",
+        pontos="40 dos 70", edital=["<b>R$ 5.771,96</b> salário inicial do cargo, 30 horas semanais", "<b>254</b> vagas imediatas: Anos Iniciais e Educação Infantil"], banca="com a banca organizadora do concurso",
         serve="Quais são os 9 temas? Servem para o meu cargo?",
         cobre=["Servem para boa parte de Conhecimentos Específicos, nos Anos Iniciais e na Educação Infantil.",
-               "<b>Na Educação Infantil</b>, nem todos os 9 temas caem. Tem aula das Diretrizes e da rotina da creche e da pré-escola. Não tem de acolhimento nem de organização dos espaços.",
+               "<b>Na Educação Infantil</b>, tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não tem de acolhimento nem de organização dos espaços, e nem todos os 9 temas caem.",
                "<b>Outras partes da prova ficam de fora:</b> Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação."],
         avulso="Português e Matemática são à parte: " + EXTRA + " cada, só se você adicionar.",
         gratis="material grátis de História e Leis do Município", gratis_art="o", convite="Grátis no WhatsApp, à parte do curso: História e Leis do Município"),
@@ -31,7 +31,7 @@ CIDADES = {
 }
 FOTOS = [   # telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
     ("1-apostilas", "9 apostilas em PDF, uma por tema", "Capas das 9 apostilas do curso: " + "; ".join(TEMAS)),
-    ("2-por-dentro", "Por dentro da apostila", "Começo dos quadros Pegadinhas, Como cai na prova e Resumo em 1 minuto, da apostila de Tendências Pedagógicas"),
+    ("2-por-dentro", "Por dentro da apostila", "Partes da apostila de Tendências Pedagógicas: título do capítulo 6 e os quadros Pegadinhas e Curiosidades"),
     ("3-simulado", "Simulado: qual você marcaria?", "Questão do simulado: um estudo de caso e quatro alternativas"),
     ("4-aula", "Vídeos de cerca de 3 minutos", "Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?"),
     ("5-simuladao", "Simuladão de 30 questões", "Tela da questão 1 de 30 do Simuladão"),
