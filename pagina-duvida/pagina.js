@@ -27,7 +27,7 @@ document.querySelectorAll('a.cta').forEach(a => {
     } catch (e) { ir(); }
   });
 });
-/* o link "Veja antes o que fica de fora" abre a pergunta certa */
+/* os links do topo ("Anos Iniciais", "Educação Infantil", "Veja o que entra…") abrem a pergunta certa */
 document.querySelectorAll('a.abre').forEach(a => a.addEventListener('click', () => { document.querySelector(a.getAttribute('href')).open = true; marca('ver_nao_cobre'); }));
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
