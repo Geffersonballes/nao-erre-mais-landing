@@ -18,9 +18,9 @@ CIDADES = {
         ver='Serve para <a href="#serve" class="abre">Anos Iniciais</a> e <a href="#infantil" class="abre">Educação Infantil</a>.',
         serve="Sim. Serve para boa parte de Conhecimentos Específicos, matéria que vale",
         cobre=["<b>Nos Anos Iniciais, também tem aula de:</b> Diretrizes do Ensino Fundamental de 9 anos, tecnologias digitais e convivência escolar.",
-               "<b>Na Educação Infantil, também tem aula de:</b> Diretrizes da Educação Infantil, acolhimento, organização dos espaços e cuidados.",
+               "<b>Na Educação Infantil, também tem aula de:</b> Diretrizes da Educação Infantil, cuidar e educar, rotina e brincar.",
                "<b>Ficam de fora:</b> Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação."],
-        infantil="<p>Sim. Entram a BNCC da Educação Infantil, as teorias da aprendizagem, a inclusão e parte das leis da educação. Também tem aula das <b>Diretrizes da Educação Infantil</b> e do <b>conteúdo de creche e pré-escola</b>, como acolhimento, organização dos espaços e cuidados.</p><p>Nem todos os 9 temas caem para esse cargo. <a class=\"wa\" data-ev=\"whatsapp_infantil\" target=\"_blank\" rel=\"noopener\" href=\"ZAPINFANTIL\">Ficou em dúvida? Pergunte no WhatsApp</a>.</p>",
+        infantil="<p>Sim. Entram a BNCC da Educação Infantil, as teorias da aprendizagem, a inclusão e parte das leis da educação. Também tem aula das <b>Diretrizes da Educação Infantil</b> e do <b>dia a dia da creche e da pré-escola</b>: cuidar e educar, rotina, segurança e brincar.</p><p>Nem todos os 9 temas caem para esse cargo. <a class=\"wa\" data-ev=\"whatsapp_infantil\" target=\"_blank\" rel=\"noopener\" href=\"ZAPINFANTIL\">Ficou em dúvida? Pergunte no WhatsApp</a>.</p>",
         extras="dois cursos à parte, de Português e de Matemática, por " + EXTRA + " cada", perg="E Português e Matemática?", avulso="Português e Matemática são à parte, " + EXTRA + " cada.",
         gratis="material grátis de História e Leis do Município", gratis_art="o", gratis_txt="Não faz parte dos 9 temas, mas mostra como o professor ensina."),
     "lucas": dict(pasta="lucas-do-rio-verde", nome="Lucas do Rio Verde", curto="Lucas do Rio Verde MT", prova="14/02/2027", iso="2027-02-14", off="nkedhhm5", cod="LUCAS",
@@ -141,7 +141,8 @@ def pagina(atual, c):
   <h2>O que você recebe?</h2>
   <video class="dentro" src="/video/por-dentro.mp4" poster="/img/por-dentro.jpg" width="960" height="540" muted loop playsinline preload="none" tabindex="0" aria-label="Cenas do curso, sem som: os temas, uma aula em vídeo, a apostila em PDF e o simulado"></video>
   <ul class="lista">
-    <li><b>9 temas</b> em vídeos curtos, com <b>uma apostila em PDF</b> para cada um</li>
+    <li><b>9 temas em mais de 100 vídeos curtos</b>, de 2 a 4 minutos cada</li>
+    <li><b>Uma apostila em PDF</b> para cada tema</li>
     <li><b>Simulado</b> com mais de 800 questões comentadas</li>
     <li><b>6 meses de acesso</b>, no celular ou no computador</li>
   </ul>
