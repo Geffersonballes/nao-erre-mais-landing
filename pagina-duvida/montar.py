@@ -25,7 +25,7 @@ CIDADES = {
                 "<p><b>Outras matérias e outros cargos:</b> não serve.</p>")],
         infantil="Educação Infantil: o curso serve só em parte. Veja nas perguntas abaixo.",
         avulso="Português e Matemática são cursos à parte: " + EXTRA + " cada, só se você adicionar.",
-        gratis="material grátis de História e Leis do Município", gratis_art="o", convite="Material grátis pelo WhatsApp, sem precisar comprar: História e Leis do Município"),
+        gratis="material grátis de História e Leis do Município", gratis_art="o", convite="Grátis pelo WhatsApp, sem precisar comprar: 6 aulas em vídeo, apostila e simulado de História e Leis do Município"),
     "lucas": dict(pasta="lucas-do-rio-verde", nome="Lucas do Rio Verde", curto="Lucas do Rio Verde MT", prova="14/02/2027", iso="2027-02-14", off="nkedhhm5", promo="31/01/2027", promo_iso="2027-01-31", depois="R$ 77,00", preco="R$ 47,00", parc="R$ 4,86", total="R$ 58,32", cod="LUCAS",
         pontos="50 dos 80", edital=["<b>R$ 6.255,47</b> vencimento base do cargo, 30 horas semanais, para cadastro de reserva"], banca="com a banca Selecon",
         duvidas=[("Piaget, Vygotsky, Wallon e Ausubel", "Na questão, você sabe quem disse o quê?"),
@@ -33,7 +33,7 @@ CIDADES = {
                  ("Paulo Freire, LDB e BNCC", "Você já leu. E, mesmo assim, erra a questão?")],
         fora="Português, Legislação da Administração Pública e redação", cargo=[],
         avulso="Português é um curso à parte: " + EXTRA + ", só se você adicionar.",
-        gratis="amostra grátis de Tendências Pedagógicas", gratis_art="a", convite="Amostra grátis no WhatsApp: Tendências Pedagógicas"),
+        gratis="material grátis de Administração Pública e Leis do Município", gratis_art="o", convite="Grátis pelo WhatsApp, sem precisar comprar: 5 aulas em vídeo, 2 apostilas e 2 simulados de Administração Pública e Leis do Município"),
 }
 FOTOS = [   # arquivo, legenda, segundos na tela, descrição. Telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
     ("2-por-dentro", "Por dentro da apostila", 8, "Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)"),
