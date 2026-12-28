@@ -14,10 +14,10 @@ TEMAS = ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da E
          "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"]
 CIDADES = {
     "barradogarcas": dict(pasta="barra-do-garcas", nome="Barra do Garças", curto="Barra do Garças MT", prova="31/01/2027", iso="2027-01-31", off="iiafweaf", cod="BARRA",
-        pontos="40 dos 70", edital=["<b>R$ 5.771,96</b> salário inicial do cargo, 30 horas semanais", "<b>254</b> vagas imediatas: Anos Iniciais e Educação Infantil"], banca="com a banca organizadora do concurso",
+        pontos="40 dos 70", edital=["<b>R$ 5.771,96</b> salário inicial, 30 horas semanais", "<b>254</b> vagas imediatas: Anos Iniciais e Educação Infantil"], banca="com a banca organizadora do concurso",
         serve="Quais são os 9 temas? Servem para o meu cargo?",
         cobre=["Servem para boa parte de Conhecimentos Específicos, nos Anos Iniciais e na Educação Infantil.",
-               "<b>Na Educação Infantil</b>, tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não tem de acolhimento nem de organização dos espaços, e nem todos os 9 temas caem.",
+               "<b>Na Educação Infantil</b>, tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não tem de acolhimento, organização dos espaços nem segurança das crianças, e nem todos os 9 temas caem.",
                "<b>Outras partes da prova ficam de fora:</b> Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação."],
         avulso="Português e Matemática são à parte: " + EXTRA + " cada, só se você adicionar.",
         gratis="material grátis de História e Leis do Município", gratis_art="o", convite="Grátis no WhatsApp, à parte do curso: História e Leis do Município"),
@@ -31,8 +31,8 @@ CIDADES = {
 }
 FOTOS = [   # telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
     ("1-apostilas", "9 apostilas em PDF, uma por tema", "Capas das 9 apostilas do curso: " + "; ".join(TEMAS)),
-    ("2-por-dentro", "Por dentro da apostila", "Partes da apostila de Tendências Pedagógicas: título do capítulo 6 e os quadros Pegadinhas e Curiosidades"),
-    ("3-simulado", "Simulado: qual você marcaria?", "Questão do simulado: um estudo de caso e quatro alternativas"),
+    ("2-por-dentro", "Por dentro da apostila", "Duas páginas da apostila de Tendências Pedagógicas e a explicação: caixas vermelhas mostram as confusões que mais derrubam candidatos"),
+    ("3-questao", "Qual você marcaria?", "Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas"),
     ("4-aula", "Vídeos de cerca de 3 minutos", "Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?"),
     ("5-simuladao", "Simuladão de 30 questões", "Tela da questão 1 de 30 do Simuladão"),
 ]
@@ -54,7 +54,7 @@ def pagina(atual, c):
         ("serve", c["serve"],
          f"<p><b>Os 9 temas:</b> {'; '.join(TEMAS)}.</p>" + "".join(f"<p>{x}</p>" for x in c["cobre"])),
         ("tempo", "Ainda dá tempo até a prova?",
-         "<p>Dá para começar hoje. São menos de 6 horas de vídeo ao todo, em aulas de cerca de 3 minutos, e o simulado mostra o que rever primeiro.</p>"),
+         "<p>Dá para começar hoje. São menos de 6 horas de aula, em vídeos de cerca de 3 minutos, e o simulado mostra o que rever primeiro.</p>"),
         ("gratis", "Isso não tem de graça na internet?",
          "<p>Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada.</p>"),
         ("seguro", "É seguro? Como eu recebo?",
