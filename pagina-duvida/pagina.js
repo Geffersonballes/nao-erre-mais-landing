@@ -29,20 +29,48 @@ document.querySelectorAll('a.cta').forEach(a => {
 });
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
-/* fotos do material: dedo, setas da tela ou do teclado; mede se a pessoa passou as fotos */
+/* fotos do material: passam sozinhas (a página vira) enquanto estão na tela e param de vez quando a pessoa mexe (dedo, seta, toque ou teclado) */
 (() => {
-  const f = document.getElementById('fotos'), fig = [...f.children], bs = document.querySelectorAll('.passa button'), conta = document.getElementById('conta');
-  let i = 0, medido = false;
+  const f = document.getElementById('fotos'), fig = [...f.children], n = fig.length, passa = document.querySelector('.passa'), tr = [...passa.querySelectorAll('.tr i')], conta = document.getElementById('conta');
   const calmo = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mostra = () => { conta.textContent = (i + 1) + ' de ' + fig.length; bs[0].disabled = i === 0; bs[1].disabled = i === fig.length - 1; };
-  f.addEventListener('scroll', () => {
-    const fim = f.scrollLeft + f.clientWidth >= f.scrollWidth - 4;
-    i = fim ? fig.length - 1 : Math.min(fig.length - 1, Math.round(f.scrollLeft / (fig[1].offsetLeft - fig[0].offsetLeft)));
-    mostra();
-    if (i && !medido) { medido = true; marca('fotos_passou'); }
-  }, { passive: true });
-  bs.forEach(b => b.addEventListener('click', () => { const n = i + Number(b.dataset.p); if (fig[n]) f.scrollTo({ left: fig[n].offsetLeft - fig[0].offsetLeft, behavior: calmo ? 'auto' : 'smooth' }); }));
-  mostra();
+  let i = 0, solto = !calmo, visto = false, pausa = false, x0 = null, dx = 0, medido = false;
+  const anda = () => passa.classList.toggle('parado', !visto || pausa || document.hidden);
+  const mostra = () => {
+    fig.forEach((g, k) => {
+      const d = (k - i + n) % n, novo = d === n - 1 ? -1 : d;
+      g.classList.toggle('volta', Math.abs(novo - Number(g.dataset.d)) > 1);   /* a que dá a volta na pilha não cruza a tela */
+      g.dataset.d = novo;
+    });
+    tr.forEach((t, k) => { t.className = k < i || (k === i && !solto) ? 'ja' : k === i ? 'anda' : ''; t.style.setProperty('--t', fig[k].dataset.t + 's'); });
+    conta.textContent = (i + 1) + ' de ' + n;
+  };
+  const vai = p => { i = (i + p + n) % n; mostra(); };
+  const mexeu = p => { solto = false; if (!medido) { medido = true; marca('fotos_passou'); } conta.setAttribute('aria-live', 'polite'); vai(p); };
+  passa.addEventListener('animationend', () => { if (solto) vai(1); });
+  passa.querySelectorAll('button').forEach(b => b.addEventListener('click', () => mexeu(Number(b.dataset.p))));
+  f.addEventListener('keydown', e => { if (!e.altKey && !e.ctrlKey && !e.metaKey && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); mexeu(e.key === 'ArrowRight' ? 1 : -1); } });
+  f.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { pausa = true; anda(); } });
+  f.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && x0 === null) { pausa = false; anda(); } });
+  document.addEventListener('visibilitychange', anda);
+  f.addEventListener('dragstart', e => e.preventDefault());
+  f.addEventListener('pointerdown', e => { if (e.button || !e.isPrimary) return; x0 = e.clientX; dx = 0; pausa = true; anda(); });
+  addEventListener('pointermove', e => {
+    if (x0 === null || !e.isPrimary) return;
+    dx = e.clientX - x0; f.classList.add('dedo'); f.style.setProperty('--x', dx * .5 + 'px'); f.style.setProperty('--g', Math.max(-80, Math.min(0, dx * .3)) + 'deg');
+  });
+  const larga = ok => e => {
+    if (x0 === null || !e.isPrimary) return;
+    x0 = null; f.classList.remove('dedo'); f.style.removeProperty('--x'); f.style.removeProperty('--g');
+    pausa = e.pointerType === 'mouse' && f.matches(':hover'); anda();
+    if (!ok) return;
+    if (Math.abs(dx) > 40) return mexeu(dx < 0 ? 1 : -1);
+    if (Math.abs(dx) >= 8) { solto = false; return mostra(); }
+    const g = e.target.closest && e.target.closest('#fotos figure');
+    if (g) { if (g.dataset.d !== '0') mexeu(g.dataset.d === '-1' ? -1 : 1); else { solto = false; mostra(); } }
+  };
+  addEventListener('pointerup', larga(true)); addEventListener('pointercancel', larga(false));
+  if ('IntersectionObserver' in window) new IntersectionObserver(es => { visto = es[es.length - 1].isIntersecting; anda(); }, { threshold: .6 }).observe(passa);
+  anda(); mostra();
 })();
 
 if ('IntersectionObserver' in window) {

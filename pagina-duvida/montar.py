@@ -13,7 +13,7 @@ WA = "556592478366"
 TEMAS = ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática",
          "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"]
 CIDADES = {
-    "barradogarcas": dict(pasta="barra-do-garcas", nome="Barra do Garças", curto="Barra do Garças MT", prova="31/01/2027", iso="2027-01-31", off="iiafweaf", promo="17/01/2027", promo_iso="2027-01-17", depois="R$ 67,00", preco="R$ 47,00", parc="R$ 4,86", total="R$ 58,32", cod="BARRA",
+    "barradogarcas": dict(pasta="barra-do-garcas", nome="Barra do Garças", curto="Barra do Garças MT", prova="31/01/2027", iso="2027-01-31", off="iiafweaf", promo="17/01/2027", promo_iso="2027-01-17", depois="R$ 77,00", preco="R$ 47,00", parc="R$ 4,86", total="R$ 58,32", cod="BARRA",
         pontos="40 dos 70", edital=["<b>R$ 5.771,96</b> salário inicial, 30 horas semanais", "<b>254</b> vagas imediatas: Anos Iniciais e Educação Infantil"], banca="com a banca organizadora do concurso",
         duvidas=[("Piaget, Vygotsky e Wallon", "Na questão, você sabe quem disse o quê?"),
                  ("Avaliação", "Duas alternativas parecem certas. Qual marcar?"),
@@ -26,7 +26,7 @@ CIDADES = {
         infantil="Educação Infantil: o curso serve só em parte. Veja nas perguntas abaixo.",
         avulso="Português e Matemática são cursos à parte: " + EXTRA + " cada, só se você adicionar.",
         gratis="material grátis de História e Leis do Município", gratis_art="o", convite="Material grátis pelo WhatsApp, sem precisar comprar: História e Leis do Município"),
-    "lucas": dict(pasta="lucas-do-rio-verde", nome="Lucas do Rio Verde", curto="Lucas do Rio Verde MT", prova="14/02/2027", iso="2027-02-14", off="nkedhhm5", promo="31/01/2027", promo_iso="2027-01-31", depois="R$ 67,00", preco="R$ 47,00", parc="R$ 4,86", total="R$ 58,32", cod="LUCAS",
+    "lucas": dict(pasta="lucas-do-rio-verde", nome="Lucas do Rio Verde", curto="Lucas do Rio Verde MT", prova="14/02/2027", iso="2027-02-14", off="nkedhhm5", promo="31/01/2027", promo_iso="2027-01-31", depois="R$ 77,00", preco="R$ 47,00", parc="R$ 4,86", total="R$ 58,32", cod="LUCAS",
         pontos="50 dos 80", edital=["<b>R$ 6.255,47</b> vencimento base do cargo, 30 horas semanais, para cadastro de reserva"], banca="com a banca Selecon",
         duvidas=[("Piaget, Vygotsky, Wallon e Ausubel", "Na questão, você sabe quem disse o quê?"),
                  ("Avaliação", "Duas alternativas parecem certas. Qual marcar?"),
@@ -35,11 +35,11 @@ CIDADES = {
         avulso="Português é um curso à parte: " + EXTRA + ", só se você adicionar.",
         gratis="amostra grátis de Tendências Pedagógicas", gratis_art="a", convite="Amostra grátis no WhatsApp: Tendências Pedagógicas"),
 }
-FOTOS = [   # telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
-    ("2-por-dentro", "Por dentro da apostila", "Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)"),
-    ("3-questao", "Qual você marcaria?", "Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas"),
-    ("4-aula", "Uma aula em vídeo", "Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?"),
-    ("5-simuladao", "Simuladão de 30 questões", "Tela da questão 1 de 30 do Simuladão"),
+FOTOS = [   # arquivo, legenda, segundos na tela, descrição. Telas e páginas verdadeiras do curso; quem monta é o carrossel.py (pasta do cliente)
+    ("2-por-dentro", "Por dentro da apostila", 8, "Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)"),
+    ("3-questao", "Qual você marcaria?", 13, "Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas"),
+    ("4-aula", "Uma aula em vídeo", 5, "Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?"),
+    ("5-simuladao", "Simuladão de 30 questões", 13, "Tela da questão 1 de 30 do Simuladão"),
 ]
 ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.700-6.100c-.3-.1-1.500-.7-1.800-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.700-1 2.300 0 1.300 1 2.600 1.100 2.800.1.2 1.900 3 4.700 4.200 1.700.7 2.400.8 3.300.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.3z"/></svg>'
 
@@ -74,7 +74,7 @@ def pagina(atual, c):
     ]
     dados = {"@context": "https://schema.org", "@graph": [
         {"@type": "Course", "@id": url + "#curso", "name": f"Método Não Erre Mais! Pedagogia para o concurso de {c['nome']} - MT", "url": url, "inLanguage": "pt-BR",
-         "description": f"Curso online de Pedagogia e leis da educação para quem vai fazer o concurso de professor de {c['nome']} - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.",
+         "description": f"Curso online de Pedagogia, com Conhecimentos Específicos e Legislação Educacional, para quem vai fazer o concurso de professor de {c['nome']} - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.",
          "image": D + "/tour_capa.jpg", "teaches": TEMAS,
          "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": D + "/"},
          "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}},
@@ -82,7 +82,7 @@ def pagina(atual, c):
         {"@type": "FAQPage", "@id": url + "#duvidas", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": limpo(r)}} for _, q, r in faq]}]}
 
     titulo = f"Concurso {c['curto']}: Pedagogia | Método Não Erre Mais!"
-    desc = f"Vai fazer o concurso de professor de {c['nome']} - MT? Curso online de Pedagogia e leis da educação: vídeos curtos, apostila em PDF e simulado. {PRECO}."
+    desc = f"Concurso de professor de {c['nome']} - MT: curso online de Pedagogia, Conhecimentos Específicos e Legislação Educacional. Vídeos, apostilas e simulado. {PRECO}."
     cab = atual[:atual.index("</head>")].replace("edite o index.html) */", "edite pagina-duvida/montar.py) */")
     cab = re.sub(r"<style>[\s\S]*?</style>", lambda m: "<style>\n" + (AQUI / "estilo.css").read_text(encoding="utf-8") + "</style>", cab, count=1)
     cab = re.sub(r"<title>[^<]*</title>", f"<title>{escape(titulo)}</title>", cab)
@@ -94,7 +94,7 @@ def pagina(atual, c):
     assert "og:image" in cab and cab.count("<title>") == 1
     cab += '<script type="application/ld+json">' + json.dumps(dados, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 
-    fotos = "\n".join(f'    <figure><img src="/img/material/{n}.webp?v=3" width="1200" height="1000" alt="{escape(alt)}" loading="lazy" decoding="async"><figcaption>{leg}</figcaption></figure>' for n, leg, alt in FOTOS)
+    fotos = "\n".join(f'    <figure data-d="{(0, 1, 2, -1)[k]}" data-t="{seg}"><img src="/img/material/{n}.webp?v=4" width="1200" height="1000" alt="{escape(alt)}" loading="lazy" decoding="async"><figcaption>{leg}</figcaption></figure>' for k, (n, leg, seg, alt) in enumerate(FOTOS))
     corpo = f"""</head>
 <body>
 <div class="faixa">Concurso de {c['nome']} - MT · Prova prevista para {c['prova']} <span class="dias" data-prova="{c['iso']}"></span></div>
@@ -109,7 +109,7 @@ def pagina(atual, c):
   </div>
   <div class="compra">
     {bt('cta_topo')}
-    <p class="oque"><b>Método Não Erre Mais! Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
+    <p class="oque"><b>Método Não Erre Mais! Curso online de Pedagogia para concursos: só Conhecimentos Específicos e Legislação Educacional.</b></p>
     <p class="gar">Promoção até {c['promo'][:5]}. Depois, {c['depois']}.<br>7 dias para pedir o dinheiro de volta.</p>
   </div>
   <ul class="edital" aria-label="Dados do edital">
@@ -131,10 +131,11 @@ def pagina(atual, c):
   <h2>Espie o método por dentro</h2>
   <img class="capas" src="/img/material/capas-9.webp?v=1" width="1136" height="728" alt="Capas das 9 apostilas do curso: {'; '.join(TEMAS)}" loading="lazy" decoding="async">
   <p class="dir"><b>Direto ao ponto, sem enrolação.</b> 9 apostilas objetivas, vídeos de cerca de 3 minutos e mais de 800 questões comentadas. 6 meses de acesso.</p>
-  <div class="fotos" id="fotos" tabindex="0" role="group" aria-label="Fotos do material: deslize para o lado">
+  <div class="fotos" id="fotos" tabindex="0" role="group" aria-label="Fotos do material: passe com o dedo ou com as setas">
 {fotos}
   </div>
-  <div class="passa"><button type="button" data-p="-1" aria-label="Foto anterior">‹</button><span id="conta">1 de {len(FOTOS)}</span><button type="button" data-p="1" aria-label="Próxima foto">›</button></div>
+  <noscript><style>.fotos{{display:block}}.fotos figure{{margin:0 auto 12px;transform:none!important;opacity:1!important}}.passa{{display:none}}</style></noscript>
+  <div class="passa"><button type="button" data-p="-1" aria-label="Foto anterior">‹</button><span class="meio"><span class="tr" aria-hidden="true">{"<i></i>" * len(FOTOS)}</span><span id="conta">1 de {len(FOTOS)}</span></span><button type="button" data-p="1" aria-label="Próxima foto">›</button></div>
   <div id="preco">
     <p class="promo">Promoção válida até {c['promo']}</p>
     <p class="preco">{PRECO} <small>à vista</small></p>
