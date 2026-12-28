@@ -14,7 +14,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Método Não Erre Mais!">
 <meta property="og:url" content="https://naoerremais.engajadamente.cloud/barra-do-garcas/">
-<meta property="og:title" content="Você estuda e, na prova, mistura tudo?">
+<meta property="og:title" content="Você lê, grifa, resume. E na hora da questão?">
 <meta property="og:description" content="Vai fazer o concurso de professor de Barra do Garças - MT? Curso online de Pedagogia e leis da educação: vídeos curtos, apostila em PDF e simulado. R$ 47,00.">
 <meta property="og:image" content="https://naoerremais.engajadamente.cloud/tour_capa.jpg">
 <meta property="og:image:width" content="1280">
@@ -39,7 +39,7 @@ h1,h2{color:var(--azul);font-weight:800;line-height:1.18;text-wrap:balance}
 h1{font-size:clamp(1.62rem,7.3vw,2.7rem)}
 h2{font-size:1.6rem;margin-bottom:18px}
 .col{width:min(680px,100% - 40px);margin-inline:auto}
-section{padding:40px 0;scroll-margin-top:8px}
+section{padding:32px 0;scroll-margin-top:8px}
 .alt{background:var(--branco)}
 .n{font-size:1rem;color:var(--sec);line-height:1.45;text-wrap:balance}
 
@@ -56,7 +56,7 @@ section{padding:40px 0;scroll-margin-top:8px}
 .compra{max-width:460px;margin:24px auto 0}
 
 /* 1. topo: o professor "em pé" em cima do botão */
-.topo{padding:18px 0 30px}
+.topo{padding:18px 0 26px}
 .dupla{display:grid;grid-template-columns:1fr 40%;gap:8px;align-items:end;margin-top:4px}
 .dupla .sub{align-self:center;font-size:1.06rem;line-height:1.4;padding:6px 0 10px}
 .dupla figure{position:relative}
@@ -68,23 +68,23 @@ section{padding:40px 0;scroll-margin-top:8px}
 .topo .gar{font-weight:700;font-size:1.03rem;line-height:1.3}
 .topo .oque{padding-top:4px}
 .topo .diz .sub{padding:0 0 6px}
-.topo .capas{display:block;width:158px;height:auto;margin:0 0 0 -4px}
-@media(max-width:359px){.topo .capas{display:none}.topo .diz{align-self:center}}
-@media(min-width:760px){.topo .capas{width:230px;margin-top:10px}.topo .diz .sub{padding-bottom:14px}}
+.topo .conf{margin-bottom:12px;border-left:6px solid var(--amarelo);padding:1px 0 1px 11px;font-weight:800;font-size:1.16rem;line-height:1.28;color:var(--azul)}
 .edital{list-style:none;display:grid;grid-template-columns:1.12fr 1fr;gap:8px;margin-top:16px;text-align:center}
 .edital li{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:10px 8px;font-size:1rem;line-height:1.3;text-wrap:balance}
 .edital b{display:block;font-size:1.6rem;font-weight:800;color:var(--azul);line-height:1.2}
 .edital .largo,.edital li:first-child:nth-last-child(2){grid-column:1/-1}
 
 /* 2. dúvidas */
-.per{list-style:none;display:grid;gap:18px}
-.per li{border-left:5px solid var(--amarelo);padding:2px 0 2px 14px;font-weight:700;line-height:1.35;color:var(--azul)}
+.per{list-style:none;display:grid;gap:16px}
+.per li{border-left:5px solid var(--amarelo);text-wrap:balance;padding:1px 0 1px 14px;line-height:1.35;color:var(--texto)}
+.per b{display:block;font-size:1.18rem;font-weight:800;line-height:1.25;color:var(--azul)}
 .vira{margin-top:20px;font-size:1.3rem;font-weight:800;line-height:1.3;color:var(--azul);text-align:center;text-wrap:balance}
 
-.lista{list-style:none;display:grid;gap:14px}
-.lista li{position:relative;padding-left:34px;line-height:1.4}
-.lista li::before{content:"";position:absolute;left:4px;top:.32em;width:15px;height:8px;border-left:3px solid var(--verde);border-bottom:3px solid var(--verde);transform:rotate(-45deg)}
-
+.capas{width:calc(100% + 28px);max-width:none;margin:-4px -14px 10px}
+.dir{text-align:center;line-height:1.4;text-wrap:balance;margin-bottom:18px}
+.dir b{display:block;font-size:1.3rem;font-weight:800;line-height:1.25;color:var(--azul);margin-bottom:6px}
+#fim .antes{margin-top:16px;font-weight:600}
+#fim .antes a{display:inline-block;text-wrap:balance;padding:6px 0}
 /* 3. fotos do material: deslizam para o lado, a próxima sempre aparece um pedaço */
 .fotos{display:flex;gap:12px;margin-inline:-20px;padding-inline:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .fotos::-webkit-scrollbar{display:none}
@@ -94,18 +94,6 @@ section{padding:40px 0;scroll-margin-top:8px}
 .passa{display:flex;align-items:center;justify-content:center;gap:14px;margin:12px 0 22px;font-weight:700;color:var(--sec);font-size:1rem}
 .passa button{width:48px;height:48px;border-radius:50%;border:2px solid var(--azul);background:var(--branco);color:var(--azul);font:800 1.7rem/1 var(--f);cursor:pointer;padding-bottom:4px}
 .passa button:disabled{opacity:.35;cursor:default}
-/* 4. vídeo do professor */
-#quem h2{margin-bottom:10px}
-#quem .nome{font-weight:800;font-size:1.25rem;color:var(--azul);line-height:1.25}
-#quem .cargo{font-weight:600;line-height:1.35}
-#quem .antes{margin-top:12px;font-weight:600}
-#quem .antes a{display:inline-block;padding:6px 0}
-.tour-v{position:relative;display:block;width:100%;margin:14px 0;padding:0;border:0;border-radius:12px;overflow:hidden;background:var(--azul);cursor:pointer;font:inherit}
-.tour-v img,.tour-v video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.tour-play{position:absolute;left:19%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;background:var(--amarelo)}
-.tour-play::after{content:"";position:absolute;left:28px;top:21px;border-left:24px solid var(--azul);border-top:15px solid transparent;border-bottom:15px solid transparent}
-.tour-dur{position:absolute;left:10px;bottom:10px;background:var(--azul);color:#fff;font-weight:700;font-size:1rem;line-height:1.3;padding:4px 10px;border-radius:6px}
-
 .faq{display:grid;gap:10px}
 .faq details{border:1px solid var(--borda);border-radius:12px;background:var(--branco);scroll-margin-top:14px}
 .faq summary{list-style:none;cursor:pointer;position:relative;padding:15px 46px 15px 16px;font-weight:700;color:var(--azul);line-height:1.35}
@@ -119,7 +107,7 @@ section{padding:40px 0;scroll-margin-top:8px}
 #fim h2{margin-bottom:10px}
 #fim .compra{display:grid;gap:12px}
 #preco{text-align:center;margin:26px auto 0;max-width:460px;border:2px solid var(--azul);border-radius:14px;background:var(--branco);padding:22px 18px;display:grid;gap:12px;scroll-margin-top:12px}
-.de{color:var(--sec);font-weight:700;font-size:1.15rem}
+.promo{justify-self:center;background:var(--amarelo);color:var(--azul);font-weight:800;font-size:1.08rem;line-height:1.3;padding:5px 12px;border-radius:6px}
 .preco{font-size:2.9rem;font-weight:800;color:var(--azul);line-height:1.05}
 .preco small{font-size:1.1rem}
 
@@ -161,22 +149,22 @@ fbq('track','PageView');
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18645302783');</script>
 <!-- Microsoft Clarity (projeto próprio "Nao Erre Mais", zxa20ssbu3, desde 22/12/2026) -->
 <script>if(!window.NEM_INTERNO)(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zxa20ssbu3");</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://naoerremais.engajadamente.cloud/barra-do-garcas/#curso", "name": "Método Não Erre Mais! Pedagogia para o concurso de Barra do Garças - MT", "url": "https://naoerremais.engajadamente.cloud/barra-do-garcas/", "inLanguage": "pt-BR", "description": "Curso online de Pedagogia e leis da educação para quem vai fazer o concurso de professor de Barra do Garças - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.", "image": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "teaches": ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática", "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"], "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": "https://naoerremais.engajadamente.cloud/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "BRL", "category": "Paid", "availability": "https://schema.org/InStock", "url": "https://naoerremais.engajadamente.cloud/barra-do-garcas/"}}, {"@type": "VideoObject", "@id": "https://naoerremais.engajadamente.cloud/barra-do-garcas/#video", "name": "Prof. Romário Costa fala do Método Não Erre Mais!", "description": "O professor fala do curso e mostra por dentro os temas, as aulas em vídeo, a apostila em PDF e o simulado.", "thumbnailUrl": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "contentUrl": "https://naoerremais.engajadamente.cloud/video/curso2-720.mp4", "uploadDate": "2026-12-26T12:00:00-04:00", "duration": "PT58S", "inLanguage": "pt-BR"}, {"@type": "FAQPage", "@id": "https://naoerremais.engajadamente.cloud/barra-do-garcas/#duvidas", "mainEntity": [{"@type": "Question", "name": "Quais são os 9 temas? Servem para o meu cargo?", "acceptedAnswer": {"@type": "Answer", "text": "Os 9 temas: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional. Servem para boa parte de Conhecimentos Específicos, nos Anos Iniciais e na Educação Infantil. Na Educação Infantil, tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não tem de acolhimento, organização dos espaços nem segurança das crianças, e nem todos os 9 temas caem. Outras partes da prova ficam de fora: Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação."}}, {"@type": "Question", "name": "Ainda dá tempo até a prova?", "acceptedAnswer": {"@type": "Answer", "text": "Dá para começar hoje. São menos de 6 horas de aula, em vídeos de cerca de 3 minutos, e o simulado mostra o que rever primeiro."}}, {"@type": "Question", "name": "Isso não tem de graça na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada."}}, {"@type": "Question", "name": "É seguro? Como eu recebo?", "acceptedAnswer": {"@type": "Answer", "text": "O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail, e você assiste no celular ou no computador. Travou? A gente ajuda no WhatsApp."}}, {"@type": "Question", "name": "Como peço o dinheiro de volta?", "acceptedAnswer": {"@type": "Answer", "text": "Em até 7 dias da compra, em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "@id": "https://naoerremais.engajadamente.cloud/barra-do-garcas/#curso", "name": "Método Não Erre Mais! Pedagogia para o concurso de Barra do Garças - MT", "url": "https://naoerremais.engajadamente.cloud/barra-do-garcas/", "inLanguage": "pt-BR", "description": "Curso online de Pedagogia e leis da educação para quem vai fazer o concurso de professor de Barra do Garças - MT: vídeos curtos, apostila em PDF de cada tema e simulado com mais de 800 questões comentadas.", "image": "https://naoerremais.engajadamente.cloud/tour_capa.jpg", "teaches": ["Tendências Pedagógicas", "Teorias da Aprendizagem", "Sociologia da Educação", "Avaliação da Aprendizagem", "Currículo e Didática", "BNCC (Educação Infantil e Anos Iniciais)", "Alfabetização e Letramento", "Direito à Educação, Inclusão e Diversidade", "Legislação Educacional"], "provider": {"@type": "Organization", "name": "Método Não Erre Mais!", "url": "https://naoerremais.engajadamente.cloud/"}, "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "Online", "instructor": {"@type": "Person", "name": "Romário Costa", "jobTitle": "Formador de professores na rede municipal de Sapezal (MT)"}}, "offers": {"@type": "Offer", "price": "47.00", "priceCurrency": "BRL", "priceValidUntil": "2027-01-17", "category": "Paid", "availability": "https://schema.org/InStock", "url": "https://naoerremais.engajadamente.cloud/barra-do-garcas/"}}, {"@type": "FAQPage", "@id": "https://naoerremais.engajadamente.cloud/barra-do-garcas/#duvidas", "mainEntity": [{"@type": "Question", "name": "O curso cobre todo o edital?", "acceptedAnswer": {"@type": "Answer", "text": "Não. É só de Conhecimentos Específicos, a parte que mais vale pontos. Comparamos os assuntos do edital com os nomes das 103 aulas: vários aparecem só em parte e, na Educação Infantil, alguns não têm aula. Ficam de fora: Português, Raciocínio Lógico e Matemático, História de Barra do Garças, leis municipais, regras do serviço público e redação. Os 9 temas: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional."}}, {"@type": "Question", "name": "Serve para Anos Iniciais e Educação Infantil?", "acceptedAnswer": {"@type": "Answer", "text": "Anos Iniciais: é onde o curso mais bate com o edital. Educação Infantil: serve em parte. Tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não há aula de história da educação infantil, acolhimento, passagem para o ensino fundamental, organização dos espaços nem cuidados de saúde, higiene, alimentação e segurança. E nem tudo do curso cai para esse cargo: Tendências Pedagógicas, Sociologia da Educação e a parte de Anos Iniciais não estão nesse edital. Outras matérias e outros cargos: não serve."}}, {"@type": "Question", "name": "Ainda dá tempo até a prova?", "acceptedAnswer": {"@type": "Answer", "text": "Dá para começar hoje. São menos de 6 horas de aula, em vídeos de cerca de 3 minutos, e o simulado mostra o que rever primeiro."}}, {"@type": "Question", "name": "Isso não tem de graça na internet?", "acceptedAnswer": {"@type": "Answer", "text": "Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada."}}, {"@type": "Question", "name": "Quem é o professor?", "acceptedAnswer": {"@type": "Answer", "text": "Prof. Romário Costa. Forma professores na rede municipal de Sapezal (MT)."}}, {"@type": "Question", "name": "É seguro? E se eu não gostar?", "acceptedAnswer": {"@type": "Answer", "text": "O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail e abre no celular ou no computador. Travou? A gente ajuda no WhatsApp. Não gostou? Em até 7 dias da compra, peça em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%."}}]}]}</script>
 </head>
 <body>
 <div class="faixa">Concurso de Barra do Garças - MT · Prova prevista para 31/01/2027 <span class="dias" data-prova="2027-01-31"></span></div>
 <main>
 <section class="topo"><div class="col">
-  <h1>Professor(a) Pedagogo(a), você estuda e, na prova, mistura tudo?</h1>
+  <h1>Professor(a) Pedagogo(a), você lê, grifa, resume. E na hora da questão?</h1>
   <div class="dupla">
-    <div class="diz"><p class="sub">Às vezes, só um detalhe separa a certa da errada. O Método Não Erre Mais! mostra qual é.</p>
-    <img class="capas" src="/img/material/capas-topo.webp" width="546" height="203" alt="Capas de 3 das 9 apostilas do curso" decoding="async"></div>
+    <div class="diz"><p class="sub">Às vezes, só um detalhe separa a certa da errada.</p>
+    <p class="conf">Curso conferido com o edital de Barra do Garças</p></div>
     <figure><img src="/img/professor-romario.webp?v=1" width="640" height="786" alt="Prof. Romário Costa" fetchpriority="high" decoding="async"><figcaption>Prof. Romário</figcaption></figure>
   </div>
   <div class="compra">
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10&split=1" data-ev="cta_topo">Quero ser aprovado · R$&nbsp;47,00</a>
-    <p class="oque"><b>Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
-    <p class="gar">7 dias para pedir o dinheiro de volta.</p>
+    <p class="oque"><b>Método Não Erre Mais! Curso online só de Específicos: Pedagogia e leis da educação.</b></p>
+    <p class="gar">Promoção até 17/01. Depois, R$&nbsp;67,00.<br>7 dias para pedir o dinheiro de volta.</p>
   </div>
   <ul class="edital" aria-label="Dados do edital">
     <li><b>R$&nbsp;5.771,96</b> salário inicial, 30 horas semanais</li><li><b>254</b> vagas imediatas: Anos Iniciais e Educação Infantil</li><li class="largo"><b>40 dos 70 pontos</b> da prova objetiva são de Específicos</li>
@@ -184,70 +172,55 @@ fbq('track','PageView');
 </div></section>
 
 <section id="duvidas" class="alt"><div class="col">
-  <h2>Você tem essa dúvida?</h2>
+  <h2>Está no edital de Barra do Garças</h2>
   <ul class="per">
-    <li>Duas alternativas parecem certas. Qual marcar?</li>
-    <li>Piaget, Vygotsky, Wallon: quem disse o quê?</li>
-    <li>Já leu Paulo Freire, a LDB e a BNCC, e mesmo assim erra a questão?</li>
-    <li>Qual assunto está tirando os seus pontos?</li>
+    <li><b>Piaget, Vygotsky e Wallon</b>Na questão, você sabe quem disse o quê?</li><li><b>Avaliação</b>Duas alternativas parecem certas. Qual marcar?</li><li><b>LDB e BNCC</b>Você já leu. E, mesmo assim, erra a questão?</li>
   </ul>
-  <p class="vira">As respostas estão dentro do curso.</p>
+  <p class="vira">O detalhe que muda a resposta está dentro do curso.</p>
 </div></section>
 
 <section id="recebe"><div class="col" id="oferta">
-  <h2>O que você recebe</h2>
+  <h2>Espie o método por dentro</h2>
+  <img class="capas" src="/img/material/capas-9.webp?v=1" width="1136" height="728" alt="Capas das 9 apostilas do curso: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional" loading="lazy" decoding="async">
+  <p class="dir"><b>Direto ao ponto, sem enrolação.</b> 9 apostilas objetivas, vídeos de cerca de 3 minutos e mais de 800 questões comentadas. 6 meses de acesso.</p>
   <div class="fotos" id="fotos" tabindex="0" role="group" aria-label="Fotos do material: deslize para o lado">
-    <figure><img src="/img/material/2-por-dentro.webp?v=1" width="1200" height="1000" alt="Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)" loading="lazy" decoding="async"><figcaption>Por dentro da apostila</figcaption></figure>
-    <figure><img src="/img/material/3-questao.webp?v=1" width="1200" height="1000" alt="Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas" loading="lazy" decoding="async"><figcaption>Qual você marcaria?</figcaption></figure>
-    <figure><img src="/img/material/1-apostilas.webp?v=1" width="1200" height="1000" alt="Capas das 9 apostilas do curso: Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional" loading="lazy" decoding="async"><figcaption>9 apostilas em PDF, uma por tema</figcaption></figure>
-    <figure><img src="/img/material/4-aula.webp?v=1" width="1200" height="1000" alt="Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?" loading="lazy" decoding="async"><figcaption>Vídeos de cerca de 3 minutos</figcaption></figure>
-    <figure><img src="/img/material/5-simuladao.webp?v=1" width="1200" height="1000" alt="Tela da questão 1 de 30 do Simuladão" loading="lazy" decoding="async"><figcaption>Simuladão de 30 questões</figcaption></figure>
+    <figure><img src="/img/material/2-por-dentro.webp?v=3" width="1200" height="1000" alt="Quadros do capítulo 6 da apostila de Tendências Pedagógicas: Pegadinhas (Libertadora é diferente de Libertária) e Curiosidade (as palavras geradoras no método freireano)" loading="lazy" decoding="async"><figcaption>Por dentro da apostila</figcaption></figure>
+    <figure><img src="/img/material/3-questao.webp?v=3" width="1200" height="1000" alt="Questão da apostila de Tendências Pedagógicas: um estudo de caso e quatro alternativas" loading="lazy" decoding="async"><figcaption>Qual você marcaria?</figcaption></figure>
+    <figure><img src="/img/material/4-aula.webp?v=3" width="1200" height="1000" alt="Cena de uma aula em vídeo com a pergunta: sabe que tendência é essa?" loading="lazy" decoding="async"><figcaption>Uma aula em vídeo</figcaption></figure>
+    <figure><img src="/img/material/5-simuladao.webp?v=3" width="1200" height="1000" alt="Tela da questão 1 de 30 do Simuladão" loading="lazy" decoding="async"><figcaption>Simuladão de 30 questões</figcaption></figure>
   </div>
-  <div class="passa"><button type="button" data-p="-1" aria-label="Foto anterior">‹</button><span id="conta">1 de 5</span><button type="button" data-p="1" aria-label="Próxima foto">›</button></div>
-  <ul class="lista">
-    <li><b>9 apostilas</b> em PDF</li>
-    <li><b>Simulado que mostra onde você erra</b>: mais de 800 questões comentadas</li>
-    <li><b>Mais de 100 vídeos</b> curtos</li>
-    <li><b>6 meses</b> de acesso, no celular ou no computador</li>
-  </ul>
+  <div class="passa"><button type="button" data-p="-1" aria-label="Foto anterior">‹</button><span id="conta">1 de 4</span><button type="button" data-p="1" aria-label="Próxima foto">›</button></div>
   <div id="preco">
-    <p class="de">Custava <s>R$&nbsp;97,00</s> até 23/12/2026</p>
+    <p class="promo">Promoção válida até 17/01/2027</p>
     <p class="preco">R$&nbsp;47,00 <small>à vista</small></p>
     <p class="n">no Pix, no cartão ou em 12x de R$&nbsp;4,86 (total R$&nbsp;58,32)</p>
+    <p class="n"><b>Depois dessa data: R$&nbsp;67,00.</b></p>
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10&split=1" data-ev="cta_oferta">Quero ser aprovado</a>
     <p class="n">7 dias para pedir o dinheiro de volta.</p>
-    <p class="n">Português e Matemática são à parte: R$&nbsp;27,97 cada, só se você adicionar.</p>
+    <p class="n"><b>Educação Infantil: o curso serve só em parte. Veja nas perguntas abaixo.</b></p>
+    <p class="n">Português e Matemática são cursos à parte: R$&nbsp;27,97 cada, só se você adicionar.</p>
   </div>
 </div></section>
 
-<section id="quem" class="alt"><div class="col">
-  <h2>Quem fez o curso?</h2>
-  <p class="nome">Prof. Romário Costa</p>
-  <p class="cargo">Forma professores na rede municipal de Sapezal (MT)</p>
-  <button class="tour-v" id="tourV" type="button" aria-label="Assistir ao vídeo do professor, 1 minuto">
-    <img src="/tour_capa.jpg?v=20261224" width="1280" height="720" alt="Prof. Romário Costa fala do curso" loading="lazy" decoding="async">
-    <span class="tour-play" aria-hidden="true"></span><span class="tour-dur">Ouça o professor · 1 min</span>
-  </button>
-  <p class="antes"><a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA">Grátis no WhatsApp, à parte do curso: História e Leis do Município</a></p>
-</div></section>
-
-<section id="faq"><div class="col">
+<section id="faq" class="alt"><div class="col">
   <h2>Ficou alguma dúvida?</h2>
   <div class="faq">
-    <details id="serve"><summary>Quais são os 9 temas? Servem para o meu cargo?</summary><p><b>Os 9 temas:</b> Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional.</p><p>Servem para boa parte de Conhecimentos Específicos, nos Anos Iniciais e na Educação Infantil.</p><p><b>Na Educação Infantil</b>, tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não tem de acolhimento, organização dos espaços nem segurança das crianças, e nem todos os 9 temas caem.</p><p><b>Outras partes da prova ficam de fora:</b> Português, Raciocínio Lógico, História de Barra do Garças, leis municipais, regras do serviço público e redação.</p></details>
+    <details id="serve"><summary>O curso cobre todo o edital?</summary><p><b>Não.</b> É só de Conhecimentos Específicos, a parte que mais vale pontos. Comparamos os assuntos do edital com os nomes das 103 aulas: vários aparecem só em parte e, na Educação Infantil, alguns não têm aula.</p><p><b>Ficam de fora:</b> Português, Raciocínio Lógico e Matemático, História de Barra do Garças, leis municipais, regras do serviço público e redação.</p><p><b>Os 9 temas:</b> Tendências Pedagógicas; Teorias da Aprendizagem; Sociologia da Educação; Avaliação da Aprendizagem; Currículo e Didática; BNCC (Educação Infantil e Anos Iniciais); Alfabetização e Letramento; Direito à Educação, Inclusão e Diversidade; Legislação Educacional.</p></details>
+    <details id="cargo"><summary>Serve para Anos Iniciais e Educação Infantil?</summary><p><b>Anos Iniciais:</b> é onde o curso mais bate com o edital.</p><p><b>Educação Infantil:</b> serve em parte. Tem aula das Diretrizes, do brincar e da rotina da creche e da pré-escola. Não há aula de história da educação infantil, acolhimento, passagem para o ensino fundamental, organização dos espaços nem cuidados de saúde, higiene, alimentação e segurança. E nem tudo do curso cai para esse cargo: Tendências Pedagógicas, Sociologia da Educação e a parte de Anos Iniciais não estão nesse edital.</p><p><b>Outras matérias e outros cargos:</b> não serve.</p></details>
     <details id="tempo"><summary>Ainda dá tempo até a prova?</summary><p>Dá para começar hoje. São menos de 6 horas de aula, em vídeos de cerca de 3 minutos, e o simulado mostra o que rever primeiro.</p></details>
     <details id="gratis"><summary>Isso não tem de graça na internet?</summary><p>Aula solta tem. O simulado do curso mostra em qual assunto você ainda erra, com a questão comentada.</p></details>
-    <details id="seguro"><summary>É seguro? Como eu recebo?</summary><p>O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail, e você assiste no celular ou no computador. Travou? A gente ajuda no WhatsApp.</p></details>
-    <details id="volta"><summary>Como peço o dinheiro de volta?</summary><p>Em até 7 dias da compra, em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%.</p></details>
+    <details id="quem"><summary>Quem é o professor?</summary><p>Prof. Romário Costa. Forma professores na rede municipal de Sapezal (MT).</p></details>
+    <details id="seguro"><summary>É seguro? E se eu não gostar?</summary><p>O pagamento é na Hotmart, uma empresa que vende cursos pela internet. É ela que pede o CPF. O acesso chega no seu e-mail e abre no celular ou no computador. Travou? A gente ajuda no WhatsApp.</p><p>Não gostou? Em até 7 dias da compra, peça em refund.hotmart.com, com o e-mail e o código da compra. A Hotmart devolve 100%.</p></details>
   </div>
 </div></section>
 
-<section id="fim" class="alt"><div class="col">
-  <h2>Cansou de misturar tudo na prova?</h2>
+<section id="fim"><div class="col">
+  <h2>E se o que falta for o método?</h2>
   <div class="compra">
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10&split=1" data-ev="cta_fim">Quero ser aprovado · R$&nbsp;47,00</a>
     <a class="bt2 wa" target="_blank" rel="noopener" data-ev="duvida_fim" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Vim%20pela%20p%C3%A1gina%20do%20M%C3%A9todo%20N%C3%A3o%20Erre%20Mais%20e%20quero%20tirar%20uma%20d%C3%BAvida%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as.%20NEM-BARRA"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2zm0 18.200a8.200 8.200 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8.200 8.200 0 1 1 12 20.200zm4.700-6.100c-.3-.1-1.500-.7-1.800-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300.1-.2 0-.3 0-.5l-.8-1.900c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.700-1 2.300 0 1.300 1 2.600 1.100 2.800.1.2 1.900 3 4.700 4.200 1.700.7 2.400.8 3.300.6.5-.1 1.500-.6 1.700-1.200.2-.6.2-1.100.1-1.200 0-.1-.2-.2-.5-.3z"/></svg>Tirar dúvida no WhatsApp</a>
   </div>
+  <p class="antes"><a class="pede" target="_blank" rel="noopener" data-ev="bonus_whatsapp" href="https://wa.me/556592478366?text=Ol%C3%A1%21%20Quero%20receber%20o%20material%20gr%C3%A1tis%20de%20Hist%C3%B3ria%20e%20Leis%20do%20Munic%C3%ADpio%20da%20turma%20de%20Barra%20do%20Gar%C3%A7as%20e%20tirar%20uma%20d%C3%BAvida.%20NEM-MATERIAL-BARRA">Material grátis pelo WhatsApp, sem precisar comprar: História e Leis do Município</a></p>
 </div></section>
 </main>
 <footer>
@@ -265,7 +238,7 @@ fbq('track','PageView');
 const CHECKOUT_URL = "https://pay.hotmart.com/R108836375E?off=iiafweaf&checkoutMode=10&split=1", PRECO = 47;
 const marca = ev => { try { if (window.clarity) clarity('event', ev); } catch (e) {} };
 const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
-try { if (window.clarity) { clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); clarity('set', 'pagina', 'cara-de-duvida'); } } catch (e) {}
+try { if (window.clarity) { clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); clarity('set', 'pagina', 'edital'); } } catch (e) {}
 
 /* leva UTMs, sck e identificadores do clique para a Hotmart */
 function checkoutComUtm() {
@@ -292,17 +265,6 @@ document.querySelectorAll('a.cta').forEach(a => {
 });
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
-/* vídeo do professor: só carrega quando a pessoa toca; mede até onde ela assiste */
-document.getElementById('tourV').addEventListener('click', ev => {
-  const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
-  v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
-  v.src = '/video/curso2-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
-  d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
-  const p = v.play(); if (p && p.catch) p.catch(() => {});
-  const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
-  v.addEventListener('timeupdate', () => { while (marcos.length && v.duration && v.currentTime / v.duration >= marcos[0][0]) marca(marcos.shift()[1]); });
-  marca('tour_play');
-});
 /* fotos do material: dedo, setas da tela ou do teclado; mede se a pessoa passou as fotos */
 (() => {
   const f = document.getElementById('fotos'), fig = [...f.children], bs = document.querySelectorAll('.passa button'), conta = document.getElementById('conta');
@@ -326,11 +288,11 @@ if ('IntersectionObserver' in window) {
   /* ViewContent: o preço do fechamento apareceu, uma vez por visita */
   const v = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { v.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: PRECO }); } }, { threshold: .35 });
   v.observe(document.getElementById('preco'));
-  /* barra fixa: só quando nenhum outro botão de compra está na tela, e nunca antes do primeiro */
-  const barra = document.getElementById('sticky'), na = new Set(), topo = document.querySelector('.topo');
+  /* barra fixa: só entre o primeiro botão e o preço, quando nenhum botão de compra está na tela */
+  const barra = document.getElementById('sticky'), na = new Set(), topo = document.querySelector('.topo'), preco = document.getElementById('preco');
   const b = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? na.add(e.target) : na.delete(e.target));
-    const on = !na.size && topo.getBoundingClientRect().bottom < innerHeight;
+    const on = !na.size && topo.getBoundingClientRect().bottom < innerHeight && preco.getBoundingClientRect().top > 0;
     barra.classList.toggle('show', on); document.body.classList.toggle('com-barra', on);
   });
   document.querySelectorAll('main a.cta').forEach(a => b.observe(a));

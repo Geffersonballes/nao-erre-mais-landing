@@ -2,7 +2,7 @@
 const CHECKOUT_URL = "{{LINK}}", PRECO = {{PRECO}};
 const marca = ev => { try { if (window.clarity) clarity('event', ev); } catch (e) {} };
 const track = (ev, data) => { try { if (window.fbq) fbq('track', ev, data || {}); } catch (e) {} };
-try { if (window.clarity) { clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); clarity('set', 'pagina', 'cara-de-duvida'); } } catch (e) {}
+try { if (window.clarity) { clarity('set', 'cidade', window.NEM_CIDADE || 'geral'); clarity('set', 'pagina', 'edital'); } } catch (e) {}
 
 /* leva UTMs, sck e identificadores do clique para a Hotmart */
 function checkoutComUtm() {
@@ -29,17 +29,6 @@ document.querySelectorAll('a.cta').forEach(a => {
 });
 document.querySelectorAll('.faq details').forEach(d => d.addEventListener('toggle', () => { if (d.open) marca('duvida_' + d.id); }));
 
-/* vídeo do professor: só carrega quando a pessoa toca; mede até onde ela assiste */
-document.getElementById('tourV').addEventListener('click', ev => {
-  const b = ev.currentTarget, v = document.createElement('video'), d = document.createElement('div');
-  v.controls = true; v.playsInline = true; v.poster = b.querySelector('img').src; v.title = 'O professor fala do curso';
-  v.src = '/video/curso2-' + (innerWidth < 900 ? '720' : '1080') + '.mp4';
-  d.className = 'tour-v'; d.style.cursor = 'default'; d.appendChild(v); b.replaceWith(d); v.focus();
-  const p = v.play(); if (p && p.catch) p.catch(() => {});
-  const marcos = [[.25, 'video_25'], [.5, 'video_50'], [.75, 'video_75'], [.95, 'video_fim']];
-  v.addEventListener('timeupdate', () => { while (marcos.length && v.duration && v.currentTime / v.duration >= marcos[0][0]) marca(marcos.shift()[1]); });
-  marca('tour_play');
-});
 /* fotos do material: dedo, setas da tela ou do teclado; mede se a pessoa passou as fotos */
 (() => {
   const f = document.getElementById('fotos'), fig = [...f.children], bs = document.querySelectorAll('.passa button'), conta = document.getElementById('conta');
@@ -63,11 +52,11 @@ if ('IntersectionObserver' in window) {
   /* ViewContent: o preço do fechamento apareceu, uma vez por visita */
   const v = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { v.disconnect(); track('ViewContent', { content_name: 'Oferta Método Não Erre Mais!', currency: 'BRL', value: PRECO }); } }, { threshold: .35 });
   v.observe(document.getElementById('preco'));
-  /* barra fixa: só quando nenhum outro botão de compra está na tela, e nunca antes do primeiro */
-  const barra = document.getElementById('sticky'), na = new Set(), topo = document.querySelector('.topo');
+  /* barra fixa: só entre o primeiro botão e o preço, quando nenhum botão de compra está na tela */
+  const barra = document.getElementById('sticky'), na = new Set(), topo = document.querySelector('.topo'), preco = document.getElementById('preco');
   const b = new IntersectionObserver(es => {
     es.forEach(e => e.isIntersecting ? na.add(e.target) : na.delete(e.target));
-    const on = !na.size && topo.getBoundingClientRect().bottom < innerHeight;
+    const on = !na.size && topo.getBoundingClientRect().bottom < innerHeight && preco.getBoundingClientRect().top > 0;
     barra.classList.toggle('show', on); document.body.classList.toggle('com-barra', on);
   });
   document.querySelectorAll('main a.cta').forEach(a => b.observe(a));
