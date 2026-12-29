@@ -100,18 +100,17 @@ def pagina(atual, c):
 <div class="faixa">Concurso de {c['nome']} - MT · Prova prevista para {c['prova']} <span class="dias" data-prova="{c['iso']}"></span></div>
 <main>
 <!-- 1. TOPO: a dor em pergunta e o edital da cidade. Os números do edital ficam aqui: foi o bloco que mais prendeu gente no Clarity de 24/12 -->
-<section class="topo"><div class="col">
-  <h1>Professor(a) Pedagogo(a), você lê, grifa, resume. E na hora da questão?</h1>
-  <div class="dupla">
-    <div class="diz"><p class="sub">Às vezes, só um detalhe separa a certa da errada.</p>
-    <p class="conf">Curso conferido com o edital de {c['nome']}</p></div>
-    <figure><img src="/img/professor-romario.webp?v=1" width="640" height="786" alt="Prof. Romário Costa" fetchpriority="high" decoding="async"><figcaption>Prof. Romário</figcaption></figure>
-  </div>
-  <div class="compra">
+<section class="topo">
+  <figure class="cena"><picture><source media="(min-width:760px)" srcset="/img/professor-lousa-larga.webp?v=1"><img src="/img/professor-lousa.webp?v=1" width="1080" height="1293" alt="Prof. Romário Costa na frente da lousa" fetchpriority="high" decoding="async"></picture><figcaption>Prof. Romário</figcaption></figure>
+  <h1><span class="diz">Professor(a) Pedagogo(a), você lê, grifa, resume.</span> <span class="hora">E na hora da questão?</span></h1>
+  <div class="acao">
     {bt('cta_topo')}
     <p class="oque"><b>Método Não Erre Mais! Curso online de Pedagogia para concursos: só Conhecimentos Específicos e Legislação Educacional.</b></p>
     <p class="gar">Promoção até {c['promo'][:5]}. Depois, {c['depois']}.<br>7 dias para pedir o dinheiro de volta.</p>
   </div>
+</section>
+<section class="dados"><div class="col">
+  <p class="conf">Curso conferido com o edital de {c['nome']}</p>
   <ul class="edital" aria-label="Dados do edital">
     {''.join(f"<li>{x}</li>" for x in c['edital'])}<li class="largo"><b>{c['pontos']} pontos</b> da prova objetiva são de Específicos</li>
   </ul>
@@ -120,6 +119,7 @@ def pagina(atual, c):
 <!-- 2. ESTÁ NO EDITAL: o assunto escrito no edital e a dúvida da hora da questão. A página não responde, o curso responde -->
 <section id="duvidas" class="alt"><div class="col">
   <h2>Está no edital de {c['nome']}</h2>
+  <p class="sub">Às vezes, só um detalhe separa a certa da errada.</p>
   <ul class="per">
     {''.join(f"<li><b>{a}</b>{b}</li>" for a, b in c['duvidas'])}
   </ul>

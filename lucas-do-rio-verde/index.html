@@ -55,28 +55,33 @@ section{padding:32px 0;scroll-margin-top:8px}
 .bt2 svg{width:24px;height:24px;flex:none;color:var(--verde)}
 .compra{max-width:460px;margin:24px auto 0}
 
-/* 1. topo: o professor "em pé" em cima do botão */
-.topo{padding:18px 0 26px}
-.dupla{display:grid;grid-template-columns:1fr 40%;gap:8px;align-items:end;margin-top:4px}
-.dupla .sub{align-self:center;font-size:1.06rem;line-height:1.4;padding:6px 0 10px}
-.dupla figure{position:relative}
-.dupla img{width:100%}
-.dupla figcaption{position:absolute;left:0;right:0;bottom:0;background:var(--azul);color:#fff;font-weight:700;font-size:1rem;line-height:1.3;text-align:center;padding:3px 4px;border-radius:8px 8px 0 0}
-.topo .compra{margin-top:0;max-width:none;display:grid;gap:8px;text-align:center}
-.topo .oque{font-size:1.03rem;line-height:1.4;text-wrap:balance}
-.topo .oque b,.topo .gar{color:var(--azul)}
-.topo .gar{font-weight:700;font-size:1.03rem;line-height:1.3}
-.topo .oque{padding-top:4px}
-.topo .diz .sub{padding:0 0 6px}
-.topo .conf{margin-bottom:12px;border-left:6px solid var(--amarelo);padding:1px 0 1px 11px;font-weight:800;font-size:1.16rem;line-height:1.28;color:var(--azul)}
-.edital{list-style:none;display:grid;grid-template-columns:1.12fr 1fr;gap:8px;margin-top:16px;text-align:center}
+/* 1. topo (29/12): a cena da lousa inteira, o título por cima e o botão na base, no modelo do site do guia. O escuro fica só aqui */
+.topo{background:var(--azul);padding:0 0 16px;position:relative;container-type:inline-size}
+.cena{position:relative}
+.cena img{width:100%;aspect-ratio:1080/1225;object-fit:cover;object-position:50% 0}
+.cena picture{display:block;position:relative}
+.cena picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--azul) 0,rgba(19,32,94,.92) 18%,rgba(19,32,94,.62) 26%,rgba(19,32,94,0) 37%)}
+.cena figcaption{position:absolute;left:41%;transform:translateX(-50%);bottom:max(9.4cqw,34px);background:var(--azul);color:#fff;font-weight:700;font-size:1rem;line-height:1.3;padding:4px 16px;border-radius:8px 8px 0 0;white-space:nowrap}
+.topo h1{color:#fff;font-size:7.5cqw;line-height:1.14}
+.topo h1 span{position:absolute;z-index:1;display:block;text-wrap:balance}
+.topo .diz{left:20px;right:20px;top:3.6cqw}
+.topo .hora{left:53%;right:8px;top:42cqw;color:var(--amarelo);font-size:7.7cqw;text-shadow:0 1px 8px rgba(10,18,56,.95),0 0 2px rgba(10,18,56,.9)}
+.acao{position:relative;z-index:2;width:min(680px,100% - 40px);margin:calc(-1*max(9.4cqw,34px)) auto 0;text-align:center;color:#fff;display:grid;gap:8px}
+.acao .oque{padding-top:2px;font-size:1rem;line-height:1.36;text-wrap:balance}
+.acao .oque b{font-weight:600}
+.acao .gar{font-weight:700;font-size:1rem;line-height:1.32}
+.dados{padding:14px 0 26px}
+.conf{border-left:6px solid var(--amarelo);padding:1px 0 1px 11px;font-weight:800;font-size:1.16rem;line-height:1.28;color:var(--azul);text-wrap:balance}
+.edital{list-style:none;display:grid;grid-template-columns:1.12fr 1fr;gap:8px;margin-top:12px;text-align:center}
 .edital li{background:var(--branco);border:1px solid var(--borda);border-radius:10px;padding:10px 8px;font-size:1rem;line-height:1.3;text-wrap:balance}
 .edital b{display:block;font-size:1.6rem;font-weight:800;color:var(--azul);line-height:1.2}
 .edital .largo,.edital li:first-child:nth-last-child(2){grid-column:1/-1}
 
 /* 2. dúvidas */
-.per{list-style:none;display:grid;gap:16px}
-.per li{border-left:5px solid var(--amarelo);text-wrap:balance;padding:1px 0 1px 14px;line-height:1.35;color:var(--texto)}
+#duvidas h2{margin-bottom:8px}
+#duvidas .sub{margin-bottom:16px;line-height:1.4;text-wrap:balance}
+.per{list-style:none;display:grid;gap:10px}
+.per li{background:var(--fundo);border:1px solid var(--borda);border-left:6px solid var(--amarelo);border-radius:10px;text-wrap:balance;padding:11px 14px;line-height:1.35;color:var(--texto)}
 .per b{display:block;font-size:1.18rem;font-weight:800;line-height:1.25;color:var(--azul)}
 .vira{margin-top:20px;font-size:1.3rem;font-weight:800;line-height:1.3;color:var(--azul);text-align:center;text-wrap:balance}
 
@@ -136,9 +141,18 @@ footer .leve{color:#DDE2F2}
   body{font-size:19px}
   h2{font-size:2rem}
   section{padding:56px 0}
-  .dupla{grid-template-columns:1fr 230px;gap:28px}
-  .dupla .sub{font-size:1.25rem}
-  .topo .compra{max-width:none}
+  .topo{display:grid;align-content:center;min-height:600px;padding:44px 0;overflow:hidden}
+  .cena,.topo .cena picture{position:absolute;inset:0 0 0 auto;width:min(60%,920px)}
+  .topo .cena picture{width:100%}
+  .cena picture::after{content:"";inset:0 auto 0 0;width:38%;background:linear-gradient(90deg,var(--azul) 4%,rgba(19,32,94,.72) 34%,rgba(19,32,94,0))}
+  .cena img{height:100%;aspect-ratio:auto;object-position:50% 12%}
+  .cena figcaption{left:50%;bottom:0}
+  .topo h1,.acao{position:relative;z-index:2;width:min(500px,42cqw);margin:0 0 0 max(28px,calc(50cqw - 580px))}
+  .topo h1{font-size:clamp(1.7rem,3.7cqw,2.75rem);margin-bottom:22px}
+  .topo h1 span{position:static}
+  .topo .hora{font-size:1em;margin-top:4px}
+  .acao{text-align:left;gap:10px}
+  .dados{padding:30px 0 40px}
   .fotos figure{width:560px}
 }
 @media (min-width:1160px){   /* três fotos inteiras: a do meio grande, as vizinhas menores */
@@ -177,18 +191,17 @@ fbq('track','PageView');
 <body>
 <div class="faixa">Concurso de Lucas do Rio Verde - MT · Prova prevista para 14/02/2027 <span class="dias" data-prova="2027-02-14"></span></div>
 <main>
-<section class="topo"><div class="col">
-  <h1>Professor(a) Pedagogo(a), você lê, grifa, resume. E na hora da questão?</h1>
-  <div class="dupla">
-    <div class="diz"><p class="sub">Às vezes, só um detalhe separa a certa da errada.</p>
-    <p class="conf">Curso conferido com o edital de Lucas do Rio Verde</p></div>
-    <figure><img src="/img/professor-romario.webp?v=1" width="640" height="786" alt="Prof. Romário Costa" fetchpriority="high" decoding="async"><figcaption>Prof. Romário</figcaption></figure>
-  </div>
-  <div class="compra">
+<section class="topo">
+  <figure class="cena"><picture><source media="(min-width:760px)" srcset="/img/professor-lousa-larga.webp?v=1"><img src="/img/professor-lousa.webp?v=1" width="1080" height="1293" alt="Prof. Romário Costa na frente da lousa" fetchpriority="high" decoding="async"></picture><figcaption>Prof. Romário</figcaption></figure>
+  <h1><span class="diz">Professor(a) Pedagogo(a), você lê, grifa, resume.</span> <span class="hora">E na hora da questão?</span></h1>
+  <div class="acao">
     <a class="bt cta" href="https://pay.hotmart.com/R108836375E?off=nkedhhm5&checkoutMode=10&split=1" data-ev="cta_topo">Quero ser aprovado · R$&nbsp;47,00</a>
     <p class="oque"><b>Método Não Erre Mais! Curso online de Pedagogia para concursos: só Conhecimentos Específicos e Legislação Educacional.</b></p>
     <p class="gar">Promoção até 31/01. Depois, R$&nbsp;77,00.<br>7 dias para pedir o dinheiro de volta.</p>
   </div>
+</section>
+<section class="dados"><div class="col">
+  <p class="conf">Curso conferido com o edital de Lucas do Rio Verde</p>
   <ul class="edital" aria-label="Dados do edital">
     <li><b>R$&nbsp;6.255,47</b> vencimento base do cargo, 30 horas semanais, para cadastro de reserva</li><li class="largo"><b>50 dos 80 pontos</b> da prova objetiva são de Específicos</li>
   </ul>
@@ -196,6 +209,7 @@ fbq('track','PageView');
 
 <section id="duvidas" class="alt"><div class="col">
   <h2>Está no edital de Lucas do Rio Verde</h2>
+  <p class="sub">Às vezes, só um detalhe separa a certa da errada.</p>
   <ul class="per">
     <li><b>Piaget, Vygotsky, Wallon e Ausubel</b>Na questão, você sabe quem disse o quê?</li><li><b>Avaliação</b>Duas alternativas parecem certas. Qual marcar?</li><li><b>Paulo Freire, LDB e BNCC</b>Você já leu. E, mesmo assim, erra a questão?</li>
   </ul>
